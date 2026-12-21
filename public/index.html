@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>맨써컴퍼니 | 홈페이지 디자인 초안</title>
+  <meta name="description" content="맨써컴퍼니 메인페이지 디자인 초안입니다. 전체 목업을 확인하고 PNG 원본을 다운로드할 수 있습니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="맨써컴퍼니 홈페이지 디자인 초안">
+  <meta property="og:description" content="작은 시작을, 지속 가능한 사업으로. 맨써컴퍼니 메인페이지 목업을 확인해보세요.">
+  <meta property="og:image" content="/maenswer-home-mockup.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1536">
+  <style>
+    :root { color-scheme: light; --ink: #26302d; --accent: #d34600; --paper: #f8f5ee; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 1rem; line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    .topbar { border-bottom: 1px solid #26302d19; background: #fffdf8; }
+    .bar-inner { width: min(100% - 48px, 1200px); margin: auto; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -.04em; }
+    .badge { padding: 5px 12px; border: 1px solid #d3460033; border-radius: 5px; color: #9f3500; font-size: .875rem; font-weight: 600; white-space: nowrap; }
+    main { width: min(100% - 48px, 1200px); margin: auto; }
+    .intro { padding: 30px 0 24px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+    h1 { margin: 0 0 5px; font-size: clamp(1.375rem, 3.3vw, 1.875rem); letter-spacing: -.045em; line-height: 1.35; }
+    .intro p { margin: 0; color: #5b625e; font-size: 1rem; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 17px; border: 1px solid #26302d33; border-radius: 6px; background: #fffdf8; font-size: .9375rem; font-weight: 700; text-decoration: none; line-height: 1.5; }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: white; }
+    .button:hover { background: #eeeadf; }
+    .button.primary:hover { background: #b83c00; border-color: #b83c00; }
+    figure { margin: 0; }
+    .mockup { display: block; width: 100%; height: auto; background: white; border: 1px solid #26302d17; box-shadow: 0 8px 35px #26302d0a; }
+    figcaption { padding: 18px 0; color: #5b625e; font-size: .875rem; }
+    footer { width: min(100% - 48px, 1200px); margin: 0 auto; padding: 15px 0 30px; border-top: 1px solid #26302d19; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: .875rem; color: #5b625e; }
+    footer p { margin: 0; }
+    @media (max-width: 760px) {
+      .bar-inner, main, footer { width: calc(100% - 28px); }
+      .bar-inner { min-height: 66px; gap: 12px; }
+      .brand { font-size: 1.125rem; }
+      .intro { padding: 24px 0 20px; display: block; }
+      .intro p { margin-top: 8px; }
+      .actions { margin-top: 18px; }
+      .button { flex: 1; padding-inline: 12px; }
+      footer { align-items: start; flex-direction: column; gap: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="bar-inner">
+      <p class="brand">맨써컴퍼니</p>
+      <span class="badge">디자인 초안</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">홈페이지 메인페이지 목업</h1>
+        <p>맨써컴퍼니의 전체 디자인을 확인해보세요.</p>
+      </div>
+      <div class="actions" aria-label="목업 이미지 보기와 다운로드">
+        <a class="button" href="./maenswer-home-mockup.png" target="_blank" rel="noopener">이미지 크게 보기</a>
+        <a class="button primary" href="./maenswer-home-mockup.png" download="maenswer-home-mockup.png">PNG 원본 다운로드</a>
+      </div>
+    </section>
+    <figure>
+      <img class="mockup" src="./maenswer-home-mockup.png" width="1024" height="1536" fetchpriority="high" alt="맨써컴퍼니 홈페이지 메인페이지 디자인 초안. 대표 이해원 소개와 맨써드림스페이스, AI마케팅 교육, 창업·브랜딩 코칭, 플라워몰의 네 가지 사업, 대표 이야기와 콘텐츠, 상담 문의 순서로 구성한 오렌지와 아이보리 디자인.">
+      <figcaption>홈페이지 제작을 위한 디자인 시안입니다. 휴대전화에서는 ‘이미지 크게 보기’로 열어 확대하실 수 있어요.</figcaption>
+    </figure>
+  </main>
+  <footer>
+    <p>맨써컴퍼니 · 홈페이지 디자인 초안</p>
+    <a href="https://www.maenswer.com/" target="_blank" rel="noopener">공식 홈페이지</a>
+  </footer>
+</body>
+</html>
