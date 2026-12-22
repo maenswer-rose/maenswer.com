@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static HTML site: no framework, dependencies or build command.
+# Netlify serves the files in public/ exactly as committed.
+[build]
+  publish = "public"
