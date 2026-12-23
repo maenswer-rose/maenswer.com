@@ -1,53 +1,51 @@
-# 맨써컴퍼니 홈페이지 목업
+# 맨써컴퍼니 홈페이지
 
-현재 공개한 목업 확인 페이지를 GitHub(깃허브)에 저장하고 Vercel(버셀)에 배포하는 파일입니다.
+맨써컴퍼니의 공간·교육·창업 사업과 블로그를 안내하는 정적 홈페이지입니다. 상단 펼침 메뉴, 모바일 메뉴, 왼쪽 블로그 카테고리, 검색, 글별 목차를 제공합니다.
 
-## 포함된 내용
+## 현재 콘텐츠
+
+- 블로그 카테고리 6개: 공간·오피스, AI마케팅·콘텐츠, 창업·브랜딩, 사업가의 태도, 대표스토리, 플라워 비즈니스.
+- 글 11편은 검토용 작성 초안입니다.
+- 대표 소개: ‘사업가 · 작가 · 창업코치’.
+- 소개 항목 순서: 창업·마케팅 교육 → 저자·창업코치 → 플라워몰 창업·운영.
+
+## 파일 구성
 
 | 위치 | 내용 |
 | --- | --- |
-| `public/index.html` | 목업을 확인하고 원본을 다운로드하는 페이지 |
-| `public/maenswer-home-mockup.png` | 최종 목업 원본, 1024 × 1536 픽셀 |
-| `public/robots.txt` | 초안의 검색 수집 제한 설정 |
-| `vercel.json` | Vercel 정적 페이지 배포 설정 |
-| `docs/` | 기획·디자인·완료 기준과 한글 배포 안내 |
-| `design/previous/` | 최종 수정 전 목업 시안 |
-| `design/references/` | 기존 로고, 블로그 프로필, 공간 사진 |
+| `public/index.html` | 홈페이지 |
+| `public/assets/` | 공통 디자인·메뉴·블로그 기능·이미지 |
+| `public/blog/` | 블로그 목록과 글별 화면 |
+| `content/blog-posts.json` | 카테고리와 블로그 원고 |
+| `scripts/build-blog.mjs` | 원고에서 정적 페이지를 생성하는 스크립트 |
+| `vercel.json` | Vercel 배포 설정 |
+| `docs/` | 기획·디자인·작업·배포 안내 |
+| `design/` | 기존 목업·참고 자료 보관 |
 
-## 바로 배포하기
+## 블로그 수정과 빌드
 
-1. ZIP 압축을 풉니다.
-2. 안의 파일과 폴더를 깃허브 저장소 최상위에 올립니다. 저장소 첫 화면에 `vercel.json`과 `public` 폴더가 보여야 합니다.
-3. 버셀에서 해당 깃허브 저장소를 가져옵니다.
-4. 아래 설정을 확인한 뒤 Deploy(배포)를 누릅니다.
+1. `content/blog-posts.json`에서 카테고리와 원고를 편집합니다.
+2. 저장소 최상위에서 아래 명령을 실행합니다.
+
+```sh
+node scripts/build-blog.mjs
+```
+
+3. 원고와 스크립트, 생성된 `public` 파일을 함께 커밋·업로드합니다.
+4. 연결된 Vercel 배포에서 해당 커밋과 화면을 확인합니다.
+
+빌드에는 Node.js의 기본 기능만 사용하며 별도 패키지나 환경변수가 필요하지 않습니다. 카테고리 변경은 상단 블로그 메뉴·홈페이지 필터·왼쪽 카테고리에 함께 반영됩니다.
+
+## Vercel 설정
 
 | 항목 | 값 |
 | --- | --- |
-| Framework Preset(프레임워크 종류) | Other(기타) |
-| Root Directory(프로젝트 최상위 폴더) | `./` |
-| Build Command(빌드 명령) | 빈칸 |
-| Install Command(설치 명령) | 빈칸 |
-| Output Directory(배포할 폴더) | `public` |
-| Environment Variables(환경변수) | 추가할 값 없음 |
+| 프레임워크 | Other(기타) |
+| 최상위 폴더 | 저장소 루트 |
+| 빌드 명령 | `node scripts/build-blog.mjs` |
+| 설치 명령 | 빈 값 |
+| 배포 폴더 | `public` |
 
-이 값은 `vercel.json`에 포함되어 있습니다. 자세한 설명은 [한글 배포 안내](docs/DEPLOY_GUIDE_KO.md)를 확인하세요.
+현재는 검토 단계이므로 초안 표시와 검색 수집 제한을 유지합니다. 정식 공개 전에는 원고, 실제 사진, 이용 정보, 문의 연결과 검색·공유 설정을 확인합니다. 문의 저장·예약·결제 기능은 포함하지 않습니다.
 
-## 로컬에서 확인하기
-
-압축을 푼 뒤 `public/index.html`을 브라우저로 열면 목업을 확인할 수 있습니다.
-
-## 현재 구현 범위
-
-실제로 작동하는 기능은 목업 표시, 이미지 확대 링크, PNG 다운로드와 공식 홈페이지 링크입니다. 목업 PNG 안의 메뉴와 상담 버튼은 디자인에 포함된 이미지입니다. 상담 폼·예약·결제와 각 사업의 상세 페이지는 다음 제작 범위입니다.
-
-초안은 검색 노출을 제한하도록 설정했습니다. 정식 공개 단계에서 검색 설정과 배포 도메인에 맞춘 공유 미리보기 주소를 검수하세요.
-
-## 참고 자료
-
-- 기존 공개 초안: https://maenswer-company-draft-20261221.bluerose1555.chatgpt.site
-- 맨써드림스페이스: https://www.maenswer.com/
-- 이해원 대표 블로그: https://blog.naver.com/haewonlee_kr
-- [깃허브 공식 파일 업로드 안내](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
-- [버셀 공식 정적 배포 설정 안내](https://vercel.com/docs/builds/configure-a-build)
-
-패키지 작성일: 2026-12-21.
+기존 이미지형 홈페이지는 `design/previous/image-only-index-20261221.html`과 Git 이력에 보관합니다. 기존 목업 PNG와 참고 자료는 유지합니다.

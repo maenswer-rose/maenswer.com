@@ -1,43 +1,31 @@
-# 깃허브·버셀 배포 안내
+# GitHub·Vercel 운영 안내
 
-## 1. 깃허브에 올리기
+## 배포 대상
 
-1. ZIP 파일을 내려받고 압축을 풉니다.
-2. GitHub(깃허브)에서 저장소를 준비합니다. 새 저장소 이름은 `maenswer-company-mockup`처럼 입력하시면 됩니다.
-3. 저장소에서 Add file(파일 추가) → Upload files(파일 업로드)를 선택합니다.
-4. 압축 안의 `vercel.json`, `README.md`, `public`, `docs`, `design`을 폴더 구조 그대로 올립니다.
-5. 변경 설명을 입력하고 화면의 저장 또는 변경 제안 버튼으로 업로드를 마칩니다.
+- GitHub: `maenswer-rose/maenswer.com`, `main` 브랜치.
+- Vercel: 기존 `maenswer.com` 프로젝트와 연결된 검토용 배포.
+- 실제 제공 파일: `public` 폴더.
 
-저장소 첫 화면에 `vercel.json`과 `public` 폴더가 함께 보이는지 확인하세요. 이 구조를 기준으로 배포 설정을 넣었습니다.
+## 배포 설정
 
-## 2. 버셀에 연결하기
+`vercel.json`의 빌드 명령은 `node scripts/build-blog.mjs`, 배포 폴더는 `public`입니다. 프레임워크는 Other(기타)이며 별도 패키지 설치나 환경변수가 필요하지 않습니다.
 
-1. Vercel(버셀)에서 New Project(새 프로젝트)를 선택합니다.
-2. 해당 깃허브 저장소를 가져옵니다.
-3. Framework Preset(프레임워크 종류)은 Other(기타), Root Directory(프로젝트 최상위 폴더)는 `./`로 확인합니다.
-4. Build Command(빌드 명령)와 Install Command(설치 명령)는 빈칸, Output Directory(배포할 폴더)는 `public`으로 확인합니다.
-5. Deploy(배포)를 누릅니다.
+## 글을 추가하는 순서
 
-이 패키지는 `vercel.json`으로 같은 설정을 지정합니다. 추가 환경변수와 패키지 설치가 필요 없는 HTML 페이지입니다.
+1. `content/blog-posts.json`에 원고를 작성합니다.
+2. 저장소 루트에서 `node scripts/build-blog.mjs`를 실행합니다.
+3. 변경된 원고·소스·생성 파일을 함께 커밋하고 GitHub에 업로드합니다.
+4. Vercel 배포에서 커밋 번호가 일치하는지 확인합니다.
+5. 실제 주소에서 글 목록·카테고리·검색·목차·문의 링크를 확인합니다.
 
-## 3. 배포 후 확인하기
+현재는 검토용 초안입니다. 검색 수집 제한을 해제하거나 공식 도메인을 연결할 때는 원고와 운영 정보를 먼저 확정합니다.
 
-- 버셀이 표시하는 실제 배포 주소를 엽니다.
-- 전체 목업이 나오고 이미지 크게 보기와 PNG 다운로드가 되는지 확인합니다.
-- 공개 공유 전에는 로그아웃한 창이나 휴대전화에서도 배포 주소를 열어 접근 상태를 확인합니다.
+## 오류가 나면
 
-## 4. 문제가 생겼을 때
+새 프로젝트를 만들기 전에 저장소·브랜치·배포 커밋·최상위 폴더·빌드 명령·배포 폴더와 첫 실제 빌드 오류를 확인합니다. 기존 Vercel 접근 보호 설정은 유지합니다.
 
-| 증상 | 먼저 확인할 항목 |
-| --- | --- |
-| 첫 화면이 안 보임 | 저장소 최상위의 `vercel.json`, `public/index.html`, 배포 폴더 `public` |
-| 이미지가 안 보임 | `public/maenswer-home-mockup.png` 파일명과 위치 |
-| 빌드 오류 | 프레임워크 Other(기타), 빌드 명령 빈칸 |
-| 로그인 화면이 나옴 | 해당 배포의 접근 보호·공개 설정 |
+## 공식 문서
 
-## 공식 출처
-
-- [깃허브: 파일 업로드](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
-- [버셀: 저장소 연결](https://vercel.com/docs/git)
-- [버셀: 정적 배포와 빌드 생략](https://vercel.com/docs/builds/configure-a-build)
-- [버셀: vercel.json 설정](https://vercel.com/docs/project-configuration/vercel-json)
+- https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+- https://vercel.com/docs/git
+- https://vercel.com/docs/project-configuration/vercel-json
