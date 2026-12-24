@@ -22,11 +22,14 @@
 | `public/sitemap.xml`, `public/feed.xml`, `public/robots.txt` | 발행 글 검색 수집과 새 글 피드 |
 | `content/blog-posts.json` | 카테고리와 블로그 원고 |
 | `content/blog-image-plan.json` | 사진별 장면·배치·설명 기획 |
+| `content/blog-thumbnail-plan.json` | 카키·주황 팔레트와 글별 사진 중심 썸네일 구도·제목 |
+| `content/blog-thumbnail-provenance.json` | 썸네일의 실제 원본·안내 그림·결과 파일 검수 기록 |
 | `content/maenswer-space-photos.json` | 실제 공간 사진, 공식 출처, 원본 크기와 파일 일치 확인값 |
 | `content/maenswer-space-cover-provenance.json` | 실제 원본으로 표지를 제작한 기록과 출력 파일 확인값 |
 | `scripts/build-blog.mjs` | 원고에서 정적 페이지를 생성하는 스크립트 |
 | `scripts/prepare-blog-image.mjs` | 생성한 원본을 보존하고 홈페이지용 WebP 사본 준비 |
 | `scripts/build-blog-media.mjs` | 정확한 한국어 제목과 정보 카드, 썸네일을 렌더링하는 편집용 도구 |
+| `scripts/build-blog-thumbnails.mjs` | 공식 실제 사진과 별도 안내 그림으로 사진 중심 썸네일 렌더링 |
 | `scripts/validate-space-photos.mjs` | 공간 소개의 실제 사진·썸네일 출처와 파일 일치 여부 검수 |
 | `vercel.json` | Vercel 배포 설정 |
 | `docs/` | 기획·디자인·작업·배포 안내 |
@@ -46,12 +49,13 @@ node scripts/build-blog.mjs
 
 빌드에는 Node.js의 기본 기능만 사용하며 별도 패키지나 환경변수가 필요하지 않습니다. 카테고리 변경은 상단 블로그 메뉴·홈페이지 필터·왼쪽 카테고리에 함께 반영됩니다.
 
-정보 그림은 `public/assets/blog/<글 주소>/`, 공식 실사는 `public/assets/maenswer-space/`에 보관하고 원고의 `images` 배열에서 연결합니다. 각 이미지에 종류(`cover`, `photo`, `card`), 배치 위치, 경로, 한국어 대체 텍스트, 눈에 보이는 설명, 출처 표시와 크기를 넣습니다. 한 문단에 사진과 인포그래픽을 함께 배치할 수 있으며 파일·설명·태그 또는 발행 글의 실사 5장·인포그래픽 5장이 빠지면 빌드가 중단됩니다. 목록 썸네일은 도입 정보 표지를 사용하며 본문 이미지는 새 창에서 크게 볼 수 있습니다.
+정보 그림은 `public/assets/blog/<글 주소>/`, 공식 실사는 `public/assets/maenswer-space/`에 보관하고 원고의 `images` 배열에서 연결합니다. 각 이미지에 종류(`cover`, `photo`, `card`), 배치 위치, 경로, 한국어 대체 텍스트, 눈에 보이는 설명, 출처 표시와 크기를 넣습니다. 한 문단에 사진과 인포그래픽을 함께 배치할 수 있으며 파일·설명·태그 또는 발행 글의 실사 5장·인포그래픽 5장이 빠지면 빌드가 중단됩니다. 발행 30편의 목록·홈페이지·공유 대표 이미지는 별도의 `thumbnail` 사진 중심 이미지를 사용합니다. 본문 이미지는 새 창에서 크게 볼 수 있습니다.
 
 새 오피스 글의 정확한 정보 그림을 다시 만들려면 다음 명령을 사용합니다. WebP 표지는 편집 환경에서, 본문 SVG는 원고의 한국어 항목으로 생성합니다.
 
 ```sh
 node scripts/build-blog-media.mjs --cards-only --series=office-guides-2026
+node scripts/build-blog-thumbnails.mjs
 node scripts/build-blog.mjs
 ```
 
@@ -70,6 +74,8 @@ node scripts/build-blog.mjs
 ```
 
 실제 자료가 없는 경우에는 필요한 원본을 확인하거나 사진 없는 정보 카드로 구성합니다. 공간 카테고리에 미등록 사진이 들어가거나 원본과 파일이 달라지면 빌드가 중단됩니다. 실제 사진의 원본 비율, 표지의 원본 연결과 제작 기록, 홈페이지의 공간 소개 이미지도 함께 확인합니다.
+
+사진 중심 썸네일은 사용자가 지정한 카키 #566247과 주황 #E2772D를 공통으로 씁니다. 검수한 실제 사진을 크게 사용하고 짧은 두 줄 제목·별도의 작은 안내 일러스트를 배치합니다. 일러스트 원본은 `design/thumbnail-symbols-20261224.png`이며 실제 시설 사진이 아닙니다. 썸네일을 다시 만들 때 원본 사진·일러스트·팔레트와 결과 파일의 검수 기록을 갱신합니다. 목록과 홈페이지에는 실제 공간 이름·출처도 표시합니다.
 
 ## Vercel 설정
 

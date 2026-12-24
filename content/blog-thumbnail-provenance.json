@@ -1,0 +1,966 @@
+{
+  "version": 1,
+  "generatedBy": "scripts/build-blog-thumbnails.mjs",
+  "thumbnails": [
+    {
+      "postSlug": "jeju-airport-business-workspace-plan",
+      "src": "/assets/blog/jeju-airport-business-workspace-plan/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-bottom",
+      "headline": [
+        "제주 출장 하루",
+        "일할 곳부터 정하기"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 4
+      },
+      "sha256": "a8c2a37ce799838c0250022bf97cfc7f3601451c00e0a94b2cee57cc36337eda"
+    },
+    {
+      "postSlug": "jeju-coworking-first-day",
+      "src": "/assets/blog/jeju-coworking-first-day/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-card",
+      "headline": [
+        "처음 오시나요?",
+        "이렇게 준비하세요"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 3
+      },
+      "sha256": "29634137b50e44cbb1b621a33ed8d665b2a10ab17d2fc4ac2d423ccb308e7269"
+    },
+    {
+      "postSlug": "jeju-coworking-first-week-review",
+      "src": "/assets/blog/jeju-coworking-first-week-review/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-window",
+      "headline": [
+        "공유오피스 첫 주",
+        "잘 맞는지 돌아보기"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "self-service-2f",
+          "src": "/assets/maenswer-space/self-service-2f.webp",
+          "sha256": "c3d71eba55f2dd99a8d254966c7a6837c89ad26e586d5c5de42599ba9d3f1818"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 2
+      },
+      "sha256": "1ccb6042f42beedfde8f26e7bc29af03a100b0156180fe2419c1d5d6859dbfd5"
+    },
+    {
+      "postSlug": "jeju-coworking-monthly-cost-formula",
+      "src": "/assets/blog/jeju-coworking-monthly-cost-formula/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-ribbon",
+      "headline": [
+        "한 달에 몇 번?",
+        "계산하면 보입니다"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "fixed-desk-2f",
+          "src": "/assets/maenswer-space/fixed-desk-2f.webp",
+          "sha256": "baedc4dc2abc62814e57ce30e2436fb881f0f5e9a69389a908622183d4031311"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 3
+      },
+      "sha256": "3f672ec76f6c609c3c64d1b5d4258b37781feb4d569cf8b4c5eeb293578c8ece"
+    },
+    {
+      "postSlug": "jeju-coworking-or-cafe",
+      "src": "/assets/blog/jeju-coworking-or-cafe/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-ribbon",
+      "headline": [
+        "카페에서 일할까?",
+        "사무실에서 일할까?"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "fixed-desk-2f",
+          "src": "/assets/maenswer-space/fixed-desk-2f.webp",
+          "sha256": "baedc4dc2abc62814e57ce30e2436fb881f0f5e9a69389a908622183d4031311"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 2
+      },
+      "sha256": "ee7e18cf341db29203d287de445becd5bd71a3b3f3f69d8e9be2f02021ecb545"
+    },
+    {
+      "postSlug": "jeju-coworking-phone-call-rules",
+      "src": "/assets/blog/jeju-coworking-phone-call-rules/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-ribbon",
+      "headline": [
+        "통화 많은 날",
+        "자리 선택은 이렇게"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "src": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+          "sha256": "53a3ccc1d59856d8d832e17d660a04812a48d7538757c6f4370ad6dde71e77b9"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 5
+      },
+      "sha256": "9c3fcbb3d7783ac2e9d1b736d12058a148f3a288bb8215cff85f5c97fec3f29a"
+    },
+    {
+      "postSlug": "jeju-coworking-price-inclusions",
+      "src": "/assets/blog/jeju-coworking-price-inclusions/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-collage",
+      "headline": [
+        "이 가격에",
+        "어디까지 포함?"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "fixed-desk-2f",
+          "src": "/assets/maenswer-space/fixed-desk-2f.webp",
+          "sha256": "baedc4dc2abc62814e57ce30e2436fb881f0f5e9a69389a908622183d4031311"
+        },
+        {
+          "sourcePhotoId": "self-service-2f",
+          "src": "/assets/maenswer-space/self-service-2f.webp",
+          "sha256": "c3d71eba55f2dd99a8d254966c7a6837c89ad26e586d5c5de42599ba9d3f1818"
+        }
+      ],
+      "art": null,
+      "sha256": "e9b54c95d120f04f736589d39fa3e4a29980257967170a1fc16c7ba9958200bf"
+    },
+    {
+      "postSlug": "jeju-coworking-seat-types",
+      "src": "/assets/blog/jeju-coworking-seat-types/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-collage",
+      "headline": [
+        "자유석? 고정석?",
+        "내게 맞는 자리는"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "fixed-desk-2f",
+          "src": "/assets/maenswer-space/fixed-desk-2f.webp",
+          "sha256": "baedc4dc2abc62814e57ce30e2436fb881f0f5e9a69389a908622183d4031311"
+        },
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        }
+      ],
+      "art": null,
+      "sha256": "f6c52abbe62b888cdca8048b7f8e8c29391a8b112802ad71518e1a2902325a24"
+    },
+    {
+      "postSlug": "jeju-coworking-tour-checklist",
+      "src": "/assets/blog/jeju-coworking-tour-checklist/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-collage",
+      "headline": [
+        "사진 다음엔",
+        "직접 보고 고르세요"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        },
+        {
+          "sourcePhotoId": "self-service-2f",
+          "src": "/assets/maenswer-space/self-service-2f.webp",
+          "sha256": "c3d71eba55f2dd99a8d254966c7a6837c89ad26e586d5c5de42599ba9d3f1818"
+        }
+      ],
+      "art": null,
+      "sha256": "5fa5a6f4e7c55a17b9c59907d220a3fe7e9cdf0d9959290e3435432a9426aac7"
+    },
+    {
+      "postSlug": "jeju-desk-meeting-room-workflow",
+      "src": "/assets/blog/jeju-desk-meeting-room-workflow/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-collage",
+      "headline": [
+        "일하다 미팅할 때",
+        "한곳에서 준비하기"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        },
+        {
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "src": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+          "sha256": "53a3ccc1d59856d8d832e17d660a04812a48d7538757c6f4370ad6dde71e77b9"
+        }
+      ],
+      "art": null,
+      "sha256": "0526b400d7d8d2a8e936988e2a21192b171e6cb0688efaf3bedd12d29d455b3d"
+    },
+    {
+      "postSlug": "jeju-freelancer-focus-workspace",
+      "src": "/assets/blog/jeju-freelancer-focus-workspace/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-bottom",
+      "headline": [
+        "일이 잘 풀리는",
+        "나만의 집중 자리"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "fixed-desk-2f",
+          "src": "/assets/maenswer-space/fixed-desk-2f.webp",
+          "sha256": "baedc4dc2abc62814e57ce30e2436fb881f0f5e9a69389a908622183d4031311"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 2
+      },
+      "sha256": "6f8df24d008e43f6424a7e8b1a46c61d1f0f0fab531bb3e6e9ef1e5e20684684"
+    },
+    {
+      "postSlug": "jeju-one-week-workation-coworking",
+      "src": "/assets/blog/jeju-one-week-workation-coworking/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-window",
+      "headline": [
+        "일주일 제주살이",
+        "일과 여행의 균형"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "sky-rooftop-6f",
+          "src": "/assets/maenswer-space/sky-rooftop-6f.webp",
+          "sha256": "9dc5dc0dafcdb0d4dfc4f57d79ba5c8258d2a55218d3de6c05491984b036da3f"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 4
+      },
+      "sha256": "c99fc2e5d21126576593168b35da6720ca9d5506b5176311dd69d6c1ab3cf779"
+    },
+    {
+      "postSlug": "jeju-online-interview-video-workspace",
+      "src": "/assets/blog/jeju-online-interview-video-workspace/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-window",
+      "headline": [
+        "중요한 화상회의",
+        "장소부터 점검"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "src": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+          "sha256": "53a3ccc1d59856d8d832e17d660a04812a48d7538757c6f4370ad6dde71e77b9"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 2
+      },
+      "sha256": "839a579e45a43e9b42fd45e9a4d3231b54238b0c0f9a5b489a82522ce888121d"
+    },
+    {
+      "postSlug": "jeju-online-seller-virtual-office-addresses",
+      "src": "/assets/blog/jeju-online-seller-virtual-office-addresses/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-card",
+      "headline": [
+        "쇼핑몰 주소",
+        "반품지도 같을까?"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "fixed-desk-2f",
+          "src": "/assets/maenswer-space/fixed-desk-2f.webp",
+          "sha256": "baedc4dc2abc62814e57ce30e2436fb881f0f5e9a69389a908622183d4031311"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 0
+      },
+      "sha256": "6e3d89b7a4a73dc8aab41cbb6a39e20fcb21cdb7e27ec339fd1fb07447e66c49"
+    },
+    {
+      "postSlug": "jeju-small-team-project-office",
+      "src": "/assets/blog/jeju-small-team-project-office/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-collage",
+      "headline": [
+        "우리 팀 제주 출근",
+        "어떤 공간이 맞을까"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        },
+        {
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "src": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+          "sha256": "53a3ccc1d59856d8d832e17d660a04812a48d7538757c6f4370ad6dde71e77b9"
+        }
+      ],
+      "art": null,
+      "sha256": "ead7e1cee9430c646f09fa39378d4209885777ef053de9f6fef34a1f77d23328"
+    },
+    {
+      "postSlug": "jeju-startup-office-budget",
+      "src": "/assets/blog/jeju-startup-office-budget/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-ribbon",
+      "headline": [
+        "작게 시작해도",
+        "공간은 제대로"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "self-service-2f",
+          "src": "/assets/maenswer-space/self-service-2f.webp",
+          "sha256": "c3d71eba55f2dd99a8d254966c7a6837c89ad26e586d5c5de42599ba9d3f1818"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 0
+      },
+      "sha256": "0aee248edf6e902e3d7229d7cdef7230a2a80f1bd56054328ee11759174af029"
+    },
+    {
+      "postSlug": "jeju-tax-office-address-precheck",
+      "src": "/assets/blog/jeju-tax-office-address-precheck/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-window",
+      "headline": [
+        "제주 사업자등록",
+        "계약 전 묻는 질문"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "src": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+          "sha256": "53a3ccc1d59856d8d832e17d660a04812a48d7538757c6f4370ad6dde71e77b9"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 1
+      },
+      "sha256": "384261e5121d815b4c4884cdea9379a2326d1a3efc5cfa1d718fe911ccbab12a"
+    },
+    {
+      "postSlug": "jeju-virtual-office-address-change",
+      "src": "/assets/blog/jeju-virtual-office-address-change/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-band",
+      "headline": [
+        "주소 바꿀 때",
+        "우편도 함께 챙기기"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 4
+      },
+      "sha256": "5adec38144abbaeb861748e8ca21cb0eb7f13ac950b5e5e7e5b61e370b4426c5"
+    },
+    {
+      "postSlug": "jeju-virtual-office-basics",
+      "src": "/assets/blog/jeju-virtual-office-basics/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-bottom",
+      "headline": [
+        "주소만 필요할 때",
+        "이것부터 확인"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 0
+      },
+      "sha256": "96049a1d13c9c4b136ceef4c4dbd046a759be0a1824526d33013d8ecd4ae485b"
+    },
+    {
+      "postSlug": "jeju-virtual-office-coworking-combination",
+      "src": "/assets/blog/jeju-virtual-office-coworking-combination/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-collage",
+      "headline": [
+        "주소도, 일할 곳도",
+        "필요해졌다면"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "fixed-desk-2f",
+          "src": "/assets/maenswer-space/fixed-desk-2f.webp",
+          "sha256": "baedc4dc2abc62814e57ce30e2436fb881f0f5e9a69389a908622183d4031311"
+        },
+        {
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "src": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+          "sha256": "53a3ccc1d59856d8d832e17d660a04812a48d7538757c6f4370ad6dde71e77b9"
+        }
+      ],
+      "art": null,
+      "sha256": "4bd392393dc5fab2788fbea31b505563afde6d763eac5b09c7c9491e69fff516"
+    },
+    {
+      "postSlug": "jeju-virtual-office-home-address",
+      "src": "/assets/blog/jeju-virtual-office-home-address/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-collage",
+      "headline": [
+        "집 주소 대신",
+        "사업 주소를 따로"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        },
+        {
+          "sourcePhotoId": "resident-office-2f",
+          "src": "/assets/maenswer-space/resident-office-2f.webp",
+          "sha256": "59b16e419d82bab0d277dfaf34ebd1a8df95e0007d549008c8aa2852aa59fc6c"
+        }
+      ],
+      "art": null,
+      "sha256": "63cfdad276073990ebce670662094389225982b1bb8528db08968c6465110bd2"
+    },
+    {
+      "postSlug": "jeju-virtual-office-industry-check",
+      "src": "/assets/blog/jeju-virtual-office-industry-check/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-ribbon",
+      "headline": [
+        "내 업종도 될까?",
+        "계약 전에 확인"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "resident-office-2f",
+          "src": "/assets/maenswer-space/resident-office-2f.webp",
+          "sha256": "59b16e419d82bab0d277dfaf34ebd1a8df95e0007d549008c8aa2852aa59fc6c"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 1
+      },
+      "sha256": "ecbefda1a080275eecb9ce37019dc95aa72f0b32fffaf73e25ae52848bd18ec2"
+    },
+    {
+      "postSlug": "jeju-virtual-office-mail-workflow",
+      "src": "/assets/blog/jeju-virtual-office-mail-workflow/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-card",
+      "headline": [
+        "우편이 오면",
+        "누가 챙겨주나요?"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 0
+      },
+      "sha256": "401271215c035cfa630cd19cbdd30a00491f4e6f08943020a3f1e5b381532ca2"
+    },
+    {
+      "postSlug": "jeju-virtual-office-permits-agencies",
+      "src": "/assets/blog/jeju-virtual-office-permits-agencies/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-card",
+      "headline": [
+        "허가 필요한 업종?",
+        "주소 계약 전 확인"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "src": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+          "sha256": "53a3ccc1d59856d8d832e17d660a04812a48d7538757c6f4370ad6dde71e77b9"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 1
+      },
+      "sha256": "f65b7b4d9410ed6e68e39b10d234a36df04a53090399f2d8ec14688aa09a3561"
+    },
+    {
+      "postSlug": "jeju-virtual-office-registered-mail-parcels",
+      "src": "/assets/blog/jeju-virtual-office-registered-mail-parcels/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-band",
+      "headline": [
+        "등기·택배도",
+        "받을 수 있을까?"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "resident-office-2f",
+          "src": "/assets/maenswer-space/resident-office-2f.webp",
+          "sha256": "59b16e419d82bab0d277dfaf34ebd1a8df95e0007d549008c8aa2852aa59fc6c"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 0
+      },
+      "sha256": "27325b1bd88b7fb06ba65948e04ce62de5be784006d6f3f38992b1c0a7895994"
+    },
+    {
+      "postSlug": "jeju-virtual-office-registration-documents",
+      "src": "/assets/blog/jeju-virtual-office-registration-documents/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-band",
+      "headline": [
+        "사업자등록 전에",
+        "서류부터 챙기세요"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "src": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+          "sha256": "53a3ccc1d59856d8d832e17d660a04812a48d7538757c6f4370ad6dde71e77b9"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 1
+      },
+      "sha256": "013ff928ebd22dc0523b3bb31f2e86be55e01bc8ae638a43358d378790f414a4"
+    },
+    {
+      "postSlug": "jeju-virtual-office-remote-contract",
+      "src": "/assets/blog/jeju-virtual-office-remote-contract/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-bottom",
+      "headline": [
+        "제주에 못 와도?",
+        "계약 전 확인할 것"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "src": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+          "sha256": "53a3ccc1d59856d8d832e17d660a04812a48d7538757c6f4370ad6dde71e77b9"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 1
+      },
+      "sha256": "56906b39a4ade7c500ea416363908730637ddd59ecd1c30599176b5bb8f5797e"
+    },
+    {
+      "postSlug": "jeju-virtual-office-renewal-exit",
+      "src": "/assets/blog/jeju-virtual-office-renewal-exit/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-card",
+      "headline": [
+        "계약 끝나기 전",
+        "놓치지 말아야 할 것"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "resident-office-2f",
+          "src": "/assets/maenswer-space/resident-office-2f.webp",
+          "sha256": "59b16e419d82bab0d277dfaf34ebd1a8df95e0007d549008c8aa2852aa59fc6c"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 1
+      },
+      "sha256": "1bb84bb8c0d9bb8fe5b032489f8d24386392479435d98fd1b6b579dbd77124cb"
+    },
+    {
+      "postSlug": "jeju-virtual-office-startup-timeline",
+      "src": "/assets/blog/jeju-virtual-office-startup-timeline/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-window",
+      "headline": [
+        "창업 준비 중?",
+        "주소는 언제 정할까"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 3
+      },
+      "sha256": "c765957c67ffc8d832c352358426282ac4ef47630565d022410afd2d48cb4e09"
+    },
+    {
+      "postSlug": "jeju-virtual-office-total-cost",
+      "src": "/assets/blog/jeju-virtual-office-total-cost/thumbnail-khaki-orange-v1.webp",
+      "width": 1500,
+      "height": 1000,
+      "layout": "photo-window",
+      "headline": [
+        "월 요금보다",
+        "총액을 보세요"
+      ],
+      "brand": {
+        "khaki": "#566247",
+        "deepKhaki": "#2C382B",
+        "orange": "#E2772D",
+        "ivory": "#FFF7EA",
+        "approvedOn": "2026-12-24"
+      },
+      "sources": [
+        {
+          "sourcePhotoId": "coworking-lounge-2f",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "sha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32"
+        }
+      ],
+      "art": {
+        "src": "design/thumbnail-symbols-20261224.png",
+        "sha256": "9f52548accbe34a2f1e2cc09c5407cb9b1cc47ee5a86a88926754ab988041899",
+        "origin": "ai-generated-editorial-illustration",
+        "icon": 1
+      },
+      "sha256": "6c39d7ddafac34680b053831b55791a692da4863867b226cfa3f1af106fd5e99"
+    }
+  ]
+}

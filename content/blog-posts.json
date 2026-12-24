@@ -1454,7 +1454,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-basics/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹 · 실제 공간 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘주소만 필요할 때 / 이것부터 확인’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-coworking-or-cafe",
@@ -1701,6 +1717,22 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-coworking-or-cafe/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "fixed-desk-2f",
+        "sourcePhotoIds": [
+          "fixed-desk-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 고정석 · 실제 공간 사진",
+        "alt": "2층 라운지 고정석의 실제 사진에 ‘카페에서 일할까? / 사무실에서 일할까?’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 고정석의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
     },
     {
@@ -1949,7 +1981,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-total-cost/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹 · 실제 공간 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘월 요금보다 / 총액을 보세요’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-coworking-price-inclusions",
@@ -2196,6 +2244,23 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-coworking-price-inclusions/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "fixed-desk-2f",
+        "sourcePhotoIds": [
+          "fixed-desk-2f",
+          "self-service-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 고정석·브로우허브존 셀프테리아 실제 사진",
+        "alt": "2층 라운지 고정석의 실제 사진에 ‘이 가격에 / 어디까지 포함?’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 고정석의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목을 배치한 편집 썸네일"
       }
     },
     {
@@ -2447,7 +2512,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-registration-documents/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "focus-meeting-2f-wide",
+        "sourcePhotoIds": [
+          "focus-meeting-2f-wide"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 더포커스 미팅룸 · 실제 공간 사진",
+        "alt": "2층 더포커스 미팅룸의 실제 사진에 ‘사업자등록 전에 / 서류부터 챙기세요’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 더포커스 미팅룸의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-coworking-first-day",
@@ -2694,6 +2775,22 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-coworking-first-day/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹 · 실제 공간 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘처음 오시나요? / 이렇게 준비하세요’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
     },
     {
@@ -2945,7 +3042,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-industry-check/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "resident-office-2f",
+        "sourcePhotoIds": [
+          "resident-office-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 상주 오피스 · 실제 공간 사진",
+        "alt": "2층 상주 오피스의 실제 사진에 ‘내 업종도 될까? / 계약 전에 확인’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 상주 오피스의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-freelancer-focus-workspace",
@@ -3192,6 +3305,22 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-freelancer-focus-workspace/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "fixed-desk-2f",
+        "sourcePhotoIds": [
+          "fixed-desk-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 고정석 · 실제 공간 사진",
+        "alt": "2층 라운지 고정석의 실제 사진에 ‘일이 잘 풀리는 / 나만의 집중 자리’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 고정석의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
     },
     {
@@ -3443,7 +3572,24 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-home-address/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f",
+          "resident-office-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹·상주 오피스 실제 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘집 주소 대신 / 사업 주소를 따로’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목을 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-coworking-seat-types",
@@ -3689,6 +3835,23 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-coworking-seat-types/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "fixed-desk-2f",
+        "sourcePhotoIds": [
+          "fixed-desk-2f",
+          "coworking-lounge-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 고정석·라운지 코워킹 실제 사진",
+        "alt": "2층 라운지 고정석의 실제 사진에 ‘자유석? 고정석? / 내게 맞는 자리는’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 고정석의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목을 배치한 편집 썸네일"
       }
     },
     {
@@ -3940,7 +4103,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-startup-timeline/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹 · 실제 공간 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘창업 준비 중? / 주소는 언제 정할까’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-startup-office-budget",
@@ -4187,6 +4366,22 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-startup-office-budget/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "self-service-2f",
+        "sourcePhotoIds": [
+          "self-service-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 브로우허브존 셀프테리아 · 실제 공간 사진",
+        "alt": "2층 브로우허브존 셀프테리아의 실제 사진에 ‘작게 시작해도 / 공간은 제대로’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 브로우허브존 셀프테리아의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
     },
     {
@@ -4438,7 +4633,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-remote-contract/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "focus-meeting-2f-wide",
+        "sourcePhotoIds": [
+          "focus-meeting-2f-wide"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 더포커스 미팅룸 · 실제 공간 사진",
+        "alt": "2층 더포커스 미팅룸의 실제 사진에 ‘제주에 못 와도? / 계약 전 확인할 것’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 더포커스 미팅룸의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-small-team-project-office",
@@ -4685,6 +4896,23 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-small-team-project-office/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f",
+          "focus-meeting-2f-wide"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹·더포커스 미팅룸 실제 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘우리 팀 제주 출근 / 어떤 공간이 맞을까’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목을 배치한 편집 썸네일"
       }
     },
     {
@@ -4933,7 +5161,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-mail-workflow/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹 · 실제 공간 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘우편이 오면 / 누가 챙겨주나요?’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-online-interview-video-workspace",
@@ -5180,6 +5424,22 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-online-interview-video-workspace/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "focus-meeting-2f-wide",
+        "sourcePhotoIds": [
+          "focus-meeting-2f-wide"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 더포커스 미팅룸 · 실제 공간 사진",
+        "alt": "2층 더포커스 미팅룸의 실제 사진에 ‘중요한 화상회의 / 장소부터 점검’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 더포커스 미팅룸의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
     },
     {
@@ -5428,7 +5688,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-registered-mail-parcels/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "resident-office-2f",
+        "sourcePhotoIds": [
+          "resident-office-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 상주 오피스 · 실제 공간 사진",
+        "alt": "2층 상주 오피스의 실제 사진에 ‘등기·택배도 / 받을 수 있을까?’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 상주 오피스의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-coworking-phone-call-rules",
@@ -5675,6 +5951,22 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-coworking-phone-call-rules/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "focus-meeting-2f-wide",
+        "sourcePhotoIds": [
+          "focus-meeting-2f-wide"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 더포커스 미팅룸 · 실제 공간 사진",
+        "alt": "2층 더포커스 미팅룸의 실제 사진에 ‘통화 많은 날 / 자리 선택은 이렇게’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 더포커스 미팅룸의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
     },
     {
@@ -5926,7 +6218,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-online-seller-virtual-office-addresses/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "fixed-desk-2f",
+        "sourcePhotoIds": [
+          "fixed-desk-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 고정석 · 실제 공간 사진",
+        "alt": "2층 라운지 고정석의 실제 사진에 ‘쇼핑몰 주소 / 반품지도 같을까?’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 고정석의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-desk-meeting-room-workflow",
@@ -6173,6 +6481,23 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-desk-meeting-room-workflow/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f",
+          "focus-meeting-2f-wide"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹·더포커스 미팅룸 실제 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘일하다 미팅할 때 / 한곳에서 준비하기’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목을 배치한 편집 썸네일"
       }
     },
     {
@@ -6424,7 +6749,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-tax-office-address-precheck/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "focus-meeting-2f-wide",
+        "sourcePhotoIds": [
+          "focus-meeting-2f-wide"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 더포커스 미팅룸 · 실제 공간 사진",
+        "alt": "2층 더포커스 미팅룸의 실제 사진에 ‘제주 사업자등록 / 계약 전 묻는 질문’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 더포커스 미팅룸의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-airport-business-workspace-plan",
@@ -6675,6 +7016,22 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-airport-business-workspace-plan/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹 · 실제 공간 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘제주 출장 하루 / 일할 곳부터 정하기’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
     },
     {
@@ -7001,7 +7358,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-permits-agencies/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "focus-meeting-2f-wide",
+        "sourcePhotoIds": [
+          "focus-meeting-2f-wide"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 더포커스 미팅룸 · 실제 공간 사진",
+        "alt": "2층 더포커스 미팅룸의 실제 사진에 ‘허가 필요한 업종? / 주소 계약 전 확인’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 더포커스 미팅룸의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-one-week-workation-coworking",
@@ -7248,6 +7621,22 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-one-week-workation-coworking/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "sky-rooftop-6f",
+        "sourcePhotoIds": [
+          "sky-rooftop-6f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "6층 스카이 루프탑 · 실제 공간 사진",
+        "alt": "6층 스카이 루프탑의 실제 사진에 ‘일주일 제주살이 / 일과 여행의 균형’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 6층 스카이 루프탑의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
     },
     {
@@ -7499,7 +7888,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-address-change/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹 · 실제 공간 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘주소 바꿀 때 / 우편도 함께 챙기기’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-coworking-monthly-cost-formula",
@@ -7746,6 +8151,22 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-coworking-monthly-cost-formula/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "fixed-desk-2f",
+        "sourcePhotoIds": [
+          "fixed-desk-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 고정석 · 실제 공간 사진",
+        "alt": "2층 라운지 고정석의 실제 사진에 ‘한 달에 몇 번? / 계산하면 보입니다’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 고정석의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
     },
     {
@@ -7997,7 +8418,23 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-renewal-exit/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "resident-office-2f",
+        "sourcePhotoIds": [
+          "resident-office-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 상주 오피스 · 실제 공간 사진",
+        "alt": "2층 상주 오피스의 실제 사진에 ‘계약 끝나기 전 / 놓치지 말아야 할 것’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 상주 오피스의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-coworking-tour-checklist",
@@ -8244,6 +8681,23 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-coworking-tour-checklist/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "sourcePhotoIds": [
+          "coworking-lounge-2f",
+          "self-service-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 코워킹·브로우허브존 셀프테리아 실제 사진",
+        "alt": "2층 라운지 코워킹의 실제 사진에 ‘사진 다음엔 / 직접 보고 고르세요’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목을 배치한 편집 썸네일"
       }
     },
     {
@@ -8492,7 +8946,24 @@
         "actualPhotos": 5,
         "infographics": 5
       },
-      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다."
+      "regionalNote": "제주에서 비상주 주소로 사업자등록을 준비한다면 주소 계약 전에 실제 업종·영업 방식·시설 요건을 관할 세무서와 업종 담당 기관에 확인하세요. 허가·등록·신고 대상은 주소 적합성과 진행 순서를 먼저 확인한 뒤 등록 준비를 권합니다.",
+      "thumbnail": {
+        "src": "/assets/blog/jeju-virtual-office-coworking-combination/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "fixed-desk-2f",
+        "sourcePhotoIds": [
+          "fixed-desk-2f",
+          "focus-meeting-2f-wide"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 라운지 고정석·더포커스 미팅룸 실제 사진",
+        "alt": "2층 라운지 고정석의 실제 사진에 ‘주소도, 일할 곳도 / 필요해졌다면’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 라운지 고정석의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목을 배치한 편집 썸네일"
+      }
     },
     {
       "slug": "jeju-coworking-first-week-review",
@@ -8739,6 +9210,22 @@
       "imagePolicy": {
         "actualPhotos": 5,
         "infographics": 5
+      },
+      "thumbnail": {
+        "src": "/assets/blog/jeju-coworking-first-week-review/thumbnail-khaki-orange-v1.webp",
+        "width": 1500,
+        "height": 1000,
+        "kind": "thumbnail",
+        "origin": "official-photo-editorial-design",
+        "sourcePhotoId": "self-service-2f",
+        "sourcePhotoIds": [
+          "self-service-2f"
+        ],
+        "sourcePage": "https://www.maenswer.com/",
+        "sourceLabel": "2층 브로우허브존 셀프테리아 · 실제 공간 사진",
+        "alt": "2층 브로우허브존 셀프테리아의 실제 사진에 ‘공유오피스 첫 주 / 잘 맞는지 돌아보기’ 제목을 배치한 블로그 썸네일",
+        "caption": "맨써드림스페이스 2층 브로우허브존 셀프테리아의 실제 모습으로 구성한 주제 안내입니다.",
+        "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
     }
   ],
