@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {verifySpacePhoto} from './validate-space-photos.mjs';
 
-// Render exact Korean headings and information cards. Photography is generated separately.
+// Render exact Korean information graphics; actual facility photography stays unchanged.
 const root = path.resolve(import.meta.dirname, '..');
 const plan = JSON.parse(fs.readFileSync(path.join(root, 'content/blog-image-plan.json'), 'utf8'));
 const scratch = path.join(root, '.openai', 'blog-media-v2');
@@ -13,6 +13,7 @@ const coversOnly = process.argv.includes('--covers-only');
 const actualSpaceOnly = process.argv.includes('--actual-space-only');
 if(cardsOnly && coversOnly)throw new Error('Choose either --cards-only or --covers-only.');
 const selected = process.argv.find(argument => argument.startsWith('--post='))?.slice(7);
+const series = process.argv.find(argument => argument.startsWith('--series='))?.slice(9);
 fs.mkdirSync(scratch, {recursive:true});
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const font = 'Noto Sans CJK KR';
@@ -44,6 +45,43 @@ function svg(contents) {
 }
 function card(post, image) {
   const t = post.theme, ink = '#20352F', paper = '#FFFCF6';
+  if(image.layout==='guide-cover') {
+    const fg=contrast(t.background), headline=image.headline.flatMap(line=>wrap(line,13));
+    if(headline.length>3)throw new Error(`${post.slug}: cover headline is too long.`);
+    let body=rect(0,0,W,H,t.background)+rect(0,0,22,H,t.accent);
+    body+=text(84,102,'맨써컴퍼니',36,fg,700);
+    body+=text(84,168,post.cover.kicker.split(' / ')[0],30,fg,500,'opacity=".8"');
+    body+=text(1418,104,String(post.number-11).padStart(2,'0')+' / 30',30,fg,500,'text-anchor="end" opacity=".65"');
+    body+=lines(80,316,headline,91,fg,700,1.25);
+    image.items.forEach((label,i)=>{
+      const x=84+(i%2)*674,y=614+Math.floor(i/2)*130;
+      body+=rect(x,y,650,108,i===0?t.accent:'#FFFCF6',20);
+      body+=text(x+28,y+69,String(i+1).padStart(2,'0'),29,i===0?contrast(t.accent):ink,500,'opacity=".6"');
+      body+=text(x+92,y+69,label,43,i===0?contrast(t.accent):ink,700);
+    });
+    body+=text(84,941,'실제 공간 사진 5장 · 인포그래픽 5장으로 읽는 이용 안내',27,fg,500,'opacity=".8"');
+    return svg(body);
+  }
+  if(image.layout==='guide-grid'||image.layout==='guide-steps') {
+    let body=rect(0,0,W,H,paper)+rect(0,0,18,H,t.background);
+    body+=text(72,83,'맨써컴퍼니  /  '+post.cover.kicker.split(' / ')[0],28,ink,500);
+    const heading=wrap(image.title,20),size=heading.length>1?56:74;
+    if(heading.length>2)throw new Error(`${post.slug}: infographic heading is too long.`);
+    body+=lines(72,heading.length>1?155:190,heading,size,ink,700,1.2);
+    body+=rect(72,244,1356,3,t.background);
+    image.items.forEach((label,i)=>{
+      const grid=image.layout==='guide-grid',x=grid?72+(i%2)*690:72,y=grid?280+Math.floor(i/2)*292:274+i*146;
+      const width=grid?666:1356,height=grid?270:128,fill=i===0?t.background:'#EEEFE7',fg=i===0?contrast(t.background):ink;
+      body+=rect(x,y,width,height,fill,24);
+      body+=text(x+32,y+(grid?66:78),String(i+1).padStart(2,'0'),grid?34:42,fg,500,'opacity=".6"');
+      const wrapped=wrap(label,grid?12:20),fontSize=grid?50:56;
+      body+=lines(x+(grid?32:128),y+(grid?145:79)-(wrapped.length-1)*(grid?10:28),wrapped,fontSize,fg,700,1.25);
+    });
+    body+=rect(72,899,1356,2,'#CED4CB');
+    body+=text(72,953,'본문의 비교 기준과 확인 질문을 정리한 인포그래픽',27,'#5C6B5E',500);
+    body+=text(1428,953,'맨써컴퍼니',30,ink,700,'text-anchor="end"');
+    return svg(body);
+  }
   let body = rect(0,0,W,H,paper) + rect(0,0,18,H,t.background);
   body += text(72,83,'맨써컴퍼니  /  '+post.cover.kicker.split(' / ')[0],28,ink,500);
   body += text(72,190,image.title,74,ink,700);
@@ -153,6 +191,10 @@ function render(contents, post, image) {
   const output=path.resolve(root,'public',image.src.replace(/^\//,''));
   if(!output.startsWith(path.join(root,'public/assets/blog')+path.sep)) throw new Error('Invalid media output');
   fs.mkdirSync(path.dirname(output),{recursive:true});
+  if(image.src.endsWith('.svg')) {
+    fs.writeFileSync(output,contents);
+    return {src:image.src,width:W,height:H,bytes:fs.statSync(output).size};
+  }
   const name=post.slug+'-'+path.basename(image.src,'.webp'), source=path.join(scratch,name+'.svg'), png=path.join(scratch,name+'.png');
   fs.writeFileSync(source,contents);
   let result=spawnSync('inkscape',[source,'--export-type=png','--export-filename='+png],{encoding:'utf8'});
@@ -172,11 +214,12 @@ function render(contents, post, image) {
 const results=[];
 for(const post of plan.posts) {
   if(selected && selected!==post.slug) continue;
+  if(series && series!==post.series)continue;
   if(actualSpaceOnly && !post.cover.sourcePhotoId)continue;
   if(!coversOnly)for(const image of post.images.filter(i=>i.kind==='card')) results.push(render(card(post,image),post,image));
   if(!cardsOnly) {
     const image=post.images.find(i=>i.kind==='cover');
-    results.push(render(cover(post),post,image));
+    if(image)results.push(render(cover(post),post,image));
   }
 }
 console.log(JSON.stringify({created:results.length,results}));
