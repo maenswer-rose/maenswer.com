@@ -61,7 +61,7 @@ const menus=JSON.parse(menusMatch[1]),blogMenu=menus.find(m=>m.label==='블로�
 blogMenu.items=[['전체 글','/blog/','카테고리와 검색으로 찾아보기'],...data.categories.map(c=>[c.label,'/blog/?category='+c.id,c.description])];
 fs.writeFileSync(navigationPath,navigation.replace(menusMatch[0],'const menus='+JSON.stringify(menus)+';'));
 const header=home.match(/<header\b[\s\S]*?<\/header>/)[0].replaceAll('href="#main"','href="/"');
-const footer=home.match(/<footer\b[\s\S]*?<\/footer>/)[0].replaceAll('href="#main"','href="/"');
+const footer=home.match(/<footer\b[\s\S]*?<\/footer>/)[0].replaceAll('href="#main"','href="/"').replace('맨써컴퍼니 홈페이지 미리보기','맨써컴퍼니 블로그');
 const chevron='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 const status=post=>published(post)?'<span class="published-pill">이용 안내</span>':'<span class="draft-pill">작성 초안</span>';
 const date=iso=>iso.slice(0,10).replaceAll('-','.');
