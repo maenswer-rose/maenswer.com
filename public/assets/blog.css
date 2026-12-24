@@ -69,6 +69,9 @@
 .article-figure { margin:26px 0 36px; }
 .article-figure--hero { margin-top:0; margin-bottom:38px; }
 .article-figure img { display:block; width:100%; height:auto; border-radius:8px; background:#eeeade; }
+.article-image-link { display:block; cursor:zoom-in; border-radius:8px; }
+.article-image-link:focus-visible { outline:3px solid var(--orange); outline-offset:5px; }
+.article-figure--card img { border:1px solid #e2e5db; }
 .article-figure figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 16px; margin-top:9px; color:var(--muted); font-size:14px; line-height:1.7; }
 .article-figure figcaption small { font-size:12px; color:#74806f; }
 .article-body section { margin-bottom:36px; scroll-margin-top:112px; }

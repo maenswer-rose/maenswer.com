@@ -138,43 +138,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/jeju-virtual-office-checklist/01.webp",
-          "alt": "밝은 공유오피스 상담 테이블에서 크림색 재킷을 입은 여성이 남성 예비 창업자에게 우편 관리와 사무 공간 이용을 설명하는 장면",
-          "caption": "비상주오피스 상담에서는 주소 이용뿐 아니라 우편 관리와 공간 이용 조건을 함께 확인합니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/jeju-virtual-office-checklist/v2-cover.webp",
+          "alt": "비상주 계약 / 놓치기 쉬운 / 7가지라는 제목의 블로그 표지",
+          "caption": "이용 목적부터 우편 관리, 비용과 계약 조건까지. 상담 전에 준비할 질문을 정리합니다.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "purpose",
-          "src": "/assets/blog/jeju-virtual-office-checklist/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 남성 고객과 마주 앉아 사업 목적을 메모하고 일정표를 함께 살펴보는 장면",
-          "caption": "사업 목적과 이용 일정을 먼저 정리하면 상담할 때 필요한 조건을 구체적으로 전달할 수 있습니다.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "seven-checks",
-          "src": "/assets/blog/jeju-virtual-office-checklist/03.webp",
-          "alt": "크림색 재킷을 입은 여성이 클립보드의 확인 항목을 손가락으로 짚어 남성 고객에게 설명하는 장면",
-          "caption": "계약서를 읽을 때는 우편 수령, 이용 범위, 추가 비용처럼 놓치기 쉬운 항목을 하나씩 확인하세요.",
+          "kind": "photo",
+          "src": "/assets/blog/jeju-virtual-office-checklist/v2-photo-1.webp",
+          "alt": "네이비 재킷을 입은 사업가가 상담 노트에 이용 목적을 적는 장면",
+          "caption": "주소 이용, 우편 관리, 회의 공간 중 무엇이 필요한지 먼저 정리해 상담을 준비합니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "compare",
-          "src": "/assets/blog/jeju-virtual-office-checklist/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 서로 다른 두 제안서를 책상 위에 펼치고 계산기와 메모를 이용해 비교하는 장면",
-          "caption": "두 제안서를 같은 조건으로 펼쳐 놓고 비교하면 월 요금 외에 포함되는 서비스도 살펴보기 좋습니다.",
+          "kind": "photo",
+          "src": "/assets/blog/jeju-virtual-office-checklist/v2-photo-2.webp",
+          "alt": "계약 서류 두 묶음과 계산기, 우편 봉투를 나란히 둔 책상",
+          "caption": "요금뿐 아니라 포함 서비스와 계약 기간까지 같은 기준으로 비교해 보세요.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "seven-checks",
+          "kind": "card",
+          "src": "/assets/blog/jeju-virtual-office-checklist/v2-card-1.webp",
+          "alt": "계약 전, 7가지 확인: 이용 목적, 기간과 시작일, 요금·추가 비용, 우편 수령, 공간 이용, 갱신·중도 종료, 담당자·준비 자료",
+          "caption": "계약 전 확인할 일곱 항목을 한 장에 모았습니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "ask",
-          "src": "/assets/blog/jeju-virtual-office-checklist/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 업무용 전화를 하며 고객이 준비할 질문을 노트에 적는 장면",
-          "caption": "상담 전에 질문을 노트에 적어 두면 이용 조건과 준비할 자료를 빠뜨리지 않고 확인할 수 있습니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/jeju-virtual-office-checklist/v2-card-2.webp",
+          "alt": "상담 전에 적어둘 것: 업종과 이용 목적, 이용 시작 시점, 우편 관리 방식, 전체 이용 비용",
+          "caption": "업종과 시작일, 우편 관리와 비용에 관한 질문을 함께 준비하세요.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     },
@@ -223,43 +233,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/jeju-coworking-day-or-month/01.webp",
-          "alt": "크림색 재킷을 입은 여성이 가방과 노트북을 들고 밝은 공유오피스에서 자신의 업무 자리를 고르는 장면",
-          "caption": "공유오피스는 머무는 기간과 일하는 방식에 맞춰 자리를 고르는 것부터 시작합니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/jeju-coworking-day-or-month/v2-cover.webp",
+          "alt": "하루 이용? / 월 이용? / 내게 맞는 선택라는 제목의 블로그 표지",
+          "caption": "내가 머무는 날짜와 일하는 방식에 맞춰 공유오피스 이용 형태를 골라보세요.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "schedule",
-          "src": "/assets/blog/jeju-coworking-day-or-month/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 테이블의 종이 달력에 업무 날짜를 표시하며 월간 일정을 계획하는 장면",
-          "caption": "달력에 실제 이용할 날짜를 표시해 두면 하루 이용과 월 이용 중 어떤 방식이 맞는지 비교하기 쉽습니다.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "work-style",
-          "src": "/assets/blog/jeju-coworking-day-or-month/03.webp",
-          "alt": "공유오피스 책상에서 크림색 재킷을 입은 여성이 노트북으로 작업하고 가까이에 전원과 헤드셋, 회의용 노트가 정돈된 장면",
-          "caption": "노트북 작업과 온라인 회의에 필요한 전원, 소음 환경, 장비 조건을 함께 살펴보세요.",
+          "kind": "photo",
+          "src": "/assets/blog/jeju-coworking-day-or-month/v2-photo-1.webp",
+          "alt": "플래너와 노트북, 이어폰을 정리한 업무 책상",
+          "caption": "실제 출근할 날짜와 시간을 적어 두면 필요한 이용 방식을 비교하기 쉽습니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "cost",
-          "src": "/assets/blog/jeju-coworking-day-or-month/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 두 가지 이용 안내서를 비교하며 남성 상담 담당자와 비용에 포함되는 항목을 확인하는 장면",
-          "caption": "이용 안내서를 비교할 때는 요금과 함께 포함 시간과 추가 비용을 같은 기준으로 확인합니다.",
+          "kind": "photo",
+          "src": "/assets/blog/jeju-coworking-day-or-month/v2-photo-2.webp",
+          "alt": "오픈 데스크와 독립 업무 자리가 함께 보이는 공유 업무 공간",
+          "caption": "좌석과 이용 시간, 회의 공간 등 포함 조건을 함께 살펴보고 이용료를 비교하세요.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "work-style",
+          "kind": "card",
+          "src": "/assets/blog/jeju-coworking-day-or-month/v2-card-1.webp",
+          "alt": "나는 어떤 이용이 맞을까?: 하루 이용 — 필요한 날짜 중심, 월 이용 — 반복 방문 일정 중심, 함께 확인 — 시간·좌석·추가 비용",
+          "caption": "하루 이용과 월 이용은 내 방문 일정과 업무 방식에 맞춰 비교합니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "inquiry",
-          "src": "/assets/blog/jeju-coworking-day-or-month/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 안내 데스크에서 남성 직원과 이용 날짜를 조율하는 장면",
-          "caption": "이용하고 싶은 날짜와 시간을 미리 전달하면 가능한 좌석과 예약 방법을 구체적으로 안내받을 수 있습니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/jeju-coworking-day-or-month/v2-card-2.webp",
+          "alt": "예약 문의, 이렇게 준비: 방문할 날짜, 한 주의 이용 횟수, 도착·마감 시간, 필요한 시설",
+          "caption": "날짜와 이용 시간, 필요한 시설을 함께 알려주면 상담 내용을 구체화하기 좋습니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     },
@@ -308,43 +328,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/jeju-meeting-room-before-booking/01.webp",
-          "alt": "차분한 미팅룸에서 크림색 재킷을 입은 여성과 두 명의 성인 사업가가 회의를 준비하는 장면",
-          "caption": "회의 목적과 참석 인원에 맞는 공간인지 테이블 배치와 화면 위치를 함께 살펴봅니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/jeju-meeting-room-before-booking/v2-cover.webp",
+          "alt": "회의실 예약 / 장비·인원·동선 / 이것부터라는 제목의 블로그 표지",
+          "caption": "회의 당일의 준비를 줄일 수 있도록 예약 전에 확인할 항목을 모았습니다.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "people",
-          "src": "/assets/blog/jeju-meeting-room-before-booking/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 회의 참석 인원을 생각하며 의자와 테이블 배치를 점검하는 장면",
-          "caption": "참석자가 모두 편하게 앉고 자료를 볼 수 있도록 인원과 진행 방식에 맞는 좌석 배치를 확인하세요.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "equipment",
-          "src": "/assets/blog/jeju-meeting-room-before-booking/03.webp",
-          "alt": "크림색 재킷을 입은 여성이 남성 동료와 노트북을 대형 모니터에 연결하고 화면 공유를 점검하는 장면",
-          "caption": "발표에 사용할 노트북을 모니터에 연결해 보면 필요한 단자와 화면 공유 방식을 미리 점검할 수 있습니다.",
+          "kind": "photo",
+          "src": "/assets/blog/jeju-meeting-room-before-booking/v2-photo-1.webp",
+          "alt": "여섯 좌석과 모니터가 보이는 비어 있는 미팅룸",
+          "caption": "인원과 진행 방식에 맞는 좌석 배치인지 먼저 확인해 보세요.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "arrival",
-          "src": "/assets/blog/jeju-meeting-room-before-booking/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 건물의 밝은 입구에서 방문한 남성 고객을 맞이하고 이동 방향을 안내하는 장면",
-          "caption": "처음 방문하는 참석자를 위해 주차 위치와 건물 입구에서 회의실까지의 이동 방법을 함께 안내하세요.",
+          "kind": "photo",
+          "src": "/assets/blog/jeju-meeting-room-before-booking/v2-photo-2.webp",
+          "alt": "건물 입구에서 엘리베이터로 이어지는 방문 동선",
+          "caption": "주소와 이용 층, 입장 방법을 한 번에 정리해 참석자에게 안내합니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "equipment",
+          "kind": "card",
+          "src": "/assets/blog/jeju-meeting-room-before-booking/v2-card-1.webp",
+          "alt": "장비는 연결까지 확인: 화면 공유, 단자·케이블, 인터넷·음향, 보드·필기 도구",
+          "caption": "장비 보유 여부와 실제 연결 방식까지 확인할 항목입니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "time",
-          "src": "/assets/blog/jeju-meeting-room-before-booking/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 회의 시작 전에 물잔과 노트, 연결 케이블을 정리하며 준비 시간을 확인하는 장면",
-          "caption": "회의 시작 전 장비와 준비물을 정리할 시간을 고려해 예약 시간과 입장 가능한 시간을 확인합니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/jeju-meeting-room-before-booking/v2-card-2.webp",
+          "alt": "회의 시간만 예약하나요?: 준비 — 장비 연결·좌석 확인, 회의 — 예약 범위 안에서 진행, 정리 — 퇴실·반납 기준 확인",
+          "caption": "준비와 정리 시간을 함께 고려해 입실·퇴실 조건을 문의하세요.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     },
@@ -394,43 +424,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/seminar-venue-planning-checklist/01.webp",
-          "alt": "크림색 재킷을 입은 여성이 소규모 성인 사업가 교육장에서 강의를 준비하는 장면",
-          "caption": "세미나 장소는 강사와 수강생이 사용할 자리, 화면, 실습 환경을 함께 고려해 고릅니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/seminar-venue-planning-checklist/v2-cover.webp",
+          "alt": "강의장 고를 때 / 꼭 확인할 / 체크리스트라는 제목의 블로그 표지",
+          "caption": "좌석 배치부터 진행 동선까지, 교육 목적에 맞는 공간을 준비하는 순서입니다.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "class-type",
-          "src": "/assets/blog/seminar-venue-planning-checklist/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 실습 수업에 맞게 책상 배치를 설명하며 남성 운영자와 상의하는 장면",
-          "caption": "노트북 실습이 있는 수업이라면 화면이 보이는 방향과 책상 위 작업 공간을 먼저 점검하세요.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "venue-checks",
-          "src": "/assets/blog/seminar-venue-planning-checklist/03.webp",
-          "alt": "크림색 재킷을 입은 여성과 남성 기술 담당자가 교육장의 마이크, 화면, 노트북과 전원을 점검하는 장면",
-          "caption": "수업 전에 마이크, 화면 연결, 전원 위치를 확인하면 필요한 장비를 빠짐없이 준비하기 좋습니다.",
+          "kind": "photo",
+          "src": "/assets/blog/seminar-venue-planning-checklist/v2-photo-1.webp",
+          "alt": "실습과 토론에 맞게 책상을 배치한 소규모 교육장",
+          "caption": "강의 중심인지 실습 중심인지에 따라 자리와 이동 공간을 다르게 준비합니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "run-sheet",
-          "src": "/assets/blog/seminar-venue-planning-checklist/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 교육장 앞 테이블에서 행사 진행표와 작은 시계를 보며 준비 순서를 정리하는 장면",
-          "caption": "준비부터 입장, 강의, 정리까지 진행 순서를 적어 두고 장소 이용 시간과 맞춰 봅니다.",
+          "kind": "photo",
+          "src": "/assets/blog/seminar-venue-planning-checklist/v2-photo-2.webp",
+          "alt": "마이크와 타이머, 진행 자료를 준비한 강의자 테이블",
+          "caption": "접수부터 장비 점검, 수업과 정리까지 진행표에 차례로 적어 봅니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "venue-checks",
+          "kind": "card",
+          "src": "/assets/blog/seminar-venue-planning-checklist/v2-card-1.webp",
+          "alt": "공간에 물어볼 5가지: 인원과 좌석 배치, 화면과 뒷자리 시야, 음향·인터넷·전원, 준비물과 설치 시간, 음료·음식·정리 규정",
+          "caption": "장소 운영자에게 확인할 내용을 수업 목적과 함께 정리했습니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "request",
-          "src": "/assets/blog/seminar-venue-planning-checklist/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 공간 운영 담당자와 강의 목적을 상담하며 자리 배치 그림이 있는 노트를 보여주는 장면",
-          "caption": "장소를 문의할 때 수업 목적과 희망 좌석 배치를 함께 전달하면 필요한 조건을 설명하기 쉽습니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/seminar-venue-planning-checklist/v2-card-2.webp",
+          "alt": "장소 문의의 네 가지 정보: 대상과 인원, 강의·실습 방식, 사용할 장비, 준비 포함 이용 시간",
+          "caption": "대상 인원과 수업 방식, 장비와 전체 이용 시간을 함께 전달하세요.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     },
@@ -479,43 +519,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/jeju-workation-workspace-plan/01.webp",
-          "alt": "크림색 재킷을 입은 여성이 제주를 연상시키는 바다 전망 창가의 업무 공간에서 노트북으로 일하는 장면",
-          "caption": "제주에서 머물며 일하는 일정에는 풍경을 즐기는 시간과 집중할 업무 시간을 함께 설계합니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/jeju-workation-workspace-plan/v2-cover.webp",
+          "alt": "제주 워케이션 / 일할 공간부터 / 준비하세요라는 제목의 블로그 표지",
+          "caption": "여행 일정과 업무 시간을 함께 놓고 제주에서 일할 자리를 준비해 보세요.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "work-blocks",
-          "src": "/assets/blog/jeju-workation-workspace-plan/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 여행 가방 옆 테이블에서 체류 일정과 업무 시간을 노트에 정리하는 장면",
-          "caption": "체류 일정에 업무 시간을 먼저 표시하고 이동과 휴식 시간을 그다음에 배치해 보세요.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "workspace",
-          "src": "/assets/blog/jeju-workation-workspace-plan/03.webp",
-          "alt": "크림색 재킷을 입은 여성이 정돈된 업무 책상에서 헤드셋과 노트북을 이용해 온라인 회의를 준비하는 장면",
-          "caption": "온라인 회의가 있다면 조용한 자리, 인터넷 연결, 헤드셋 사용 환경을 미리 확인합니다.",
+          "kind": "photo",
+          "src": "/assets/blog/jeju-workation-workspace-plan/v2-photo-1.webp",
+          "alt": "해안 풍경을 바라보는 창가의 업무 책상과 여행 가방",
+          "caption": "체류 일정에 업무 시간을 먼저 넣고 이동과 휴식 시간을 함께 배치해 봅니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "packing",
-          "src": "/assets/blog/jeju-workation-workspace-plan/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 책상 위에서 노트북 가방에 충전기, 이어폰과 노트를 챙기는 장면",
-          "caption": "노트북과 함께 충전기, 이어폰, 업무용 노트를 챙겨 두면 도착 후 필요한 준비를 줄일 수 있습니다.",
+          "kind": "photo",
+          "src": "/assets/blog/jeju-workation-workspace-plan/v2-photo-2.webp",
+          "alt": "노트북과 충전기, 이어폰을 한데 챙긴 업무용 가방",
+          "caption": "업무 도구를 한 묶음으로 준비하고 현장 장비와의 연결 방식도 미리 확인하세요.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "workspace",
+          "kind": "card",
+          "src": "/assets/blog/jeju-workation-workspace-plan/v2-card-1.webp",
+          "alt": "일할 공간에서 확인할 것: 예약 날짜·시간, 인터넷과 전원, 통화·온라인 회의, 숙소에서 이동 동선",
+          "caption": "풍경과 함께 실제 업무에 필요한 환경도 확인할 항목입니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "book",
-          "src": "/assets/blog/jeju-workation-workspace-plan/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 밝은 업무 라운지에서 남성 담당자와 며칠간 사용할 공간에 대해 이야기하는 장면",
-          "caption": "머무는 날짜와 업무 목적을 함께 알려주면 일정에 맞는 공간 이용 방법을 상담하기 좋습니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/jeju-workation-workspace-plan/v2-card-2.webp",
+          "alt": "체류와 업무를 함께 전달: 머무는 기간, 공간이 필요한 날, 집중 업무 시간, 온라인 회의 여부",
+          "caption": "체류 일정 전체와 공간을 사용할 날을 구분해 문의해 보세요.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     },
@@ -564,43 +614,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/ai-marketing-first-step/01.webp",
-          "alt": "크림색 재킷을 입은 여성이 밝은 책상에서 노트북과 사업 노트를 펼쳐 마케팅 계획을 세우는 장면",
-          "caption": "인공지능 마케팅은 도구를 켜기 전에 내 사업과 고객에게 전달할 내용을 정리하는 데서 시작합니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/ai-marketing-first-step/v2-cover.webp",
+          "alt": "인공지능 마케팅 / 첫걸음은 / 고객의 질문라는 제목의 블로그 표지",
+          "caption": "여러 도구를 한꺼번에 익히기보다 고객 질문 하나를 콘텐츠 한 편으로 정리하는 시작을 제안합니다.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "customer",
-          "src": "/assets/blog/ai-marketing-first-step/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 남성 고객의 질문을 듣고 노트에 핵심 내용을 적는 상담 장면",
-          "caption": "고객이 실제로 궁금해하는 내용을 메모해 두면 다음 블로그 글의 질문과 주제를 고르는 데 도움이 됩니다.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "brief",
-          "src": "/assets/blog/ai-marketing-first-step/03.webp",
-          "alt": "크림색 재킷을 입은 여성이 사업 소개 자료, 제품 사진과 작은 메모들을 정리하는 장면",
-          "caption": "사업 소개와 상품 자료를 한곳에 모아 두면 인공지능에 전달할 기본 정보를 빠짐없이 준비할 수 있습니다.",
+          "kind": "photo",
+          "src": "/assets/blog/ai-marketing-first-step/v2-photo-1.webp",
+          "alt": "버건디 니트를 입은 사업가가 고객 질문을 노트에 기록하는 장면",
+          "caption": "최근 상담에서 반복된 고객 질문을 적어 첫 콘텐츠의 주제로 골라보세요.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "prompt",
-          "src": "/assets/blog/ai-marketing-first-step/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 노트북으로 콘텐츠 초안을 작성하고 옆 노트의 사업 정보를 살펴보는 장면",
-          "caption": "사업 정보가 적힌 노트를 보며 초안을 요청하고 고객과 목적에 맞게 내용을 구체화합니다.",
+          "kind": "photo",
+          "src": "/assets/blog/ai-marketing-first-step/v2-photo-2.webp",
+          "alt": "사업 메모와 노트북을 함께 펼친 인공지능 글쓰기 작업 공간",
+          "caption": "내 사업의 정보를 곁에 두고 대상과 목적이 분명한 글 초안을 요청합니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "brief",
+          "kind": "card",
+          "src": "/assets/blog/ai-marketing-first-step/v2-card-1.webp",
+          "alt": "인공지능에 먼저 줄 정보: 고객은 누구인가, 무슨 문제를 돕나, 확인된 자료는 무엇인가, 문의는 어디로 연결하나",
+          "caption": "도구를 쓰기 전에 고객과 문제, 근거 자료, 문의 경로를 정리합니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "review",
-          "src": "/assets/blog/ai-marketing-first-step/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 인쇄된 안내 자료와 노트북 화면을 비교하며 원고를 꼼꼼히 확인하는 장면",
-          "caption": "인공지능이 만든 초안은 원래 안내 자료와 대조해 가격, 조건, 표현을 발행 전에 확인하세요.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/ai-marketing-first-step/v2-card-2.webp",
+          "alt": "발행 전, 사람이 확인: 사실과 근거, 가격·이용 조건, 과장된 표현, 문의 연결",
+          "caption": "인공지능 초안은 원래 자료와 대조하고 안내 조건과 표현을 검수하세요.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     },
@@ -648,43 +708,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/one-blog-many-content-plans/01.webp",
-          "alt": "크림색 재킷을 입은 여성이 노트북, 스마트폰, 카메라를 갖춘 작은 작업 공간에서 하나의 콘텐츠를 여러 형태로 기획하는 장면",
-          "caption": "하나의 블로그 주제를 글, 사진, 짧은 영상으로 풀어내기 위해 사용할 도구와 자료를 준비합니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/one-blog-many-content-plans/v2-cover.webp",
+          "alt": "블로그 하나로 / 인스타·클립까지 / 콘텐츠 확장라는 제목의 블로그 표지",
+          "caption": "하나의 핵심 질문을 글, 사진 문구, 짧은 영상 구성으로 나누어 기획하는 예시입니다.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "one-question",
-          "src": "/assets/blog/one-blog-many-content-plans/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 한 가지 고객 질문을 중심으로 여러 장의 작은 메모를 배열하며 콘텐츠 흐름을 정리하는 장면",
-          "caption": "여러 콘텐츠를 만들 때도 먼저 전달할 고객 질문과 핵심 답을 하나로 정리해 보세요.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "formats",
-          "src": "/assets/blog/one-blog-many-content-plans/03.webp",
-          "alt": "크림색 재킷을 입은 여성이 남성 동료와 노트북의 글 초안, 스마트폰의 사진 화면을 비교해 채널별 구성을 상의하는 장면",
-          "caption": "블로그의 자세한 설명과 휴대전화에서 볼 짧은 콘텐츠를 나란히 비교하며 채널에 맞는 구성을 고릅니다.",
+          "kind": "photo",
+          "src": "/assets/blog/one-blog-many-content-plans/v2-photo-1.webp",
+          "alt": "원고 한 장과 스토리보드, 사진을 함께 배치한 콘텐츠 기획 책상",
+          "caption": "전달할 질문과 핵심 답을 먼저 정한 뒤 채널별 표현을 나눕니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "sample",
-          "src": "/assets/blog/one-blog-many-content-plans/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 스마트폰 삼각대 앞에서 사무 공간을 소개하는 짧은 영상을 촬영하는 장면",
-          "caption": "짧은 소개 영상은 글의 핵심 장면을 직접 보여주는 방식으로 구성해 촬영할 수 있습니다.",
+          "kind": "photo",
+          "src": "/assets/blog/one-blog-many-content-plans/v2-photo-2.webp",
+          "alt": "스마트폰과 삼각대로 업무 공간 소개 영상을 촬영하는 장면",
+          "caption": "글의 핵심 장면을 짧은 영상으로 보여줄 수 있도록 촬영 구성을 정리합니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "formats",
+          "kind": "card",
+          "src": "/assets/blog/one-blog-many-content-plans/v2-card-1.webp",
+          "alt": "한 주제, 채널마다 다르게: 블로그 — 자세한 설명, 인스타그램 — 사진과 짧은 문구, 네이버 클립 — 장면을 보여주는 영상",
+          "caption": "같은 질문을 글과 사진, 짧은 영상의 언어로 나누어 표현합니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "next-action",
-          "src": "/assets/blog/one-blog-many-content-plans/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 게시할 자료를 스마트폰으로 확인하고 문의 안내를 노트에 정리하는 장면",
-          "caption": "게시할 자료를 확인할 때는 콘텐츠 끝에서 어떤 문의나 다음 행동을 안내할지도 함께 정리합니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/one-blog-many-content-plans/v2-card-2.webp",
+          "alt": "마지막 안내는 한 방향으로: 고객 질문, 도움이 되는 답, 같은 목적의 문의 안내",
+          "caption": "채널이 달라도 콘텐츠 끝에서 안내하는 목적은 일관되게 맞춰 봅니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     },
@@ -733,43 +803,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/small-business-brand-one-sentence/01.webp",
-          "alt": "크림색 재킷을 입은 여성이 남성 소상공인과 테이블에 마주 앉아 브랜드 방향을 상담하는 장면",
-          "caption": "브랜드 소개를 정리할 때는 내 사업의 특징과 고객이 필요로 하는 도움을 함께 이야기해 봅니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/small-business-brand-one-sentence/v2-cover.webp",
+          "alt": "내 사업의 차이 / 한 문장으로 / 말해보세요라는 제목의 블로그 표지",
+          "caption": "고객, 해결할 문제, 제공할 결과를 순서대로 적어 브랜드 소개 문장을 만들어 보세요.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "customer",
-          "src": "/assets/blog/small-business-brand-one-sentence/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 고객의 상황을 정리한 작은 카드들을 보드에 배치하며 어떤 고객을 도울지 생각하는 장면",
-          "caption": "고객의 상황을 카드로 나누어 보면 누구를 먼저 도울지 구체적으로 정리하기 좋습니다.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "problem",
-          "src": "/assets/blog/small-business-brand-one-sentence/03.webp",
-          "alt": "크림색 재킷을 입은 여성이 단순한 연결 그림이 있는 화이트보드를 보며 남성 고객에게 서비스의 도움을 설명하는 장면",
-          "caption": "고객이 겪는 문제와 제공할 도움을 연결해 보면 서비스 소개에 담을 핵심이 선명해집니다.",
+          "kind": "photo",
+          "src": "/assets/blog/small-business-brand-one-sentence/v2-photo-1.webp",
+          "alt": "그린 재킷을 입은 사업가가 고객 상황을 적은 메모를 정리하는 장면",
+          "caption": "가장 먼저 돕고 싶은 고객의 상황을 구체적으로 적어 봅니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "template",
-          "src": "/assets/blog/small-business-brand-one-sentence/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 사업 소개 문장을 노트에 쓰고 잠시 생각하는 장면",
-          "caption": "사업 소개 문장은 고객, 문제, 제공할 도움을 넣어 짧게 쓴 뒤 소리 내어 읽어 보세요.",
+          "kind": "photo",
+          "src": "/assets/blog/small-business-brand-one-sentence/v2-photo-2.webp",
+          "alt": "명함 카드와 목재 블록, 빈 노트를 배치한 브랜딩 작업 테이블",
+          "caption": "고객과 문제, 제공할 도움을 연결해 짧은 소개 문장으로 적어 보세요.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "problem",
+          "kind": "card",
+          "src": "/assets/blog/small-business-brand-one-sentence/v2-card-1.webp",
+          "alt": "소개 문장의 네 가지 재료: 도울 고객, 고객의 문제, 제공할 도움, 설명할 근거",
+          "caption": "멋진 표현을 고르기 전에 고객과 문제, 도움과 근거를 연결합니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "test",
-          "src": "/assets/blog/small-business-brand-one-sentence/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 남성 고객의 의견을 듣고 소개 자료를 함께 살펴보는 장면",
-          "caption": "소개 자료를 보여주고 상대가 이해한 내용을 들어 보면 어렵거나 모호한 표현을 다듬을 수 있습니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/small-business-brand-one-sentence/v2-card-2.webp",
+          "alt": "이 문장, 고객도 이해할까?: 누구를 위한 서비스인가요?, 어떤 도움이 되나요?, 다음 행동이 보이나요?",
+          "caption": "상대가 이해한 내용을 들어 보고 어렵거나 모호한 표현을 다듬습니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     },
@@ -817,43 +897,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/business-owner-attitude-small-actions/01.webp",
-          "alt": "크림색 재킷을 입은 여성이 이른 아침 조용한 책상에서 노트를 펼치고 오늘 할 일을 준비하는 장면",
-          "caption": "하루를 시작하며 오늘 끝낼 일을 노트에 적는 작은 습관부터 실행을 준비해 봅니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/business-owner-attitude-small-actions/v2-cover.webp",
+          "alt": "큰 목표보다 / 오늘 끝낼 / 딱 한 가지라는 제목의 블로그 표지",
+          "caption": "큰 목표를 오늘 할 일로 나누고, 작은 완료와 기록을 쌓아가는 방법을 제안합니다.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "today",
-          "src": "/assets/blog/business-owner-attitude-small-actions/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 큰 계획이 적힌 노트 옆에 오늘 할 일을 작은 메모로 나누어 정리하는 장면",
-          "caption": "큰 계획을 작은 메모로 나누면 오늘 손댈 수 있는 구체적인 일을 고르기 쉽습니다.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "finish",
-          "src": "/assets/blog/business-owner-attitude-small-actions/03.webp",
-          "alt": "크림색 재킷을 입은 여성이 끝낸 일을 노트에서 확인한 뒤 노트북을 덮으며 작은 성취를 느끼는 장면",
-          "caption": "끝낸 일을 확인하고 기록해 두면 다음 일을 시작할 기준과 작은 성취를 남길 수 있습니다.",
+          "kind": "photo",
+          "src": "/assets/blog/business-owner-attitude-small-actions/v2-photo-1.webp",
+          "alt": "아침빛 아래 노트와 작은 메모, 운동화를 준비한 모습",
+          "caption": "큰 계획을 오늘 끝낼 수 있는 작은 일로 나누어 봅니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "recover",
-          "src": "/assets/blog/business-owner-attitude-small-actions/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 창가에 앉아 지난 일을 노트에 기록하며 차분히 생각하는 장면",
-          "caption": "계획대로 되지 않은 날에는 상황과 배운 점을 차분히 적고 다시 시작할 실마리를 찾아보세요.",
+          "kind": "photo",
+          "src": "/assets/blog/business-owner-attitude-small-actions/v2-photo-2.webp",
+          "alt": "블루 블라우스를 입은 사업가가 저녁에 하루의 기록을 남기는 장면",
+          "caption": "흔들린 날에는 상황과 배운 점을 기록하고 다시 시작할 실마리를 찾아봅니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "finish",
+          "kind": "card",
+          "src": "/assets/blog/business-owner-attitude-small-actions/v2-card-1.webp",
+          "alt": "오늘의 작은 완료 기준: 하나를 고르기, 완료 기준 적기, 끝낸 일 기록하기",
+          "caption": "해야 할 일의 양보다 무엇을 마치면 완료인지 먼저 정합니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "next-step",
-          "src": "/assets/blog/business-owner-attitude-small-actions/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 노트를 들고 업무 공간을 걸어가며 다음 일을 준비하는 장면",
-          "caption": "다음 한 걸음을 정한 뒤 필요한 노트와 자료를 챙겨 실제 행동으로 이어갑니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/business-owner-attitude-small-actions/v2-card-2.webp",
+          "alt": "하루를 정리하는 세 질문: 고객에게 필요한 일은?, 실제로 마친 일은?, 다음에 바꿀 것은?",
+          "caption": "오늘 마친 일과 다음 행동을 짧은 질문으로 돌아보세요.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     },
@@ -902,43 +992,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/haewon-lee-founder-story/01.webp",
-          "alt": "크림색 재킷을 입은 여성이 꽃과 책, 노트가 놓인 작업 공간에서 자신의 사업 경험을 정리하는 장면",
-          "caption": "꽃과 책, 사업 노트를 함께 놓고 창업 경험을 돌아보는 현재의 모습을 연출한 이미지입니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/haewon-lee-founder-story/v2-cover.webp",
+          "alt": "300만원의 시작 / 꽃집에서 / 맨써컴퍼니로라는 제목의 블로그 표지",
+          "caption": "꽃집에서 시작해 공간과 교육으로 이어지는 이해원 대표의 창업 기록을 준비합니다.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "beginning",
-          "src": "/assets/blog/haewon-lee-founder-story/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 작은 꽃 작업대에서 꽃을 손질하는 장면",
-          "caption": "꽃을 손질하는 장면으로 작은 꽃집에서 시작한 이야기를 표현했습니다. 창업 당시의 기록 사진은 아닙니다.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "connections",
-          "src": "/assets/blog/haewon-lee-founder-story/03.webp",
-          "alt": "크림색 재킷을 입은 여성이 공유 업무 공간에서 두 명의 성인 사업가와 경험을 나누는 장면",
-          "caption": "공간과 교육을 통해 사업 경험을 나누는 모습을 표현한 연출 장면입니다.",
+          "kind": "photo",
+          "src": "/assets/blog/haewon-lee-founder-story/v2-photo-1.webp",
+          "alt": "검정 셔츠와 앞치마 차림으로 꽃을 손질하는 현재 모습의 연출 장면",
+          "caption": "작은 꽃집에서 시작한 이야기를 현재의 꽃 작업 장면으로 표현했습니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "book",
-          "src": "/assets/blog/haewon-lee-founder-story/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 제목이 보이지 않는 단정한 책과 노트를 함께 보며 이야기할 내용을 준비하는 장면",
-          "caption": "책과 노트를 함께 살펴보며 창업 경험을 기록하고 다음 이야기를 준비하는 모습을 담았습니다.",
+          "kind": "photo",
+          "src": "/assets/blog/haewon-lee-founder-story/v2-photo-2.webp",
+          "alt": "꽃 한 줄기와 사업 노트, 단정한 책을 함께 놓은 모습",
+          "caption": "꽃과 기록이라는 소재로 창업 경험을 글로 나누는 과정을 표현했습니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "connections",
+          "kind": "card",
+          "src": "/assets/blog/haewon-lee-founder-story/v2-card-1.webp",
+          "alt": "경험은 사업을 연결합니다: 꽃 — 플라워 비즈니스, 공간 — 함께 일할 자리, 배움 — 교육과 코칭",
+          "caption": "홈페이지에서 함께 소개하는 꽃, 공간, 교육의 연결을 정리했습니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "next-story",
-          "src": "/assets/blog/haewon-lee-founder-story/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 작은 마이크와 노트가 놓인 테이블에서 자신의 창업 경험을 이야기하는 인터뷰 분위기의 장면",
-          "caption": "창업 과정에서 배운 점을 말로 나누는 인터뷰 형식의 연출 장면입니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/haewon-lee-founder-story/v2-card-2.webp",
+          "alt": "앞으로 나눌 창업 이야기: 첫 사업의 준비, 고객에게 배운 것, 방향을 바꾼 질문, 공간과 배움의 다음 일",
+          "caption": "앞으로 실제 경험과 기록으로 채워갈 대표 이야기의 주제입니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     },
@@ -988,43 +1088,53 @@
       "images": [
         {
           "placement": "hero",
-          "src": "/assets/blog/flower-delivery-order-information/01.webp",
-          "alt": "크림색 재킷을 입은 여성이 밝은 꽃 작업실에서 흰색과 연분홍 꽃다발을 완성하는 장면",
-          "caption": "꽃 선물은 받는 분과 전달할 마음에 어울리는 색감과 구성을 정하는 것부터 시작합니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "cover",
+          "src": "/assets/blog/flower-delivery-order-information/v2-cover.webp",
+          "alt": "꽃 선물 주문 / 예산·분위기·배송 / 이렇게 준비라는 제목의 블로그 표지",
+          "caption": "꽃 선물의 목적과 받는 분의 정보를 미리 정리해 주문 상담을 준비해 보세요.",
+          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "width": 1500,
+          "height": 1000
         },
         {
           "placement": "purpose",
-          "src": "/assets/blog/flower-delivery-order-information/02.webp",
-          "alt": "크림색 재킷을 입은 여성이 남성 고객과 꽃 선물의 목적을 상담하며 서로 다른 분위기의 꽃다발 두 가지를 보여주는 장면",
-          "caption": "꽃다발의 분위기를 비교하며 선물 목적과 원하는 색감을 함께 설명해 보세요.",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "placement": "budget",
-          "src": "/assets/blog/flower-delivery-order-information/03.webp",
-          "alt": "크림색 재킷을 입은 여성이 두 가지 꽃 구성과 메모를 남성 고객에게 설명하는 장면",
-          "caption": "예산을 상담할 때는 꽃 구성과 포장, 배송 등 포함되는 항목을 함께 확인합니다.",
+          "kind": "photo",
+          "src": "/assets/blog/flower-delivery-order-information/v2-photo-1.webp",
+          "alt": "화이트·그린 꽃다발과 장미색 꽃다발을 나란히 배치한 모습",
+          "caption": "선물 목적과 받는 분에게 어울리는 색감과 분위기를 비교해 보세요.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
           "placement": "delivery",
-          "src": "/assets/blog/flower-delivery-order-information/04.webp",
-          "alt": "크림색 재킷을 입은 여성이 꽃다발 옆에서 메시지 카드와 주문 안내 메모를 정리하는 장면",
-          "caption": "메시지 카드와 주문 메모를 함께 정리해 받는 분, 전달 날짜, 카드 문구를 빠뜨리지 않도록 합니다.",
+          "kind": "photo",
+          "src": "/assets/blog/flower-delivery-order-information/v2-photo-2.webp",
+          "alt": "세이지색 블라우스와 앞치마 차림으로 꽃 옆에서 메시지 카드를 준비하는 장면",
+          "caption": "받는 분의 정보와 메시지 문구를 함께 정리해 주문 내용을 확인합니다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지",
           "width": 1536,
           "height": 1024
         },
         {
+          "placement": "budget",
+          "kind": "card",
+          "src": "/assets/blog/flower-delivery-order-information/v2-card-1.webp",
+          "alt": "예산과 함께 확인할 것: 꽃 구성, 포장 방식, 배송 포함 여부, 대체 구성 안내",
+          "caption": "총예산에 포함되는 구성과 배송 조건을 주문 상담에서 확인합니다.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
+        },
+        {
           "placement": "final-check",
-          "src": "/assets/blog/flower-delivery-order-information/05.webp",
-          "alt": "크림색 재킷을 입은 여성이 포장된 꽃다발을 남성 배송 담당자와 함께 점검하는 장면",
-          "caption": "전달하기 전에는 꽃 구성과 포장 상태를 확인하고 확정된 주문 내용과 다시 대조합니다.",
-          "width": 1536,
-          "height": 1024
+          "kind": "card",
+          "src": "/assets/blog/flower-delivery-order-information/v2-card-2.webp",
+          "alt": "주문 확정 전 마지막 확인: 상품과 구성, 카드·리본 문구, 받는 분 연락처, 날짜·시간·주소",
+          "caption": "확정된 주문 안내와 상품, 문구, 연락처, 전달 정보를 다시 대조하세요.",
+          "disclosure": "본문 내용을 정리한 안내 카드",
+          "width": 1500,
+          "height": 1000
         }
       ]
     }
