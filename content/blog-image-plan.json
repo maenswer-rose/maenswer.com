@@ -1,8 +1,8 @@
 {
-  "version": 2,
+  "version": 3,
   "imagesPerPost": 5,
   "totalImages": 55,
-  "designRule": "각 글에 주제형 표지 1장, 서로 다른 실사 장면 2장, 내용형 카드뉴스 2장을 배치한다. 인물은 필요한 6개 글에만 한 장씩 사용하고 의상과 구도를 달리한다.",
+  "designRule": "공간 소개에는 maenswer.com에서 확인한 실제 공간 사진을 사용한다. 글별 표지·실사·정보 카드를 섞되 공간이나 설비·전망을 새로 만들어내지 않는다.",
   "identityRule": "인물 장면은 사용자가 지정한 겨울 사진의 얼굴을 기준으로 자연스러운 연령과 특징을 유지하되 크림 트위드 의상과 반복 구도를 사용하지 않는다.",
   "captionRule": "모든 이미지 아래에 장면과 본문을 연결하는 사진 설명을 넣고 종류에 맞는 출처 표시를 구분한다.",
   "posts": [
@@ -24,46 +24,55 @@
         ],
         "kicker": "공간·오피스 / 계약 준비",
         "badge": "7 CHECKS",
-        "layout": "split",
-        "photoSrc": "/assets/blog/jeju-virtual-office-checklist/v2-photo-2.webp"
+        "layout": "scenic",
+        "photoSrc": "/assets/maenswer-space/coworking-lounge-2f.webp",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "origin": "official-site-real-photo"
       },
       "images": [
         {
           "placement": "hero",
           "kind": "cover",
-          "src": "/assets/blog/jeju-virtual-office-checklist/v2-cover.webp",
+          "src": "/assets/blog/jeju-virtual-office-checklist/v3-cover.webp",
           "alt": "비상주 계약 / 놓치기 쉬운 / 7가지라는 제목의 블로그 표지",
           "caption": "이용 목적부터 우편 관리, 비용과 계약 조건까지. 상담 전에 준비할 질문을 정리합니다.",
-          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "disclosure": "공식 홈페이지 실제 사진을 활용한 안내 표지",
           "status": "complete",
           "width": 1500,
-          "height": 1000
+          "height": 1000,
+          "sourcePhotoId": "coworking-lounge-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-photo-design"
         },
         {
           "placement": "purpose",
           "kind": "photo",
-          "usesPortraitReference": true,
-          "src": "/assets/blog/jeju-virtual-office-checklist/v2-photo-1.webp",
-          "scene": "참고 여성과 닮은 사업가가 딥네이비 재킷과 흰 셔츠를 입고 남성 예비 사업가의 이야기를 경청하며 작은 노트에 이용 목적을 적는다. 도시 건물이 보이는 담백한 상담실, 눈높이보다 약간 낮은 3/4 측면 미디엄 숏. 카메라를 보며 웃는 포즈가 아니라 자연스러운 대화. 크림색 트위드 의상과 바다 전망은 제외한다.",
-          "alt": "네이비 재킷을 입은 사업가가 상담 노트에 이용 목적을 적는 장면",
-          "caption": "주소 이용, 우편 관리, 회의 공간 중 무엇이 필요한지 먼저 정리해 상담을 준비합니다.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/resident-office-2f.webp",
+          "alt": "맨써드림스페이스 2층 상주오피스 출입구의 실제 모습",
+          "caption": "맨써드림스페이스 2층 상주오피스의 실제 사진입니다. 주소 이용과 업무 공간 중 필요한 조건을 구분해 상담해 보세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 576,
+          "sourcePhotoId": "resident-office-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "compare",
           "kind": "photo",
-          "usesPortraitReference": false,
-          "src": "/assets/blog/jeju-virtual-office-checklist/v2-photo-2.webp",
-          "scene": "사람이 없는 비상주오피스 계약 준비 정물 사진. 청색 파일 두 개, 내용이 읽히지 않는 계약 서류, 흰 봉투, 작은 계산기, 검정 펜이 정돈된 쿨그레이 테이블. 높은 각도의 플랫레이, 선명한 빛과 기하학적 그림자, 미니멀한 비즈니스 에디토리얼.",
-          "alt": "계약 서류 두 묶음과 계산기, 우편 봉투를 나란히 둔 책상",
-          "caption": "요금뿐 아니라 포함 서비스와 계약 기간까지 같은 기준으로 비교해 보세요.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/self-service-2f.webp",
+          "alt": "맨써드림스페이스 2층 브로우허브존과 공유 업무 공간",
+          "caption": "공식 홈페이지에 소개된 2층 브로우허브존의 실제 모습입니다. 공간과 부대시설의 이용 범위도 계약 조건과 함께 확인하세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 576,
+          "sourcePhotoId": "self-service-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "seven-checks",
@@ -106,7 +115,9 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "space",
+      "requiresRealSpacePhotos": true
     },
     {
       "slug": "jeju-coworking-day-or-month",
@@ -126,46 +137,55 @@
         ],
         "kicker": "공간·오피스 / 이용 방식",
         "badge": "DAY / MONTH",
-        "layout": "split",
-        "photoSrc": "/assets/blog/jeju-coworking-day-or-month/v2-photo-2.webp"
+        "layout": "scenic",
+        "photoSrc": "/assets/maenswer-space/fixed-desk-2f.webp",
+        "sourcePhotoId": "fixed-desk-2f",
+        "origin": "official-site-real-photo"
       },
       "images": [
         {
           "placement": "hero",
           "kind": "cover",
-          "src": "/assets/blog/jeju-coworking-day-or-month/v2-cover.webp",
+          "src": "/assets/blog/jeju-coworking-day-or-month/v3-cover.webp",
           "alt": "하루 이용? / 월 이용? / 내게 맞는 선택라는 제목의 블로그 표지",
           "caption": "내가 머무는 날짜와 일하는 방식에 맞춰 공유오피스 이용 형태를 골라보세요.",
-          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "disclosure": "공식 홈페이지 실제 사진을 활용한 안내 표지",
           "status": "complete",
           "width": 1500,
-          "height": 1000
+          "height": 1000,
+          "sourcePhotoId": "fixed-desk-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-photo-design"
         },
         {
           "placement": "schedule",
           "kind": "photo",
-          "usesPortraitReference": false,
-          "src": "/assets/blog/jeju-coworking-day-or-month/v2-photo-1.webp",
-          "scene": "정갈한 공유오피스 업무 책상을 수직으로 내려다본 실사 플랫레이. 날짜를 특정하지 않는 큰 주간 플래너의 색 블록, 얇은 노트북 모서리, 무선 이어폰, 짙은 녹색 커피잔, 연필. 사람과 손은 없다. 밝은 흰색 책상에 아침 창문 그림자가 대각선으로 떨어진다.",
-          "alt": "플래너와 노트북, 이어폰을 정리한 업무 책상",
-          "caption": "실제 출근할 날짜와 시간을 적어 두면 필요한 이용 방식을 비교하기 쉽습니다.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/coworking-lounge-2f.webp",
+          "alt": "맨써드림스페이스 2층 라운지 코워킹 공간의 실제 전경",
+          "caption": "맨써드림스페이스 2층 라운지 코워킹의 실제 모습입니다. 방문할 날짜와 시간을 적어 이용 방식을 비교해 보세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 576,
+          "sourcePhotoId": "coworking-lounge-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "cost",
           "kind": "photo",
-          "usesPortraitReference": false,
-          "src": "/assets/blog/jeju-coworking-day-or-month/v2-photo-2.webp",
-          "scene": "사람이 없는 세련된 공유 업무 라운지의 넓은 건축 실사 사진. 서로 다른 오픈 데스크와 작은 독립 업무 자리, 라커, 콘센트가 보이는 구조. 녹색과 밝은 원목, 자연광. 실제 특정 업체의 시설로 오해할 간판이나 로고는 없다. 바다나 섬 전망 없이 도심의 창가.",
-          "alt": "오픈 데스크와 독립 업무 자리가 함께 보이는 공유 업무 공간",
-          "caption": "좌석과 이용 시간, 회의 공간 등 포함 조건을 함께 살펴보고 이용료를 비교하세요.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/fixed-desk-2f.webp",
+          "alt": "맨써드림스페이스 2층 라운지 고정석과 창가 업무 좌석",
+          "caption": "공식 홈페이지의 2층 라운지 고정석 사진입니다. 원하는 좌석과 이용 시간, 포함 시설을 함께 문의해 보세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 576,
+          "sourcePhotoId": "fixed-desk-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "work-style",
@@ -204,7 +224,9 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "space",
+      "requiresRealSpacePhotos": true
     },
     {
       "slug": "jeju-meeting-room-before-booking",
@@ -224,46 +246,55 @@
         ],
         "kicker": "공간대관 / 미팅룸",
         "badge": "BEFORE MEETING",
-        "layout": "split",
-        "photoSrc": "/assets/blog/jeju-meeting-room-before-booking/v2-photo-1.webp"
+        "layout": "scenic",
+        "photoSrc": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+        "sourcePhotoId": "focus-meeting-2f-wide",
+        "origin": "official-site-real-photo"
       },
       "images": [
         {
           "placement": "hero",
           "kind": "cover",
-          "src": "/assets/blog/jeju-meeting-room-before-booking/v2-cover.webp",
+          "src": "/assets/blog/jeju-meeting-room-before-booking/v3-cover.webp",
           "alt": "회의실 예약 / 장비·인원·동선 / 이것부터라는 제목의 블로그 표지",
           "caption": "회의 당일의 준비를 줄일 수 있도록 예약 전에 확인할 항목을 모았습니다.",
-          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "disclosure": "공식 홈페이지 실제 사진을 활용한 안내 표지",
           "status": "complete",
           "width": 1500,
-          "height": 1000
+          "height": 1000,
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-photo-design"
         },
         {
           "placement": "people",
           "kind": "photo",
-          "usesPortraitReference": false,
-          "src": "/assets/blog/jeju-meeting-room-before-booking/v2-photo-1.webp",
-          "scene": "정돈된 비어 있는 현대적인 여섯 좌석 미팅룸을 사선으로 넓게 찍은 건축 실사 사진. 긴 테이블, 모니터, 유리 보드, 회의 노트 몇 권. 딥그린 포인트와 회색 패브릭 의자, 창으로 들어오는 부드러운 빛. 사람과 꽃 장식은 없다. 실제 장소의 간판이나 로고는 없다.",
-          "alt": "여섯 좌석과 모니터가 보이는 비어 있는 미팅룸",
-          "caption": "인원과 진행 방식에 맞는 좌석 배치인지 먼저 확인해 보세요.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/focus-meeting-2f-wide.webp",
+          "alt": "맨써드림스페이스 2층 더포커스 미팅룸의 실제 테이블과 좌석",
+          "caption": "맨써드림스페이스 2층 더포커스 미팅룸의 실제 사진입니다. 참석 인원과 회의 방식에 맞는지 확인해 보세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 576,
+          "sourcePhotoId": "focus-meeting-2f-wide",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "arrival",
           "kind": "photo",
-          "usesPortraitReference": false,
-          "src": "/assets/blog/jeju-meeting-room-before-booking/v2-photo-2.webp",
-          "scene": "현대적인 사무 건물 로비의 입구와 엘리베이터 방향을 보여주는 현실적인 실사 사진. 방문객 한 명의 뒷모습과 가방만 작게 보이고 얼굴은 없다. 자연스러운 안내 동선, 석재와 금속 소재, 선명한 공간감. 특정 주소나 읽을 수 있는 간판은 넣지 않는다.",
-          "alt": "건물 입구에서 엘리베이터로 이어지는 방문 동선",
-          "caption": "주소와 이용 층, 입장 방법을 한 번에 정리해 참석자에게 안내합니다.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/resident-office-2f.webp",
+          "alt": "맨써드림스페이스 2층 상주오피스의 실제 출입구",
+          "caption": "공식 홈페이지에 게시된 2층 상주오피스 출입구입니다. 회의실 방문 시에는 이용 층과 입장 동선을 별도로 안내받아 확인하세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 576,
+          "sourcePhotoId": "resident-office-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "equipment",
@@ -302,7 +333,9 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "space",
+      "requiresRealSpacePhotos": true
     },
     {
       "slug": "seminar-venue-planning-checklist",
@@ -322,46 +355,55 @@
         ],
         "kicker": "교육·세미나 / 장소 준비",
         "badge": "CLASS READY",
-        "layout": "split",
-        "photoSrc": "/assets/blog/seminar-venue-planning-checklist/v2-photo-1.webp"
+        "layout": "scenic",
+        "photoSrc": "/assets/maenswer-space/space-plus-1f.webp",
+        "sourcePhotoId": "space-plus-1f",
+        "origin": "official-site-real-photo"
       },
       "images": [
         {
           "placement": "hero",
           "kind": "cover",
-          "src": "/assets/blog/seminar-venue-planning-checklist/v2-cover.webp",
+          "src": "/assets/blog/seminar-venue-planning-checklist/v3-cover.webp",
           "alt": "강의장 고를 때 / 꼭 확인할 / 체크리스트라는 제목의 블로그 표지",
           "caption": "좌석 배치부터 진행 동선까지, 교육 목적에 맞는 공간을 준비하는 순서입니다.",
-          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "disclosure": "공식 홈페이지 실제 사진을 활용한 안내 표지",
           "status": "complete",
           "width": 1500,
-          "height": 1000
+          "height": 1000,
+          "sourcePhotoId": "space-plus-1f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-photo-design"
         },
         {
           "placement": "class-type",
           "kind": "photo",
-          "usesPortraitReference": false,
-          "src": "/assets/blog/seminar-venue-planning-checklist/v2-photo-1.webp",
-          "scene": "사람이 없는 노트북 실습 강의장의 넓은 실사 건축 사진. U자형 책상 배치, 따뜻한 테라코타 포인트, 흰 벽, 화면과 다양한 좌석이 한눈에 보인다. 지나치게 화려하지 않은 전문 교육장, 측면에서 깊게 보이는 구도. 로고나 읽을 수 있는 글씨 없이.",
-          "alt": "실습과 토론에 맞게 책상을 배치한 소규모 교육장",
-          "caption": "강의 중심인지 실습 중심인지에 따라 자리와 이동 공간을 다르게 준비합니다.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/space-plus-1f.webp",
+          "alt": "맨써드림스페이스 1층 스페이스플러스+ 대관 공간의 실제 전경",
+          "caption": "맨써드림스페이스 1층 스페이스플러스+의 실제 사진입니다. 강의나 실습 목적에 맞는 배치를 상담해 보세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 768,
+          "sourcePhotoId": "space-plus-1f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "run-sheet",
           "kind": "photo",
-          "usesPortraitReference": false,
-          "src": "/assets/blog/seminar-venue-planning-checklist/v2-photo-2.webp",
-          "scene": "행사 시작 전 강의자 테이블을 근접 촬영한 실사 정물 사진. 검정 마이크, 작은 타이머, 노트북, 진행 순서를 표시한 읽히지 않는 종이. 배경의 비어 있는 수강생 좌석은 흐릿하게. 남색과 호박색 조명, 현장 준비의 긴장감. 인물은 없다.",
-          "alt": "마이크와 타이머, 진행 자료를 준비한 강의자 테이블",
-          "caption": "접수부터 장비 점검, 수업과 정리까지 진행표에 차례로 적어 봅니다.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/dream-space-4f.webp",
+          "alt": "맨써드림스페이스 4층 드림스페이스의 실제 교육·대관 공간",
+          "caption": "공식 홈페이지에 소개된 4층 드림스페이스의 실제 모습입니다. 행사 준비와 수업, 정리 시간을 함께 계획하세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 745,
+          "sourcePhotoId": "dream-space-4f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "venue-checks",
@@ -402,7 +444,9 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "space",
+      "requiresRealSpacePhotos": true
     },
     {
       "slug": "jeju-workation-workspace-plan",
@@ -423,45 +467,54 @@
         "kicker": "제주 / 일과 머무름",
         "badge": "WORK + STAY",
         "layout": "scenic",
-        "photoSrc": "/assets/blog/jeju-workation-workspace-plan/v2-photo-1.webp"
+        "photoSrc": "/assets/maenswer-space/coworking-lounge-2f.webp",
+        "sourcePhotoId": "coworking-lounge-2f",
+        "origin": "official-site-real-photo"
       },
       "images": [
         {
           "placement": "hero",
           "kind": "cover",
-          "src": "/assets/blog/jeju-workation-workspace-plan/v2-cover.webp",
+          "src": "/assets/blog/jeju-workation-workspace-plan/v3-cover.webp",
           "alt": "제주 워케이션 / 일할 공간부터 / 준비하세요라는 제목의 블로그 표지",
           "caption": "여행 일정과 업무 시간을 함께 놓고 제주에서 일할 자리를 준비해 보세요.",
-          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "disclosure": "공식 홈페이지 실제 사진을 활용한 안내 표지",
           "status": "complete",
           "width": 1500,
-          "height": 1000
+          "height": 1000,
+          "sourcePhotoId": "coworking-lounge-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-photo-design"
         },
         {
           "placement": "work-blocks",
           "kind": "photo",
-          "usesPortraitReference": false,
-          "src": "/assets/blog/jeju-workation-workspace-plan/v2-photo-1.webp",
-          "scene": "제주의 바다와 검은 현무암 해안을 바라보는 창가의 작은 업무 책상, 얇은 노트북과 물잔, 옆의 여행 가방. 사람이 없는 감각적인 여행 잡지 실사 사진. 청록빛 바다와 시원한 하늘, 실내는 단순하고 현실적인 공간. 특정 업체 시설이나 숙소라고 주장하는 로고나 간판은 없다.",
-          "alt": "해안 풍경을 바라보는 창가의 업무 책상과 여행 가방",
-          "caption": "체류 일정에 업무 시간을 먼저 넣고 이동과 휴식 시간을 함께 배치해 봅니다.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/fixed-desk-2f.webp",
+          "alt": "맨써드림스페이스 2층의 실제 창가 업무 좌석과 라운지 고정석",
+          "caption": "제주에서 일할 공간을 계획할 때 참고할 맨써 2층 업무 좌석의 실제 사진입니다. 업무 시간과 이동 일정을 함께 정리해 보세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 576,
+          "sourcePhotoId": "fixed-desk-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "packing",
           "kind": "photo",
-          "usesPortraitReference": false,
-          "src": "/assets/blog/jeju-workation-workspace-plan/v2-photo-2.webp",
-          "scene": "회색 리넨 벤치 위 열린 업무용 여행 가방의 현실적인 탑뷰 사진. 노트북, 충전기, 멀티 어댑터, 이어폰 케이스, 작은 노트, 파란 셔츠가 보기 좋게 들어 있다. 한 장의 풍경 사진 엽서. 사람이나 손, 읽을 수 있는 문구는 없다. 여행 준비의 가벼운 분위기.",
-          "alt": "노트북과 충전기, 이어폰을 한데 챙긴 업무용 가방",
-          "caption": "업무 도구를 한 묶음으로 준비하고 현장 장비와의 연결 방식도 미리 확인하세요.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/nomad-lockers-2f.webp",
+          "alt": "맨써드림스페이스 2층 디지털노마드 락커룸 출입구의 실제 모습",
+          "caption": "공식 홈페이지의 2층 디지털노마드 락커룸 출입구 사진입니다. 업무 도구를 챙기면서 소지품 보관이 필요한지도 함께 확인하세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 576,
+          "sourcePhotoId": "nomad-lockers-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "workspace",
@@ -501,7 +554,9 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "space",
+      "requiresRealSpacePhotos": true
     },
     {
       "slug": "ai-marketing-first-step",
@@ -600,7 +655,8 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "ai"
     },
     {
       "slug": "one-blog-many-content-plans",
@@ -620,20 +676,25 @@
         ],
         "kicker": "콘텐츠 / 하나에서 여러 채널로",
         "badge": "ONE TO MANY",
-        "layout": "split",
-        "photoSrc": "/assets/blog/one-blog-many-content-plans/v2-photo-2.webp"
+        "layout": "scenic",
+        "photoSrc": "/assets/maenswer-space/self-service-2f.webp",
+        "sourcePhotoId": "self-service-2f",
+        "origin": "official-site-real-photo"
       },
       "images": [
         {
           "placement": "hero",
           "kind": "cover",
-          "src": "/assets/blog/one-blog-many-content-plans/v2-cover.webp",
+          "src": "/assets/blog/one-blog-many-content-plans/v3-cover.webp",
           "alt": "블로그 하나로 / 인스타·클립까지 / 콘텐츠 확장라는 제목의 블로그 표지",
           "caption": "하나의 핵심 질문을 글, 사진 문구, 짧은 영상 구성으로 나누어 기획하는 예시입니다.",
-          "disclosure": "인공지능 연출 사진을 활용한 안내 표지",
+          "disclosure": "공식 홈페이지 실제 사진을 활용한 안내 표지",
           "status": "complete",
           "width": 1500,
-          "height": 1000
+          "height": 1000,
+          "sourcePhotoId": "self-service-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-photo-design"
         },
         {
           "placement": "one-question",
@@ -651,15 +712,17 @@
         {
           "placement": "sample",
           "kind": "photo",
-          "usesPortraitReference": false,
-          "src": "/assets/blog/one-blog-many-content-plans/v2-photo-2.webp",
-          "scene": "스마트폰 삼각대와 작은 조명으로 사무 공간을 촬영하는 현장 실사 사진. 스마트폰 화면에는 같은 공간의 단순한 프레임만 보이고 글자는 없다. 촬영자가 누르는 손 한 개만 가장자리에 보인다. 카메라와 창가 공간에 초점, 보라색 액세서리 포인트, 현실적인 장비. 얼굴은 없다.",
-          "alt": "스마트폰과 삼각대로 업무 공간 소개 영상을 촬영하는 장면",
-          "caption": "글의 핵심 장면을 짧은 영상으로 보여줄 수 있도록 촬영 구성을 정리합니다.",
-          "disclosure": "인공지능으로 제작한 연출 이미지",
+          "src": "/assets/maenswer-space/self-service-2f.webp",
+          "alt": "콘텐츠 소재로 활용할 수 있는 맨써드림스페이스 2층 실제 공간 사진",
+          "caption": "맨써 2층 브로우허브존의 실제 사진입니다. 내 공간의 실제 기록을 글과 사진, 짧은 영상의 소재로 활용해 보세요.",
+          "disclosure": "맨써드림스페이스 공식 홈페이지의 실제 사진",
           "status": "complete",
-          "width": 1536,
-          "height": 1024
+          "width": 1024,
+          "height": 576,
+          "sourcePhotoId": "self-service-2f",
+          "sourcePage": "https://www.maenswer.com/",
+          "origin": "official-site-real-photo",
+          "subject": "maenswer-space"
         },
         {
           "placement": "formats",
@@ -697,7 +760,8 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "ai"
     },
     {
       "slug": "small-business-brand-one-sentence",
@@ -795,7 +859,8 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "startup"
     },
     {
       "slug": "business-owner-attitude-small-actions",
@@ -892,7 +957,8 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "mindset"
     },
     {
       "slug": "haewon-lee-founder-story",
@@ -990,7 +1056,8 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "story"
     },
     {
       "slug": "flower-delivery-order-information",
@@ -1089,7 +1156,9 @@
           "width": 1500,
           "height": 1000
         }
-      ]
+      ],
+      "category": "flower"
     }
-  ]
+  ],
+  "realSpacePhotoPolicy": "공간 카테고리의 사진과 표지는 content/maenswer-space-photos.json에 등록된 실제 자료만 사용한다. 다른 글의 맨써 공간 사진에도 같은 출처 검수를 적용한다."
 }

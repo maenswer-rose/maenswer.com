@@ -1,12 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import {verifySpacePhoto} from './validate-space-photos.mjs';
 
 // Render exact Korean headings and information cards. Photography is generated separately.
 const root = path.resolve(import.meta.dirname, '..');
 const plan = JSON.parse(fs.readFileSync(path.join(root, 'content/blog-image-plan.json'), 'utf8'));
 const scratch = path.join(root, '.openai', 'blog-media-v2');
 const cardsOnly = process.argv.includes('--cards-only');
+const coversOnly = process.argv.includes('--covers-only');
+const actualSpaceOnly = process.argv.includes('--actual-space-only');
+if(cardsOnly && coversOnly)throw new Error('Choose either --cards-only or --covers-only.');
 const selected = process.argv.find(argument => argument.startsWith('--post='))?.slice(7);
 fs.mkdirSync(scratch, {recursive:true});
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -108,6 +113,11 @@ function card(post, image) {
 }
 function cover(post) {
   const t=post.theme, c=post.cover;
+  if(post.requiresRealSpacePhotos && !c.sourcePhotoId)throw new Error(`${post.slug}: use an actual registered Maenswer space photograph.`);
+  if(c.sourcePhotoId) {
+    const source=verifySpacePhoto(c.sourcePhotoId,{root});
+    if(c.photoSrc!==source.src)throw new Error(`${post.slug}: the cover source does not match the verified space photograph.`);
+  }
   const photoPath=path.join(root,'public',c.photoSrc.replace(/^\//,''));
   if(!fs.existsSync(photoPath)) throw new Error(`Missing cover photography: ${c.photoSrc}`);
   // Use PNG for SVG embedding; Inkscape's image loader does not consistently decode WebP data URIs.
@@ -119,7 +129,8 @@ function cover(post) {
   const scenic=c.layout==='scenic';
   let body=rect(0,0,W,H,t.background);
   if(scenic) {
-    body+=`<defs><linearGradient id="shade"><stop offset="0" stop-color="${t.background}" stop-opacity=".97"/><stop offset=".58" stop-color="${t.background}" stop-opacity=".72"/><stop offset="1" stop-color="${t.background}" stop-opacity=".08"/></linearGradient></defs>`;
+    const shade=contrast(t.background)==='#172F2A'?t.ink:t.background;
+    body+=`<defs><linearGradient id="shade"><stop offset="0" stop-color="${shade}" stop-opacity=".97"/><stop offset=".58" stop-color="${shade}" stop-opacity=".72"/><stop offset="1" stop-color="${shade}" stop-opacity=".08"/></linearGradient></defs>`;
     body+=`<image x="0" y="0" width="1500" height="1000" href="${photo}" preserveAspectRatio="xMidYMid slice"/>`+rect(0,0,W,H,'url(#shade)');
   } else {
     body+=`<defs><clipPath id="photo"><rect x="830" y="64" width="610" height="872" rx="210"/></clipPath></defs>`;
@@ -134,7 +145,7 @@ function cover(post) {
   body+=lines(66,368,c.headline,size,ink,700,1.34);
   body+=rect(70,784,Math.min(680,160+badgeText.length*32),76,t.accent,38);
   body+=text(108,835,badgeText,36,contrast(t.accent),700);
-  body+=text(70,938,'작은 사업을 키우는 경험과 배움',28,ink,500,'opacity=".76"');
+  body+=text(70,938,c.sourcePhotoId?'공식 홈페이지의 실제 공간 사진':'작은 사업을 키우는 경험과 배움',28,ink,500,'opacity=".76"');
   body+=text(1430,938,String(post.number).padStart(2,'0'),31,scenic?'#FFFFFF':ink,500,'text-anchor="end"');
   return svg(body);
 }
@@ -148,12 +159,21 @@ function render(contents, post, image) {
   if(result.status!==0) throw new Error(result.stderr||'SVG rendering failed');
   result=spawnSync('magick',[png,'-strip','-quality','87',output],{encoding:'utf8'});
   if(result.status!==0) throw new Error(result.stderr||'WebP conversion failed');
+  if(image.kind==='cover' && post.cover.sourcePhotoId) {
+    const sourcePhoto=verifySpacePhoto(post.cover.sourcePhotoId,{root});
+    const receiptPath=path.join(root,'content/maenswer-space-cover-provenance.json');
+    const receipt=fs.existsSync(receiptPath)?JSON.parse(fs.readFileSync(receiptPath,'utf8')):{version:1,generatedBy:'scripts/build-blog-media.mjs',covers:[]};
+    const entry={postSlug:post.slug,src:image.src,sourcePhotoId:sourcePhoto.id,sourcePhotoSha256:sourcePhoto.sha256,sha256:crypto.createHash('sha256').update(fs.readFileSync(output)).digest('hex'),width:W,height:H};
+    receipt.covers=receipt.covers.filter(item=>item.postSlug!==post.slug).concat(entry).sort((a,b)=>a.postSlug.localeCompare(b.postSlug));
+    fs.writeFileSync(receiptPath,JSON.stringify(receipt,null,2)+'\n');
+  }
   return {src:image.src,width:W,height:H,bytes:fs.statSync(output).size};
 }
 const results=[];
 for(const post of plan.posts) {
   if(selected && selected!==post.slug) continue;
-  for(const image of post.images.filter(i=>i.kind==='card')) results.push(render(card(post,image),post,image));
+  if(actualSpaceOnly && !post.cover.sourcePhotoId)continue;
+  if(!coversOnly)for(const image of post.images.filter(i=>i.kind==='card')) results.push(render(card(post,image),post,image));
   if(!cardsOnly) {
     const image=post.images.find(i=>i.kind==='cover');
     results.push(render(cover(post),post,image));

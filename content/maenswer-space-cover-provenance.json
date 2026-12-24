@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "generatedBy": "scripts/build-blog-media.mjs",
+  "covers": [
+    {
+      "postSlug": "jeju-coworking-day-or-month",
+      "src": "/assets/blog/jeju-coworking-day-or-month/v3-cover.webp",
+      "sourcePhotoId": "fixed-desk-2f",
+      "sourcePhotoSha256": "baedc4dc2abc62814e57ce30e2436fb881f0f5e9a69389a908622183d4031311",
+      "sha256": "b3bb578f343b6de5467698af5389d557bcb4f50c3de5f6909738d349dbc28ae2",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "postSlug": "jeju-meeting-room-before-booking",
+      "src": "/assets/blog/jeju-meeting-room-before-booking/v3-cover.webp",
+      "sourcePhotoId": "focus-meeting-2f-wide",
+      "sourcePhotoSha256": "53a3ccc1d59856d8d832e17d660a04812a48d7538757c6f4370ad6dde71e77b9",
+      "sha256": "0aebce1d7711457d43a8c7ebc6d54d95406bef9f372feb60885fefaef407dff5",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "postSlug": "jeju-virtual-office-checklist",
+      "src": "/assets/blog/jeju-virtual-office-checklist/v3-cover.webp",
+      "sourcePhotoId": "coworking-lounge-2f",
+      "sourcePhotoSha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32",
+      "sha256": "0b7c79daf126b777ef66b28d148f3224b8c158125386c370ab3e08ffb5e7fd37",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "postSlug": "jeju-workation-workspace-plan",
+      "src": "/assets/blog/jeju-workation-workspace-plan/v3-cover.webp",
+      "sourcePhotoId": "coworking-lounge-2f",
+      "sourcePhotoSha256": "b83ed2f1ae5933a32071fdf13e60383884e735e717c1857f07b862fb8ffa5b32",
+      "sha256": "49d32940b0d677d4847ac4e59724b2011771b32eb9dd1f94284a4ff86636b77e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "postSlug": "one-blog-many-content-plans",
+      "src": "/assets/blog/one-blog-many-content-plans/v3-cover.webp",
+      "sourcePhotoId": "self-service-2f",
+      "sourcePhotoSha256": "c3d71eba55f2dd99a8d254966c7a6837c89ad26e586d5c5de42599ba9d3f1818",
+      "sha256": "c4c852e1d36fbe17e9d300cde3c35d3326840f607de9c9965cdfb373e1fe0f03",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "postSlug": "seminar-venue-planning-checklist",
+      "src": "/assets/blog/seminar-venue-planning-checklist/v3-cover.webp",
+      "sourcePhotoId": "space-plus-1f",
+      "sourcePhotoSha256": "723db711ef1df33cec54e72e89eb7d993eb2ad058d7f1fc4da38a21059c63330",
+      "sha256": "51bd568f24c2e05ae6c8641ef0a484ce34805301304675346cfc583efce19b0d",
+      "width": 1500,
+      "height": 1000
+    }
+  ]
+}

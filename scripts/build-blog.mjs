@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {validateSpacePhotos} from './validate-space-photos.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'public');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'content/blog-posts.json'), 'utf8'));
 const homePath = path.join(dist, 'index.html');
 let home = fs.readFileSync(homePath, 'utf8');
+validateSpacePhotos({root,data,home});
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 for (const post of data.posts) {
   if (post.images === undefined) continue;
@@ -15,7 +17,7 @@ for (const post of data.posts) {
   for (const image of post.images) {
     if (!expected.has(image.placement) || used.has(image.placement)) throw new Error(`${post.slug}: duplicate or unknown image placement.`);
     used.add(image.placement);
-    if (typeof image.src !== 'string' || !image.src.startsWith(`/assets/blog/${post.slug}/`) || image.src.includes('..')) throw new Error(`${post.slug}: invalid local image path.`);
+    if (typeof image.src !== 'string' || !(image.src.startsWith(`/assets/blog/${post.slug}/`) || (image.sourcePhotoId && image.src.startsWith('/assets/maenswer-space/'))) || image.src.includes('..')) throw new Error(`${post.slug}: invalid local image path.`);
     if (!fs.existsSync(path.join(dist, image.src.slice(1)))) throw new Error(`${post.slug}: image asset is missing: ${image.src}`);
     if (typeof image.alt !== 'string' || !image.alt.trim() || typeof image.caption !== 'string' || !image.caption.trim()) throw new Error(`${post.slug}: every image needs distinct alternative text and a visible caption.`);
     if (!['photo', 'card', 'cover'].includes(image.kind) || typeof image.disclosure !== 'string' || !image.disclosure.trim()) throw new Error(`${post.slug}: image kind and origin label are required.`);
@@ -55,7 +57,8 @@ function cover(post) {
 
 function articleFigure(image, hero = false) {
   if (!image) return '';
-  return `<figure class="article-figure article-figure--${escape(image.kind)}${hero ? ' article-figure--hero' : ''}"><a class="article-image-link" href="${escape(image.src)}" target="_blank" rel="noopener" aria-label="${escape(image.alt)} — 새 창에서 크게 보기"><img src="${escape(image.src)}" width="${image.width}" height="${image.height}" alt="${escape(image.alt)}" loading="${hero ? 'eager' : 'lazy'}" decoding="async"${hero ? ' fetchpriority="high"' : ''}></a><figcaption><span>${escape(image.caption)}</span><small>${escape(image.disclosure)} · 이미지를 누르면 크게 볼 수 있습니다</small></figcaption></figure>`;
+  const source=image.sourcePage?` · <a href="${escape(image.sourcePage)}" target="_blank" rel="noopener noreferrer">사진 출처</a>`:'';
+  return `<figure class="article-figure article-figure--${escape(image.kind)}${hero ? ' article-figure--hero' : ''}"><a class="article-image-link" href="${escape(image.src)}" target="_blank" rel="noopener" aria-label="${escape(image.alt)} — 새 창에서 크게 보기"><img src="${escape(image.src)}" width="${image.width}" height="${image.height}" alt="${escape(image.alt)}" loading="${hero ? 'eager' : 'lazy'}" decoding="async"${hero ? ' fetchpriority="high"' : ''}></a><figcaption><span>${escape(image.caption)}</span><small>${escape(image.disclosure)}${source} · 이미지를 누르면 크게 볼 수 있습니다</small></figcaption></figure>`;
 }
 
 function shell(title, description, main, page) {

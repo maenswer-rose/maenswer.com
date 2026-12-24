@@ -46,6 +46,12 @@
     .hero-label { position:absolute; right:5.5%; bottom:10%; width:max(37%,154px); max-width:56%; min-height:22%; padding:12px 14px; background:#f5f0e7; border-radius:8px; box-shadow:0 4px 14px #493e2820; color:#1f241e; line-height:1.5; }
     .hero-label strong { display:block; padding-bottom:4px; margin-bottom:5px; border-bottom:1px solid #bab2a5; font-family:"Batang","AppleMyungjo",serif; font-size:clamp(16px,1.65vw,22px); line-height:1.35; white-space:nowrap; }
     .hero-label span { display:block; font-size:clamp(12px,1.06vw,14px); letter-spacing:-.035em; white-space:nowrap; }
+    .hero-art--actual-space > img { width:100%; height:auto; }
+    .hero-art--actual-space .hero-label--profile { position:static; display:flex; align-items:center; gap:12px; width:auto; max-width:none; min-height:0; padding:12px 18px; border-radius:0; box-shadow:none; }
+    .hero-profile-portrait { width:58px; height:58px; flex:none; border-radius:50%; overflow:hidden; }
+    .hero-art .hero-profile-portrait svg { width:100%; height:100%; aspect-ratio:auto; }
+    .hero-space-caption { margin:0; padding:8px 14px; border-top:1px solid var(--line); background:#fffdf8; color:var(--muted); font-size:12px; line-height:1.7; }
+    .hero-space-caption a:hover { text-decoration:underline; }
     .actions { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:28px; }
     .button { display:inline-flex; align-items:center; justify-content:center; padding:12px 22px; min-height:48px; border-radius:5px; font-size:16px; font-weight:700; }
     .button.primary { color:#fff; background:var(--orange); }
@@ -63,6 +69,9 @@
     .services-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
     .service-card { background:#fffdf9; border:1px solid var(--line); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; scroll-margin-top:112px; }
     .service-card > svg { width:100%; aspect-ratio:238/145; }
+    .service-actual-photo { position:relative; margin:0; aspect-ratio:238/145; overflow:hidden; }
+    .service-actual-photo img { width:100%; height:100%; object-fit:cover; }
+    .service-actual-photo figcaption { position:absolute; right:0; bottom:0; left:0; padding:5px 9px; background:#fffdf4eb; font-size:11px; color:var(--ink); }
     .service-copy { padding:19px 18px 18px; display:flex; flex:1; flex-direction:column; }
     .service-copy h3 { font-size:20px; margin-bottom:9px; letter-spacing:-.04em; }
     .service-copy p { color:var(--muted); font-size:15px; margin-bottom:18px; }
