@@ -24,6 +24,14 @@
       "destination": "/api/public?view=list"
     },
     {
+      "source": "/blog/",
+      "destination": "/api/public?view=list"
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/api/public?view=article&slug=:slug"
+    },
+    {
       "source": "/blog/:slug/:path*",
       "destination": "/api/public?view=article&slug=:slug"
     },
