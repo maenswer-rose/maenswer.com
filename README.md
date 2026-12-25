@@ -1,5 +1,12 @@
 # 맨써컴퍼니 홈페이지
 
+- 공식 주소: https://maenswer.kr
+- GitHub: https://github.com/maenswer-rose/maenswer.kr
+- Vercel 프로젝트: maenswer.kr (기존 프로젝트 ID와 CMS 저장소 유지).
+- 공간 브랜드 맨써드림스페이스의 기존 홈페이지: https://www.maenswer.com/
+- 운영 관리자 주소: https://maenswer.kr/admin/ · CMS_ORIGIN=https://maenswer.kr.
+
+
 ## 홈페이지에서 직접 글 수정
 
 `/admin/`에서 로그인해 제목·본문·사진·썸네일을 수정할 수 있습니다. 게시 중인 글은 ‘수정 저장’을 누르면 반영됩니다. 매일 두 편의 책 기반 연재는 먼저 자동 발행하고 대표가 사후 수정합니다. 자세한 사용법과 저장 방식은 [BlogAdmin.md](docs/BlogAdmin.md)를 참고하세요. 원고 파일을 편집·배포하는 아래 방식도 초기 콘텐츠의 관리에 사용할 수 있습니다.

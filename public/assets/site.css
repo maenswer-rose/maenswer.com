@@ -18,6 +18,7 @@
     .header-inner { display:flex; min-height:var(--header); align-items:center; justify-content:space-between; gap:28px; }
     .brand { flex:0 0 204px; display:block; }
     .brand svg { width:204px; height:52px; }
+    .brand-name { display:block; color:var(--green); font-size:12px; font-weight:700; line-height:1.2; letter-spacing:.1em; }
     .nav { display:flex; gap:clamp(12px,1.7vw,24px); align-items:stretch; align-self:stretch; }
     .nav-item { position:relative; display:flex; align-items:stretch; }
     .nav-trigger { border:0; background:none; display:flex; align-items:center; gap:6px; padding:0; font-size:15px; font-weight:700; white-space:nowrap; }

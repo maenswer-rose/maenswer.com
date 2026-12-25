@@ -3,12 +3,13 @@ import path from 'node:path';
 import {renderBlog} from '../lib/blog-renderer.mjs';
 import {renderNewsPages} from '../lib/news-renderer.mjs';
 import {enhanceSeo,homeDescription} from '../lib/seo.mjs';
+import {siteOrigin} from '../lib/site-config.mjs';
 import {validateSpacePhotos} from './validate-space-photos.mjs';
 import {enhanceCustomerContacts,enhanceHomeContacts} from '../lib/contact-channels.mjs';
 
 const root=path.resolve(import.meta.dirname,'..'), dist=path.join(root,'public');
 const data=JSON.parse(fs.readFileSync(path.join(root,'content/blog-posts.json'),'utf8'));
-const base=(data.siteUrl||'https://maenswercom.vercel.app').replace(/\/$/,'');
+const base=siteOrigin;
 const published=post=>post.status==='published';
 const posts=[...data.posts].sort((a,b)=>Number(published(b))-Number(published(a)));
 const live=posts.filter(published), drafts=posts.filter(post=>!published(post));

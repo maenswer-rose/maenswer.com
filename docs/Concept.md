@@ -55,3 +55,13 @@
 - 네이버 톡톡은 공식 홈페이지에 연결된 https://talk.naver.com/ct/wc6adn?frm=pmd 를 사용한다.
 - 홈 상담 영역·공통 푸터·빠른 상담 버튼·소식 안내 상담에 아이콘과 이름을 함께 표시한다. 상단 상담 문의는 홈의 채널 선택 영역으로 연결한다.
 - 기존 전화 상담과 문의 분야 선택, 블로그·소식·관리자 기능을 유지한다.
+
+## 2026-12-26 맨써컴퍼니 주소 통일
+
+- 회사 홈페이지: https://maenswer.kr (맨써컴퍼니 / MAENSWER COMPANY).
+- 기존 공간 브랜드 홈페이지: https://www.maenswer.com/ (맨써드림스페이스).
+- GitHub 저장소: maenswer-rose/maenswer.kr. Vercel 프로젝트: maenswer.kr. 기존 프로젝트 ID와 비공개 CMS 저장소를 유지한다.
+- www.maenswer.kr은 maenswer.kr로 연결한다. GitHub 이름과 도메인 등록·DNS는 별도로 관리한다.
+- 홈페이지·블로그·소식·FAQ의 대표 주소, 회사·발행자 구조화 데이터, 공유 이미지 주소, 사이트맵·RSS·robots.txt·llms.txt를 새 주소로 통일한다.
+- CMS_ORIGIN 운영 환경변수를 https://maenswer.kr로 맞춘 뒤 같은 커밋으로 배포한다. 인증 비밀값과 저장된 글·사진을 변경하지 않는다.
+- 기존 맨써드림스페이스의 서비스·사진 출처 링크는 해당 공간 홈페이지를 가리킨다.
