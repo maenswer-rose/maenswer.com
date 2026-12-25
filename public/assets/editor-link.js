@@ -1,14 +1,30 @@
 (() => {
-  fetch('/api/cms?action=status',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(status=>{
-    const footer=document.querySelector('footer');
-    if(footer&&!footer.querySelector('[data-admin-link]')){const link=document.createElement('a');link.href='/admin/';link.textContent='글 관리';link.dataset.adminLink='true';link.style.cssText='display:inline-block;margin:12px 20px;color:inherit;font-size:14px';footer.append(link);}
-    if(!status?.authenticated)return;
-    const blog=location.pathname.match(/^\/blog\/([a-z0-9-]+)\/?$/),news=location.pathname.match(/^\/news\/(notices|faq|events)(?:\/([a-z0-9-]+))?\/?$/);
-    if(!blog&&!news)return;
-    const bar=document.createElement('div');bar.dataset.adminEditBar='true';bar.style.cssText='position:fixed;bottom:20px;right:20px;z-index:99;display:flex;gap:10px;background:#566247;color:white;padding:12px 18px;border-radius:9px;box-shadow:0 6px 24px #0002;font:600 16px sans-serif';
+  const blog=location.pathname.match(/^\/blog\/([a-z0-9-]+)\/?$/);
+  const news=location.pathname.match(/^\/news\/(notices|faq|events)(?:\/([a-z0-9-]+))?\/?$/);
+  const question=location.hash.match(/^#faq-([a-z0-9-]+)$/);
+  const newsId=news&&(news[2]||(news[1]==='faq'&&question?question[1]:null));
+  const editorUrl=blog?'/admin/?post='+encodeURIComponent(blog[1]):news?'/admin/news/?'+(newsId?'post='+encodeURIComponent(newsId):'board='+news[1]):'/admin/';
+  const footer=document.querySelector('footer .footer-copy')||document.querySelector('footer');
+  if(footer&&!footer.querySelector('[data-admin-link]')){
     const link=document.createElement('a');
-    if(blog){link.href='/admin/?post='+encodeURIComponent(blog[1]);link.textContent='이 글 바로 수정';}
-    else{const question=location.hash.match(/^#faq-([a-z0-9-]+)$/),id=news[2]||(news[1]==='faq'&&question?question[1]:null);link.href='/admin/news/?'+(id?'post='+encodeURIComponent(id):'board='+news[1]);link.textContent=id?'이 안내 바로 수정':'소식·안내 관리';}
-    link.style.cssText='color:white;text-decoration:none';bar.append(link);document.body.append(bar);
+    link.href=editorUrl;link.textContent='관리자 로그인';link.className='footer-admin';
+    link.dataset.adminLink='true';link.dataset.adminEntry='true';footer.append(link);
+  }
+  for(const link of document.querySelectorAll('[data-admin-entry]'))link.href=editorUrl;
+  fetch('/api/cms?action=status',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(status=>{
+    if(!status?.authenticated)return;
+    for(const entry of document.querySelectorAll('[data-admin-entry]')){
+      const label=entry.querySelector('[data-admin-label]')||entry;
+      label.textContent='관리자 메뉴';
+    }
+    const bar=document.createElement('nav');
+    bar.className='owner-tools';bar.dataset.adminEditBar='true';bar.setAttribute('aria-label','관리자 빠른 수정');
+    const link=document.createElement('a');link.href=editorUrl;
+    link.textContent=blog?'이 글 바로 수정':news?(newsId?'이 안내 바로 수정':'소식·안내 관리'):'블로그 글 관리';
+    bar.append(link);
+    const other=document.createElement('a');
+    other.href=blog?'/admin/':news?'/admin/':'/admin/news/';
+    other.textContent=blog?'전체 글 관리':news?'블로그 글 관리':'소식·안내 관리';
+    bar.append(other);document.body.append(bar);
   }).catch(()=>{});
 })();

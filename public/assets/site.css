@@ -32,6 +32,15 @@
     .dropdown a:hover,.dropdown a:focus-visible { color:var(--orange); background:#fff4e9; }
     .nav-contact { display:flex; align-items:center; margin-block:23px; padding:8px 18px; background:var(--orange); border-radius:5px; color:#fff; font-size:15px; font-weight:700; white-space:nowrap; }
     .nav-contact:hover,.button.primary:hover { background:#b64008; }
+    .nav-actions { display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:5px; }
+    .nav-actions .nav-contact { justify-content:center; margin:0; padding-block:6px; }
+    .nav-admin { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:24px; padding:2px 4px; color:var(--muted); font-size:12px; font-weight:600; line-height:1.5; white-space:nowrap; }
+    .nav-admin svg { width:13px; height:13px; flex:none; fill:none; stroke:currentColor; stroke-width:1.4; }
+    .nav-admin:hover,.nav-admin:focus-visible { color:var(--green); text-decoration:underline; text-underline-offset:3px; }
+    .footer-admin { display:inline-block; margin-top:10px; font-size:13px; }
+    .owner-tools { position:fixed; bottom:20px; right:20px; z-index:99; display:flex; flex-wrap:wrap; gap:8px; max-width:calc(100% - 40px); padding:8px; border-radius:9px; background:var(--green); color:white; box-shadow:0 6px 24px #0002; font-size:14px; font-weight:600; }
+    .owner-tools a { padding:6px 10px; border-radius:5px; }
+    .owner-tools a:hover,.owner-tools a:focus-visible { background:#ffffff20; text-decoration:underline; text-underline-offset:3px; }
     .mobile-toggle { display:none; width:46px; height:44px; border:1px solid var(--line); border-radius:6px; background:#fff; padding:11px; }
     .mobile-toggle span { display:block; height:2px; background:var(--ink); margin:4px 0; }
     .hero { display:grid; grid-template-columns:1.02fr 1fr; align-items:center; padding-block:36px 40px; gap:30px; }
@@ -140,6 +149,9 @@
       .dropdown a { padding:11px 12px; background:#f8f7f0; margin-bottom:4px; }
       .dropdown a small { display:none; }
       .nav-contact { justify-content:center; margin:16px 0 0; padding-block:12px; }
+      .nav-actions { margin-top:16px; gap:8px; }
+      .nav-actions .nav-contact { min-height:46px; padding-block:10px; }
+      .nav-admin { min-height:44px; border:1px solid var(--line); border-radius:5px; font-size:14px; }
       .hero { gap:24px; }
       h1 { font-size:39px; }
       .hero-copy > p:not(.eyebrow) { font-size:16px; }
