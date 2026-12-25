@@ -64,7 +64,7 @@
 .post-card--compact .post-card-meta { margin-bottom:8px; color:#566247; font-size:12px; }
 .post-card--compact h3 { margin-bottom:12px; font-family:inherit; font-size:17px; line-height:1.65; }
 .post-card-date { margin-top:auto; color:#7b8774; font-size:12px; }
-@media(min-width:1200px) { .posts-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; } }
+@media(min-width:1200px) { .posts-column .posts-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; } }
 @media(max-width:600px) {
   .published-list-header { padding:13px 14px; }
   .published-title-table { width:calc(100% - 28px); margin:0 14px; }
