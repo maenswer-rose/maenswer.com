@@ -75,6 +75,10 @@ function browserEnhancement(known, official) {
       if (item?.alt) {img.alt=item.alt;if(item.decorative)img.setAttribute('aria-hidden','true');continue;}
       const caption=img.closest('figure,.notion-image-block')?.querySelector('figcaption,.notion-caption');
       if(caption?.textContent?.trim())img.alt=caption.textContent.trim().slice(0,200);
+      else {
+        const label=img.closest('.notion-collection-item')?.innerText?.replace(/\s+/g,' ').trim();
+        if(label&&label.length<160)img.alt=`${label} 안내 이미지`;
+      }
     }
     if (location.origin !== official) for(const a of document.querySelectorAll('a[href]')) {
       try {const u=new URL(a.getAttribute('href'),location.origin);if(u.origin===official||u.origin==='https://maenswer.com')a.setAttribute('href',u.pathname+u.search+u.hash);}catch{}
@@ -82,6 +86,20 @@ function browserEnhancement(known, official) {
   };
   let scheduled=false;
   const observe=()=>{patch();new MutationObserver(()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;patch();});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','href']});};
+  // A normal page navigation gives every destination its enhanced server HTML.
+  // Preserve external links, downloads, modifier clicks and same-page anchors.
+  document.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const a=event.target?.closest?.('a[href]');
+    if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;
+    try {
+      const u=new URL(a.getAttribute('href'),location.origin);
+      if(![location.origin,official,'https://maenswer.com'].includes(u.origin))return;
+      if(u.pathname===location.pathname&&u.search===location.search)return;
+      event.preventDefault();event.stopPropagation();
+      location.assign(location.origin+u.pathname+u.search+u.hash);
+    }catch{}
+  },true);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe,{once:true});else observe();
 }
 export function transformHtml(html, publicOrigin) {
