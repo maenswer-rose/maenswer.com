@@ -1,0 +1,49 @@
+.news-main { padding-block:26px 64px; min-height:calc(100svh - 240px); }
+.news-breadcrumb { display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:var(--muted); font-size:13px; }
+.news-breadcrumb a:hover { color:var(--orange); text-decoration:underline; }
+.news-heading { padding-block:36px 30px; }
+.news-heading .eyebrow { margin-bottom:8px; }
+.news-heading h1 { font-family:inherit; font-size:clamp(30px,3.2vw,42px); letter-spacing:-.04em; margin-bottom:12px; }
+.news-heading > p:last-child { margin:0; color:var(--muted); }
+.news-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-bottom:1px solid var(--line); margin-bottom:32px; }
+.news-tabs a { display:flex; justify-content:center; align-items:center; min-height:58px; padding:12px 16px; border-bottom:3px solid transparent; text-align:center; font-weight:600; }
+.news-tabs a:hover { background:#f5f1e8; }
+.news-tabs a[aria-current="page"] { color:var(--orange); border-bottom-color:var(--orange); }
+.news-empty { text-align:center; padding:48px 24px; border:1px solid var(--line); border-radius:12px; background:var(--white); }
+.news-empty-mark { display:inline-flex; align-items:center; justify-content:center; width:60px; height:60px; border-radius:50%; margin-bottom:20px; background:#f2f3eb; color:var(--green); font-size:16px; font-weight:700; }
+.news-empty h2,.news-faq h2,.news-help h2 { font:700 22px/1.5 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.025em; }
+.news-empty p { max-width:540px; margin:14px auto 0; color:var(--muted); }
+.news-note { font-size:14px; color:var(--muted); }
+.news-faq > .news-note { margin-top:10px; margin-bottom:24px; }
+.faq-item { border:1px solid var(--line); border-radius:10px; background:var(--white); margin-top:12px; }
+.faq-item summary { display:flex; align-items:center; gap:16px; padding:22px 24px; cursor:pointer; list-style:none; font-weight:600; }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary:focus-visible { outline:3px solid #207c63; outline-offset:3px; border-radius:10px; }
+.faq-category { flex:0 0 72px; color:var(--orange); font-size:14px; }
+.faq-icon { position:relative; flex:0 0 14px; height:14px; margin-left:auto; }
+.faq-icon::before,.faq-icon::after { content:""; position:absolute; background:var(--green); }
+.faq-icon::before { width:14px; height:2px; left:0; top:6px; }
+.faq-icon::after { width:2px; height:14px; left:6px; top:0; }
+.faq-item[open] .faq-icon::after { display:none; }
+.faq-answer { padding:0 24px 24px 112px; }
+.faq-answer p { margin-bottom:18px; color:#424b44; }
+.faq-answer .text-link { font-size:14px; }
+.news-help { margin-top:36px; padding:26px 30px; border-radius:12px; background:#eef0e6; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.news-help h2 { font-size:20px; }
+.news-help p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+.news-help .button { flex:none; }
+.dropdown a[aria-current="page"] { color:var(--orange); background:#fff4e9; font-weight:700; }
+@media(max-width:620px) {
+  .news-main { padding-block:20px 44px; }
+  .news-heading { padding-block:28px 24px; }
+  .news-tabs { margin-bottom:26px; }
+  .news-tabs a { padding:12px 6px; font-size:14px; }
+  .news-empty { padding:34px 18px; }
+  .news-empty h2,.news-faq h2 { font-size:20px; }
+  .faq-item summary { padding:18px 16px; gap:10px; align-items:flex-start; }
+  .faq-category { flex-basis:54px; font-size:12px; padding-top:3px; }
+  .faq-icon { margin-top:6px; }
+  .faq-answer { padding:0 18px 22px; }
+  .news-help { align-items:flex-start; flex-direction:column; padding:22px; gap:18px; }
+  .news-help .button { width:100%; }
+}

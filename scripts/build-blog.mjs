@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {renderBlog} from '../lib/blog-renderer.mjs';
+import {renderNewsPages} from '../lib/news-renderer.mjs';
 import {enhanceSeo,homeDescription} from '../lib/seo.mjs';
 import {validateSpacePhotos} from './validate-space-photos.mjs';
 
@@ -66,6 +67,7 @@ const menus=JSON.parse(menusMatch[1]),blogMenu=menus.find(m=>m.label==='블로�
 blogMenu.items=[['전체 글','/blog/','카테고리와 검색으로 찾아보기'],...data.categories.map(c=>[c.label,'/blog/?category='+c.id,c.description])];
 fs.writeFileSync(navigationPath,navigation.replace(menusMatch[0],'const menus='+JSON.stringify(menus)+';'));
 for(const [file,contents] of renderBlog(data,home)){const target=path.join(dist,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,contents);}
+for(const [file,contents] of renderNewsPages(home,data)){const target=path.join(dist,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,contents);}
 // Vercel serves existing files before rewrites. Runtime content must come from
 // the private store, rather than the baseline files generated for Git review.
 if(process.env.VERCEL==='1'||process.env.CMS_DEPLOY_RUNTIME==='1'){
