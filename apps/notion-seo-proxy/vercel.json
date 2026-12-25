@@ -5,5 +5,8 @@
   "outputDirectory": "public",
   "regions": ["icn1"],
   "functions": { "api/*.mjs": { "maxDuration": 60 } },
-  "rewrites": [{"source":"/:path*", "destination":"/api/proxy?__oopy_path=:path*"}]
+  "rewrites": [
+    {"source":"/", "destination":"/api/proxy?__oopy_path="},
+    {"source":"/:path*", "destination":"/api/proxy?__oopy_path=:path*"}
+  ]
 }
