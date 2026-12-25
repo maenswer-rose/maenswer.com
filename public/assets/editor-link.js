@@ -25,6 +25,6 @@
     const other=document.createElement('a');
     other.href=blog?'/admin/':news?'/admin/':'/admin/news/';
     other.textContent=blog?'전체 글 관리':news?'블로그 글 관리':'소식·안내 관리';
-    bar.append(other);document.body.append(bar);
+    bar.append(other);const inquiries=document.createElement('a');inquiries.href='/admin/inquiries/';inquiries.textContent='상담 접수 관리';bar.append(inquiries);document.body.append(bar);
   }).catch(()=>{});
 })();

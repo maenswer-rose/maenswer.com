@@ -27,8 +27,8 @@ const menus=[{"label":"맨써소개","items":[["맨써컴퍼니 소개","/#about
 
 nav.addEventListener('click',event=>{if(!event.target.closest('a'))return;closeAll();if(!desktop.matches)closeMobile();});
 const inquiry=document.getElementById('inquiry-type');
-if(inquiry){const value=new URLSearchParams(location.search).get('inquiry');if(value&&[...inquiry.options].some(option=>option.value===value))inquiry.value=value;}
-document.addEventListener('click',event=>{const link=event.target.closest('[data-inquiry]');if(link&&inquiry)inquiry.value=link.dataset.inquiry;});
+if(inquiry){const value=new URLSearchParams(location.search).get('inquiry');if(value&&[...inquiry.options].some(option=>option.value===value)){inquiry.value=value;inquiry.dispatchEvent(new Event('change',{bubbles:true}));}}
+document.addEventListener('click',event=>{const link=event.target.closest('[data-inquiry]');if(link&&inquiry){inquiry.value=link.dataset.inquiry;inquiry.dispatchEvent(new Event('change',{bubbles:true}));}});
 const currentPath=location.pathname.replace(/\/$/,'');
 const activeLabel=currentPath.startsWith('/blog')?'블로그':currentPath.startsWith('/news/')?'소식·안내':null;
 const activeIndex=menus.findIndex(menu=>menu.label===activeLabel);
