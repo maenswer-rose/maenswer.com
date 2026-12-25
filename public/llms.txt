@@ -1,0 +1,33 @@
+# 맨써컴퍼니
+
+> 제주에서 공간·교육·창업을 연결하는 맨써컴퍼니의 홈페이지입니다. 맨써드림스페이스의 비상주오피스·공유오피스·공간대관과 창업·AI 마케팅 교육, 이해원 대표의 창업 이야기를 안내합니다.
+
+## 회사와 운영 정보
+
+- 대표: 이해원. 저서: 300만 원으로 꽃집 창업, 10년 만에 빌딩을 짓다.
+- 공간 브랜드: 맨써드림스페이스.
+- 위치: 대한민국 제주특별자치도 제주시 신대로 145, 맨써빌딩.
+- 상담 전화: 064-723-7000.
+- 공간 서비스의 기존 공식 안내: https://www.maenswer.com/
+- 가격·이용 조건·가능 업종은 상품과 실제 이용 방식에 따라 확인이 필요합니다. 사업자등록과 인허가를 보장하지 않습니다.
+
+## 주요 페이지
+
+- [맨써컴퍼니 홈](https://maenswercom.vercel.app/): 회사·사업 분야·대표 소개와 상담 안내.
+- [블로그](https://maenswercom.vercel.app/blog/): 발행된 이용 안내와 창업·교육 콘텐츠.
+- [비상주오피스](https://maenswercom.vercel.app/blog/?category=space&topic=virtual): 주소 이용·우편·계약·업종 확인 안내.
+- [공유오피스](https://maenswercom.vercel.app/blog/?category=space&topic=coworking): 좌석·업무 공간·이용 방법.
+- [대표스토리](https://maenswercom.vercel.app/blog/?category=story): 이해원의 책과 실제 창업 경험을 바탕으로 한 이야기.
+- [사업가의 태도](https://maenswercom.vercel.app/blog/?category=mindset): 창업 경험에서 도출한 태도와 실천 제안.
+
+## 자료를 읽는 기준
+
+과거 창업의 금액·연도·성과는 해당 시기의 경험입니다. 현재 비용이나 같은 성과를 보장하지 않습니다. 공식 공간 사진과 연출 이미지는 글의 설명에서 구분합니다. 각 게시글의 근거 자료와 수정 일자를 우선 확인하세요.
+
+## 참고
+
+- [사이트맵](https://maenswercom.vercel.app/sitemap.xml)
+- [새 글 피드](https://maenswercom.vercel.app/feed.xml)
+- [대표가 제공한 책 원문 안내](https://blog.naver.com/haewonlee_kr/220709218506)
+
+이 파일은 사이트의 사실과 주요 링크를 정리한 안내입니다. 접근 권한이나 robots.txt 지시를 변경하지 않습니다.

@@ -1,3 +1,4 @@
+import {enhanceSeo,homeDescription} from '../lib/seo.mjs';
 import {loadState,publicData,homeTemplate,slugPattern} from '../lib/cms-model.mjs';
 import {renderBlog} from '../lib/blog-renderer.mjs';
 import {query,fail} from '../lib/cms-http.mjs';
@@ -8,6 +9,7 @@ export default async function handler(req,res){
     let contents,type='text/html; charset=utf-8';
     if(view==='home'){
       contents=homeTemplate.replace(/발행 글 \d+편과 작성 초안 \d+편입니다\./,`발행 글 ${data.posts.length}편입니다.`);
+      contents=enhanceSeo(contents,{pathname:'/',description:homeDescription});
       if(!contents.includes('editor-link.js'))contents=contents.replace('</body>','<script src="/assets/editor-link.js"></script></body>');
     }else{
       const pages=renderBlog(data,homeTemplate);

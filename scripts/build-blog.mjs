@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {renderBlog} from '../lib/blog-renderer.mjs';
+import {enhanceSeo,homeDescription} from '../lib/seo.mjs';
 import {validateSpacePhotos} from './validate-space-photos.mjs';
 
 const root=path.resolve(import.meta.dirname,'..'), dist=path.join(root,'public');
@@ -54,6 +55,8 @@ home=home.replace(/<div class="blog-filters"[^>]*>[\s\S]*?<\/div>/,filters)
   .replace(/(?:첫 \d+편의 작성 초안입니다\.|발행 글 \d+편과 작성 초안 \d+편입니다\.)/,`발행 글 ${live.length}편과 작성 초안 ${drafts.length}편입니다.`)
   .replace(/(<span class="blog-count" id="blog-count" aria-live="polite">)전체 \d+편(<\/span>)/,`$1전체 ${posts.length}편$2`);
 if(!home.includes('/assets/editor-link.js'))home=home.replace('</body>','<script src="/assets/editor-link.js"></script></body>');
+home=enhanceSeo(home,{pathname:'/',description:homeDescription});
+home=home.replace('맨써컴퍼니 홈페이지 미리보기','맨써컴퍼니 홈페이지').replace(/발행 글 \d+편과 작성 초안 \d+편입니다\./,`발행 글 ${live.length}편입니다.`);
 fs.writeFileSync(homePath,home);
 const navigationPath=path.join(dist,'assets/navigation.js');
 let navigation=fs.readFileSync(navigationPath,'utf8');
