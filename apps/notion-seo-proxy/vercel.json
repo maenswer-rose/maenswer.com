@@ -4,6 +4,6 @@
   "buildCommand": "",
   "outputDirectory": "public",
   "regions": ["icn1"],
-  "functions": { "api/*.mjs": { "maxDuration": 30 } },
-  "headers": [{ "source": "/(.*)", "headers": [{"key":"X-Robots-Tag", "value":"noindex, nofollow"}] }]
+  "functions": { "api/*.mjs": { "maxDuration": 60 } },
+  "rewrites": [{"source":"/:path*", "destination":"/api/proxy?__oopy_path=:path*"}]
 }
