@@ -70,6 +70,10 @@ function browserEnhancement(known, official) {
   const key = source => { try {const u=new URL(source,location.origin);return u.searchParams.has('src')?`${u.origin}${u.pathname}?src=${u.searchParams.get('src')}&blockId=${u.searchParams.get('blockId')||''}&customEmojiId=${u.searchParams.get('customEmojiId')||''}`:`${u.origin}${u.pathname}`;}catch{return source||'';} };
   const patch = () => {
     for (const img of document.querySelectorAll('img')) {
+      // Oopy's falling leaves are animation, not page content.
+      if(/^https:\/\/cdn\.lazyrockets\.com\/_next\/static\/media\/leaf[12]\./.test(img.src)) {
+        img.alt='';img.setAttribute('aria-hidden','true');img.setAttribute('role','presentation');continue;
+      }
       if ((img.getAttribute('alt')||'').trim()) continue;
       const item=known[key(img.currentSrc||img.src)];
       if (item?.alt) {img.alt=item.alt;if(item.decorative)img.setAttribute('aria-hidden','true');continue;}
