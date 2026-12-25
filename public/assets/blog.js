@@ -57,7 +57,7 @@
     const allowedSizes = [5, 10, 15, 20, 30];
     let size = allowedSizes.includes(Number(params.get('rows'))) ? Number(params.get('rows')) : 10;
     let page = Number.isSafeInteger(Number(params.get('page'))) && Number(params.get('page')) > 0 ? Number(params.get('page')) : 1;
-    let listOpen = params.get('list') !== 'closed';
+    let listOpen = params.get('list') === 'open';
     let filteredCards = [];
     search.value = params.get('q') || '';
     const normalized = text => text.normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/\s+/g, ' ').trim();
@@ -66,8 +66,8 @@
         const next = new URL(link.href, location.href);
         if (size === 10) next.searchParams.delete('rows');
         else next.searchParams.set('rows', String(size));
-        if (listOpen) next.searchParams.delete('list');
-        else next.searchParams.set('list', 'closed');
+        if (listOpen) next.searchParams.set('list', 'open');
+        else next.searchParams.delete('list');
         next.searchParams.delete('page');
         link.href = next.pathname + next.search;
       });
@@ -80,8 +80,8 @@
       else next.searchParams.set('rows', String(size));
       if (page === 1) next.searchParams.delete('page');
       else next.searchParams.set('page', String(page));
-      if (listOpen) next.searchParams.delete('list');
-      else next.searchParams.set('list', 'closed');
+      if (listOpen) next.searchParams.set('list', 'open');
+      else next.searchParams.delete('list');
       history.replaceState(null, '', next.pathname + next.search + next.hash);
       syncCategoryLinks();
     }
