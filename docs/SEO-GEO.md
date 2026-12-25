@@ -23,7 +23,9 @@ Vercel Analytics는 실제 방문 분석용으로 연결합니다. 제공된 sch
 
 ## 검증
 
-`npm test`는 모든 발행 원고와 홈페이지·목록의 canonical, 고유한 설명, 공유 태그, JSON-LD 파싱과 유형, BreadcrumbList, H1, HTTPS, 실제 분석 스크립트, 크롤러 안내를 검사합니다. 운영 배포 후에는 새 연재를 포함한 사이트맵의 실제 URL을 HTTP로 확인합니다.
+`npm test`는 모든 발행 원고와 홈페이지·목록의 canonical, 고유한 설명, 공유 태그, JSON-LD 파싱과 유형, BreadcrumbList, H1, HTTPS, 실제 분석 스크립트, 크롤러 안내를 검사합니다.
+
+2026-12-25 한국시간 17:59 운영 배포 `1da8054b44f907a026d0843f2c917854e4e31416`을 확인했습니다. 사이트맵의 34개 실제 URL(홈·목록·발행 글 32개) 모두 HTTP 200과 검색 정보 검사에 통과했습니다. 공유 이미지 32개 모두 정상 이미지 응답을 확인했고 robots.txt, llms.txt, Vercel 분석 스크립트도 HTTP 200입니다. 외부 schemaWorks 재진단 점수와 실제 방문 통계의 수집 결과는 아직 확인하지 않았습니다.
 
 ## 근거
 
