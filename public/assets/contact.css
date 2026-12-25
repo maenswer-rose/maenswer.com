@@ -1,0 +1,59 @@
+.contact-channel { display:inline-flex; align-items:center; gap:10px; min-height:54px; padding:12px 14px; border:1px solid #dddcd1; border-radius:10px; background:#fffdf9; color:#183d33; text-decoration:none; line-height:1.45; }
+.contact-channel:hover { filter:brightness(.97); border-color:#aebaa6; }
+.contact-channel:focus-visible { outline:3px solid #207c63; outline-offset:4px; }
+.contact-channel-icon { display:block; width:36px; height:36px; flex:0 0 36px; }
+.contact-channel-copy { display:block; min-width:0; }
+.contact-channel-copy strong { display:block; font-size:15px; font-weight:700; white-space:nowrap; }
+.contact-channel-copy small { display:block; margin-top:3px; font-size:12px; color:inherit; opacity:.85; }
+.contact-channel--kakao { background:#fff6b7; border-color:#e8db8c; color:#312b00; }
+.contact-channel--naver { background:#e9f8ef; border-color:#bcdfc9; color:#154b30; }
+.contact-channel--compact { padding:9px 12px; min-height:48px; gap:8px; }
+.contact-channel--compact .contact-channel-icon { width:28px; height:28px; flex-basis:28px; }
+.home-chat-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
+.home-chat-links .contact-channel { min-width:0; padding:12px; align-items:center; }
+.home-chat-links .contact-channel-copy strong { font-size:14px; }
+.home-chat-links .contact-channel-copy small { font-size:11px; white-space:normal; }
+.inquiry .home-chat-hint { margin:12px 0 0; font-size:13px; color:#d2ded7; }
+.footer-contact-links { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; padding-top:24px; margin-top:22px; border-top:1px solid var(--line,#e7e3da); }
+.footer-contact-links > span { color:var(--muted,#626961); font-size:14px; }
+.footer-contact-links > div { display:flex; flex-wrap:wrap; gap:8px; }
+.footer-contact-links .contact-channel { min-height:44px; }
+.contact-dock { position:fixed; right:20px; bottom:24px; z-index:80; width:140px; }
+.contact-dock-label { display:block; width:max-content; margin:0 0 8px auto; background:#fffdf7; border:1px solid #e0ded4; border-radius:20px; padding:4px 12px; color:#4a594b; font-size:12px; box-shadow:0 2px 8px #172b2510; }
+.contact-dock-links { display:grid; gap:7px; }
+.contact-dock .contact-channel { width:100%; box-shadow:0 3px 12px #172b2517; }
+.contact-dock .contact-channel-copy strong { font-size:13px; }
+body.mobile-menu-open .contact-dock { visibility:hidden; pointer-events:none; }
+.news-contact-actions { flex-wrap:wrap; justify-content:flex-end; }
+.news-contact-actions .contact-channel { min-height:48px; }
+[data-admin-edit-bar] { left:20px!important; right:auto!important; }
+@media(min-width:1280px) and (max-width:1479px) {
+  .contact-dock { width:48px; right:8px; }
+  .contact-dock-label { font-size:10px; padding:3px 6px; white-space:nowrap; }
+  .contact-dock .contact-channel { padding:7px; min-height:50px; justify-content:center; }
+  .contact-dock .contact-channel-icon { width:34px; height:34px; flex-basis:34px; }
+  .contact-dock .contact-channel-copy { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+}
+@media(max-width:1279px) {
+  body[data-customer-contacts] { padding-bottom:calc(82px + env(safe-area-inset-bottom,0px)); }
+  .contact-dock { right:0; bottom:0; left:0; width:auto; padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)); border-top:1px solid #dddcd1; background:#fffdf8; box-shadow:0 -4px 18px #172b2512; }
+  .contact-dock-label { display:none; }
+  .contact-dock-links { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .contact-dock .contact-channel { flex-direction:column; gap:4px; padding:7px 3px; border-radius:8px; min-height:62px; box-shadow:none; }
+  .contact-dock .contact-channel-icon { width:25px; height:25px; flex-basis:25px; }
+  .contact-dock .contact-channel-copy strong { font-size:12px; }
+  .footer-contact-links { flex-direction:column; align-items:flex-start; padding-top:20px; gap:12px; }
+  .footer-contact-links > div { gap:6px; }
+  .footer-contact-links .contact-channel { padding:7px 8px; gap:5px; }
+  .footer-contact-links .contact-channel-copy strong { font-size:12px; }
+  .footer-contact-links .contact-channel-icon { width:24px; height:24px; flex-basis:24px; }
+  .home-chat-links { grid-template-columns:1fr; }
+  .home-chat-links .contact-channel { min-height:62px; }
+  .home-chat-links .contact-channel-copy strong { font-size:15px; }
+  .home-chat-links .contact-channel-copy small { font-size:12px; }
+  .news-help { flex-direction:column; align-items:flex-start; }
+  .news-contact-actions { width:100%; justify-content:flex-start; gap:8px; }
+  .news-contact-actions .contact-channel { width:100%; }
+  [data-admin-edit-bar] { bottom:calc(94px + env(safe-area-inset-bottom,0px))!important; left:12px!important; }
+}
+@media(prefers-reduced-motion:reduce) { .contact-channel { transition:none; } }

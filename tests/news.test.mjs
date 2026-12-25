@@ -37,7 +37,7 @@ test('news writes require the owner; publication, categories, pinning, conflicts
     state=(await request('news')).body;
     const normal=await request('news-save',{post:{...post,title:'새로운 일반 공지',pinned:false,body:'최근 일반 안내'},version:state.version});assert.equal(normal.status,200);
     const listing=await publicPage('notices');assert.ok(listing.html.indexOf('테스트 중요 공지')<listing.html.indexOf('새로운 일반 공지'));
-    const detail=await publicPage('notices',id);assert.equal(detail.status,200);assert.ok(detail.html.includes('&lt;script&gt;'));assert.ok(!detail.html.includes('<script>alert("x")</script>'));assert.ok(detail.html.includes('카카오채널 문의'));assert.ok(detail.html.includes('tel:0647237000'));
+    const detail=await publicPage('notices',id);assert.equal(detail.status,200);assert.ok(detail.html.includes('&lt;script&gt;'));assert.ok(!detail.html.includes('<script>alert("x")</script>'));assert.ok(detail.html.includes('https://pf.kakao.com/_xaIexjxb'));assert.ok(detail.html.includes('https://talk.naver.com/ct/wc6adn?frm=pmd'));assert.ok(detail.html.includes('tel:0647237000'));
     state=(await request('news')).body;let editable=state.posts.find(p=>p.id===id);
     const modified=await request('news-save',{post:{...editable,category:'operation',title:'수정한 공지'},version:state.version});assert.equal(modified.status,200);assert.equal((await publicPage('notices',id)).html.includes('수정한 공지'),true);
     assert.equal((await request('news-delete',{id,version:state.version})).status,409);

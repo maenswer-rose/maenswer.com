@@ -4,6 +4,7 @@ import {renderBlog} from '../lib/blog-renderer.mjs';
 import {renderNewsPages} from '../lib/news-renderer.mjs';
 import {enhanceSeo,homeDescription} from '../lib/seo.mjs';
 import {validateSpacePhotos} from './validate-space-photos.mjs';
+import {enhanceCustomerContacts,enhanceHomeContacts} from '../lib/contact-channels.mjs';
 
 const root=path.resolve(import.meta.dirname,'..'), dist=path.join(root,'public');
 const data=JSON.parse(fs.readFileSync(path.join(root,'content/blog-posts.json'),'utf8'));
@@ -57,6 +58,7 @@ home=home.replace(/<div class="blog-filters"[^>]*>[\s\S]*?<\/div>/,filters)
   .replace(/(<span class="blog-count" id="blog-count" aria-live="polite">)전체 \d+편(<\/span>)/,`$1전체 ${posts.length}편$2`);
 if(!home.includes('/assets/editor-link.js'))home=home.replace('</body>','<script src="/assets/editor-link.js"></script></body>');
 home=enhanceSeo(home,{pathname:'/',description:homeDescription});
+home=enhanceCustomerContacts(enhanceHomeContacts(home));
 home=home.replace('맨써컴퍼니 홈페이지 미리보기','맨써컴퍼니 홈페이지').replace(/발행 글 \d+편과 작성 초안 \d+편입니다\./,`발행 글 ${live.length}편입니다.`);
 fs.writeFileSync(homePath,home);
 const navigationPath=path.join(dist,'assets/navigation.js');
