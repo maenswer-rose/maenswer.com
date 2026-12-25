@@ -2,7 +2,65 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "node scripts/build-blog.mjs",
-  "installCommand": "",
+  "installCommand": "npm ci",
   "outputDirectory": "public",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "regions": [
+    "icn1"
+  ],
+  "functions": {
+    "api/*.mjs": {
+      "includeFiles": "{content/blog-posts.json,public/index.html}",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/public?view=home"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/public?view=list"
+    },
+    {
+      "source": "/blog/:slug/:path*",
+      "destination": "/api/public?view=article&slug=:slug"
+    },
+    {
+      "source": "/assets/blog-data.js",
+      "destination": "/api/public?view=data"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/public?view=sitemap"
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "/api/public?view=feed"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'"
+        }
+      ]
+    }
+  ]
 }

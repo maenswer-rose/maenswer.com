@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import http from 'node:http';
+import {randomBytes,createHash} from 'node:crypto';
+import sharp from 'sharp';
+
+test('owner edits persist, public changes appear, and the daily series publishes without approval',async()=>{
+  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'maenswer-cms-test-'));
+  const setup=randomBytes(32).toString('hex'),automation=randomBytes(32).toString('hex');
+  process.env.CMS_LOCAL_DIR=temp;process.env.CMS_SESSION_SECRET=randomBytes(48).toString('hex');
+  process.env.CMS_SETUP_TOKEN_HASH=createHash('sha256').update(setup).digest('hex');process.env.CMS_AUTOMATION_TOKEN_HASH=createHash('sha256').update(automation).digest('hex');
+  const cms=(await import('../api/cms.mjs')).default;
+  const pub=(await import('../api/public.mjs')).default;
+  const media=(await import('../api/media.mjs')).default;
+  const server=http.createServer((req,res)=>req.url.startsWith('/api/cms')?cms(req,res):req.url.startsWith('/api/media')?media(req,res):pub(req,res));
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const origin=`http://127.0.0.1:${server.address().port}`;process.env.CMS_ORIGIN=origin;
+  let cookie='',csrf='';
+  const request=async(action,body,{auth=true,headers={}}={})=>{
+    const response=await fetch(origin+'/api/cms?action='+action,{method:body?'POST':'GET',headers:{...(auth&&cookie?{cookie}:{}),...(body?{'Content-Type':'application/json',Origin:origin,...(auth?{'x-cms-csrf':csrf}:{})}:{}),...headers},body:body?JSON.stringify(body):undefined});
+    const set=response.headers.get('set-cookie');if(set)cookie=set.split(';')[0];
+    const result=(response.headers.get('content-type')||'').includes('text/html')?await response.text():await response.json();
+    return {status:response.status,body:result};
+  };
+  try{
+    assert.equal((await request('posts',null,{auth:false})).status,401);
+    assert.equal((await request('status')).body.setupRequired,true);
+    assert.equal((await request('setup',{setupToken:'wrong',password:'A secure test password 2026!'})).status,403);
+    const setupResult=await request('setup',{setupToken:setup,password:'A secure test password 2026!'});assert.equal(setupResult.status,200);csrf=setupResult.body.csrf;
+    assert.match(cookie,/maenswer-editor=/);
+    const state=(await request('posts')).body;assert.equal(state.posts.length,41);
+    const post=structuredClone(state.posts.find(p=>p.status==='published'));
+    post.title+=' · 수정 확인';post.sections[0].paragraphs.push('저장 후 공개 화면에서 확인하는 문장 <script>alert(1)</script>');
+    const badCsrf=await request('save',{post,version:state.version},{headers:{'x-cms-csrf':'wrong'}});assert.equal(badCsrf.status,403);
+    const crossOrigin=await request('save',{post,version:state.version},{headers:{Origin:'https://wrong.example'}});assert.equal(crossOrigin.status,403);
+    const saved=await request('save',{post,version:state.version});assert.equal(saved.status,200);assert.equal(saved.body.published,true);
+    const stale=await request('save',{post,version:state.version});assert.equal(stale.status,409);
+    const html=await (await fetch(origin+`/?view=article&slug=${post.slug}`)).text();assert.ok(html.includes('수정 확인'));assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));assert.ok(!html.includes('<script>alert(1)</script>'));
+    const persisted=JSON.parse(await fs.readFile(path.join(temp,'cms/posts.json'),'utf8'));assert.equal(persisted.records[post.slug].published.title,post.title);
+    const fakeImage=await request('upload',{data:Buffer.from('not an image').toString('base64'),mime:'image/webp'});assert.equal(fakeImage.status,400);
+    const imageBytes=await sharp({create:{width:12,height:8,channels:3,background:'#566247'}}).png().toBuffer();
+    const uploaded=await request('upload',{data:imageBytes.toString('base64'),mime:'image/png',alt:'테스트 사진'});assert.equal(uploaded.status,200);
+    assert.equal((await fetch(origin+uploaded.body.src)).status,401);
+    let current=(await request('posts')).body;const withPhoto=structuredClone(current.posts.find(p=>p.slug===post.slug));withPhoto.thumbnail={...uploaded.body,kind:'cover'};
+    assert.equal((await request('save',{post:withPhoto,version:current.version})).status,200);
+    assert.equal((await fetch(origin+uploaded.body.src)).headers.get('content-type'),'image/webp');
+    current=(await request('posts')).body;const sample=structuredClone(current.posts.find(p=>p.slug===post.slug));
+    const pair=['story','mindset'].map((category,i)=>({...sample,thumbnail:sample.images.find(x=>x.placement==='hero'),slug:'test-daily-'+i,title:'자동 연재 '+i,category,topic:category==='story'?'founder':'attitude'}));
+    const imported=await request('import',{posts:pair},{auth:false,headers:{Authorization:'Bearer '+automation}});assert.equal(imported.status,200);assert.equal(imported.body.added.length,2);
+    const autoHtml=await (await fetch(origin+'/?view=article&slug=test-daily-0')).text();assert.ok(autoHtml.includes('자동 연재 0'));
+    const duplicate=await request('import',{posts:pair},{auth:false,headers:{Authorization:'Bearer '+automation}});assert.equal(duplicate.body.skipped.length,2);
+    const protectedEdit=(await request('posts')).body;const manual=protectedEdit.posts.find(p=>p.slug==='test-daily-0');manual.title='대표가 수정한 연재';await request('save',{post:manual,version:protectedEdit.version});
+    await request('import',{posts:pair},{auth:false,headers:{Authorization:'Bearer '+automation}});assert.equal((await request('posts')).body.posts.find(p=>p.slug===manual.slug).title,'대표가 수정한 연재');
+    current=(await request('posts')).body;assert.equal((await request('save',{post:current.posts.find(p=>p.slug===post.slug),version:current.version,intent:'unpublish'})).status,200);
+    assert.equal((await fetch(origin+`/?view=article&slug=${post.slug}`)).status,404);
+    assert.equal((await fetch(origin+uploaded.body.src)).status,401);
+    assert.equal((await request('setup',{setupToken:setup,password:'Another secure password 2026!'})).status,409);
+    assert.equal((await request('logout',{})).status,200);
+    assert.equal((await request('posts')).status,401);
+    const login=await request('login',{password:'A secure test password 2026!'});assert.equal(login.status,200);csrf=login.body.csrf;
+    const changed=await request('password',{currentPassword:'A secure test password 2026!',password:'The changed password 2026!'});assert.equal(changed.status,200);csrf=changed.body.csrf;
+    assert.equal((await request('status')).body.authenticated,true);
+  }finally{await new Promise(resolve=>server.close(resolve));await fs.rm(temp,{recursive:true,force:true});}
+});
