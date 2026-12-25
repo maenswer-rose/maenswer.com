@@ -23,6 +23,8 @@ const server=http.createServer(async(req,res)=>{
     if(u.pathname==='/')view='home';
     if(/^\/blog\/?$/.test(u.pathname))view='list';
     if(/^\/blog\/[^/]+\/?$/.test(u.pathname)){view='article';slug=u.pathname.split('/')[2];}
+    const news=u.pathname.match(/^\/news\/([^/]+)(?:\/([^/]+))?\/?$/);
+    if(news){req.query={view:'news',section:news[1],...(news[2]?{entry:news[2]}:{})};return publicPage(req,res);}
     if(u.pathname==='/assets/blog-data.js')view='data';
     if(u.pathname==='/sitemap.xml')view='sitemap';
     if(u.pathname==='/feed.xml')view='feed';

@@ -72,6 +72,7 @@ for(const [file,contents] of renderNewsPages(home,data)){const target=path.join(
 // the private store, rather than the baseline files generated for Git review.
 if(process.env.VERCEL==='1'||process.env.CMS_DEPLOY_RUNTIME==='1'){
   fs.rmSync(path.join(dist,'blog'),{recursive:true,force:true});
+  fs.rmSync(path.join(dist,'news'),{recursive:true,force:true});
   for(const file of ['assets/blog-data.js','sitemap.xml','feed.xml'])fs.rmSync(path.join(dist,file),{force:true});
 }
 console.log(JSON.stringify({posts:posts.length,published:live.length,drafts:drafts.length,output:'public/blog'}));

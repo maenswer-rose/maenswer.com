@@ -5,6 +5,7 @@ import {sessionFor,owner,requireOwner,signIn,changePassword,checkToken} from '..
 import {loadState,workingData,publicData,updatePost,importPosts,normalizePost,homeTemplate,baseData} from '../lib/cms-model.mjs';
 import {renderBlog} from '../lib/blog-renderer.mjs';
 import {json,bodyJson,query,fail} from '../lib/cms-http.mjs';
+import {loadNewsState,newsItems,newsBoards,saveNews,changeNewsDeletion} from '../lib/news-model.mjs';
 
 export default async function handler(req,res){
   try{
@@ -17,6 +18,10 @@ export default async function handler(req,res){
     if(req.method==='GET'&&action==='posts'){
       await requireOwner(req,res);const current=await loadState(),data=workingData(current.value),live=new Set(publicData(current.value).posts.map(p=>p.slug));
       return json(res,{...data,version:current.version,publishedSlugs:[...live]});
+    }
+    if(req.method==='GET'&&action==='news'){
+      await requireOwner(req,res);const current=await loadNewsState();
+      return json(res,{posts:newsItems(current.value,{admin:true}),deleted:newsItems(current.value,{admin:true,deleted:true}),boards:newsBoards,version:current.version});
     }
     if(req.method==='GET'&&action==='preview'){
       await requireOwner(req,res);const current=await loadState(),post=workingData(current.value).posts.find(p=>p.slug===q.get('slug'));
@@ -35,6 +40,8 @@ export default async function handler(req,res){
     const session=await requireOwner(req,res,true);
     if(action==='logout'){session.destroy();return json(res,{authenticated:false});}
     if(action==='password')return json(res,await changePassword(req,res,body));
+    if(action==='news-save')return json(res,await saveNews(body.post,body.version));
+    if(action==='news-delete'||action==='news-restore')return json(res,await changeNewsDeletion(body.id,body.version,action==='news-restore'));
     if(action==='save'){
       if(!['save','publish','draft','unpublish'].includes(body.intent||'save'))throw new CmsError('저장 방법을 확인해 주세요.');
       return json(res,await updatePost(body.post,body.version,body.intent||'save'));

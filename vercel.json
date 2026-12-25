@@ -10,7 +10,7 @@
   ],
   "functions": {
     "api/*.mjs": {
-      "includeFiles": "{content/blog-posts.json,public/index.html}",
+      "includeFiles": "{content/blog-posts.json,content/service-faq.json,public/index.html}",
       "maxDuration": 60
     }
   },
@@ -18,6 +18,14 @@
     {
       "source": "/",
       "destination": "/api/public?view=home"
+    },
+    {
+      "source": "/news/:section/:id",
+      "destination": "/api/public?view=news&section=:section&entry=:id"
+    },
+    {
+      "source": "/news/:section",
+      "destination": "/api/public?view=news&section=:section"
     },
     {
       "source": "/blog",

@@ -1,0 +1,14 @@
+#news-fields { margin:0; padding:0; border:0; min-width:0; }
+#news-fields .field-grid { margin-top:22px; }
+.news-pin-control { display:flex; gap:10px; align-items:center; padding:14px; background:#fff3e1; border-radius:7px; }
+.news-pin-control input { width:20px; height:20px; margin:0; flex:none; }
+#news-body { line-height:1.9; }
+#news-preview h2 { font-size:26px; margin-block:16px; overflow-wrap:anywhere; }
+#news-preview-body { line-height:1.9; white-space:pre-wrap; overflow-wrap:anywhere; }
+#news-login .text-link { display:inline-block; margin-top:20px; text-decoration:underline; }
+#news-admin-items .post-item { grid-template-columns:1fr; }
+#news-admin-items .post-item small { line-height:1.7; }
+#news-admin-items .post-item { overflow-wrap:anywhere; }
+#news-admin-count { font-size:14px; }
+#news-reload { flex:none; }
+@media(max-width:720px) { #news-workspace { grid-template-columns:1fr; } #news-admin-items { max-height:390px; overflow-y:auto; } }
