@@ -6,6 +6,7 @@ import {createChallenge,verifyChallenge,normalizeInquiry,createInquiry,getInquir
 import {smsConfigured,notifyInquiry} from '../lib/inquiry-notify.mjs';
 import {services,statuses} from '../public/assets/inquiry-schema.js';
 import {oneDriveStatus,queueOneDriveSync} from '../lib/onedrive-sync.mjs';
+import {exportInquiryWorkbook,readWorkbookBody,inquiryWorkbookName,inquiryWorkbookType} from '../lib/inquiry-export.mjs';
 
 export default async function handler(req,res){
   try{
@@ -28,7 +29,13 @@ export default async function handler(req,res){
       await queueOneDriveSync();
       return json(res,{accepted:true,id:saved.record.id,createdAt:saved.record.createdAt},saved.created?201:200);
     }
-    await requireOwner(req,res,req.method==='POST');
+    await requireOwner(req,res,req.method==='POST',{contentType:action==='export-xlsx'?'application/octet-stream':'application/json'});
+    if(['GET','POST'].includes(req.method)&&action==='export-xlsx'){
+      const source=req.method==='POST'?await readWorkbookBody(req):undefined;
+      const result=exportInquiryWorkbook(await allInquiries(),source);
+      res.statusCode=200;res.setHeader('Content-Type',inquiryWorkbookType);res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('Content-Disposition',`attachment; filename="maenswer-consultation.xlsx"; filename*=UTF-8''${encodeURIComponent(inquiryWorkbookName)}`);res.setHeader('X-Inquiry-Added',String(result.added));
+      return res.end(Buffer.from(result.bytes));
+    }
     if(req.method==='GET'&&action==='status'){const oneDrive=await oneDriveStatus();return json(res,{smsConfigured:smsConfigured(),oneDriveConnected:oneDrive.connected,oneDrive,retention:'접수일로부터 1년'});}
     if(req.method==='GET'&&action==='detail')return json(res,{record:await getInquiry(q.get('id'))});
     if(req.method==='GET'&&(action==='list'||action==='export')){

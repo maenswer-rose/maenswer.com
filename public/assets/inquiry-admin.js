@@ -1,5 +1,6 @@
 import {services,statuses,detailFields,serviceGroup} from './inquiry-schema.js';
 import {startOneDrive} from './onedrive-admin.js';
+import {saveInquiryWorkbook} from './inquiry-export.js';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stamp=v=>v?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium',timeStyle:'short'}).format(new Date(v)):'';
 let csrf='',current=null,page=1,listState=null,dirty=false,busy=false,timer;
@@ -48,7 +49,19 @@ $('lead-editor').addEventListener('submit',async event=>{
   try{current=(await api('save',{id:current.id,revision:current.revision,changes})).record;renderDetail();await load();notice('상담 기록을 저장했습니다.','success');}catch(error){notice(error.message,'error');}finally{busy=false;$('lead-fields').disabled=false;$('lead-save').disabled=false;}
 });
 $('lead-delete').addEventListener('click',async()=>{if(busy||!current||!confirm('이 상담 접수 정보를 영구 삭제하시겠어요? 삭제 후 복원할 수 없습니다.'))return;busy=true;try{await api('delete',{id:current.id,revision:current.revision});current=null;dirty=false;$('lead-editor').hidden=true;$('lead-empty').hidden=false;history.replaceState(null,'','/admin/inquiries/');await load();notice('접수 정보를 삭제했습니다.','success');}catch(error){notice(error.message,'error');}finally{busy=false;}});
-$('lead-export').addEventListener('click',async()=>{try{const response=await fetch('/api/inquiries?action=export&'+filters(),{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw Error((await response.json()).error);const blob=await response.blob(),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='맨써컴퍼니_상담접수.csv';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice('현재 검색 조건의 상담 내역을 내려받았습니다.','success');}catch(error){notice(error.message,'error');}});
+async function exportWorkbook(source){
+  if(busy)return;if(dirty){notice('작성 중인 상담 기록을 먼저 저장해 주세요.','error');return;}
+  busy=true;$('lead-export').disabled=true;$('lead-export-merge').disabled=true;
+  try{
+    const result=await saveInquiryWorkbook({csrf,source,picker:typeof window.showSaveFilePicker==='function'?window.showSaveFilePicker.bind(window):undefined});
+    if(result.cancelled){notice('엑셀 저장을 취소했습니다.');return;}
+    notice(result.saved?`같은 이름의 엑셀에 저장했습니다. 새 접수 ${result.added}건을 추가했습니다.`:'엑셀을 내려받았습니다. 원드라이브 폴더에 같은 이름으로 저장하고 바꾸기를 선택해 주세요.','success');
+  }catch(error){notice(error.name==='NotAllowedError'?'파일 쓰기 권한이 없습니다. 엑셀을 닫고 저장할 파일을 다시 선택해 주세요.':error.message,'error');}
+  finally{busy=false;$('lead-export').disabled=false;$('lead-export-merge').disabled=false;$('lead-export-source').value='';}
+}
+$('lead-export').addEventListener('click',()=>exportWorkbook());
+$('lead-export-merge').addEventListener('click',()=>{if(!busy)$('lead-export-source').click();});
+$('lead-export-source').addEventListener('change',()=>{const file=$('lead-export-source').files[0];if(file)exportWorkbook(file);});
 $('lead-login-form').addEventListener('submit',async event=>{event.preventDefault();if(busy)return;busy=true;$('lead-login-submit').disabled=true;try{const result=await cms('login',{password:$('lead-password').value});csrf=result.csrf;$('lead-password').value='';await start();notice('상담 접수 내역을 확인할 수 있습니다.','success');}catch(error){notice(error.message,'error');}finally{busy=false;$('lead-login-submit').disabled=false;}});
 $('lead-logout').addEventListener('click',async()=>{if(!leave())return;try{await cms('logout',{});current=null;csrf='';dirty=false;$('lead-details').innerHTML='';$('lead-editor').reset();showLogin();notice('로그아웃했습니다.');}catch(error){notice(error.message,'error');}});
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
