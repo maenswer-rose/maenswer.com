@@ -40,9 +40,11 @@ test('consultation submissions persist privately, require consent, deduplicate, 
     const all=await request('list');assert.equal(all.body.total,1);assert.equal(all.body.items[0].name,base.name);assert.match(all.headers.get('cache-control'),/no-store/);
     assert.equal((await request('status')).body.smsConfigured,false);
     const detail=(await request('detail&id='+saved.body.id)).body.record;
-    const changes={status:'상담 진행',assignee:'담당자',lastContactDate:'2026-01-01',notes:'상담 내용 기록',authorityChecked:'확인 중',authorityName:'제주시청 테스트 부서',authorityDate:'2026-01-01',authorityResult:'추가 확인 예정'};
+    const changes={status:'상담 진행',assignee:'담당자',lastContactDate:'2026-01-01',notes:'상담 내용 기록',completed:true,authorityChecked:'확인 중',authorityName:'제주시청 테스트 부서',authorityDate:'2026-01-01',authorityResult:'추가 확인 예정'};
     assert.equal((await request('save',{id:detail.id,revision:detail.revision,changes},{headers:{'X-CMS-CSRF':'wrong'}})).status,403);
     const updated=await request('save',{id:detail.id,revision:detail.revision,changes});assert.equal(updated.status,200);assert.equal(updated.body.record.revision,2);assert.equal(updated.body.record.fields.details.authorityName,'제주시청 테스트 부서');
+    assert.equal(updated.body.record.completed,true);assert.ok(!Number.isNaN(Date.parse(updated.body.record.completedAt)));
+    assert.equal((await request('save',{id:detail.id,revision:2,changes:{completed:'true'}})).status,400);
     assert.equal((await request('save',{id:detail.id,revision:detail.revision,changes})).status,409);
     assert.equal((await request('list&service='+encodeURIComponent('공유오피스'))).body.total,0);
     assert.equal((await request('list&search='+encodeURIComponent('테스트 업체'))).body.total,1);

@@ -34,6 +34,33 @@ test('Excel sync accumulates unique receipts, preserves manual edits and other s
   const bad=unzipSync(original);bad['xl/worksheets/sheet1.xml']=strToU8('<!DOCTYPE x [<!ENTITY x "bad">]><worksheet/>');assert.throws(()=>mergeInquiryWorkbook(zipSync(bad),[r]),{status:422});
 });
 
+test('custom staff, native completion checkboxes and notes survive new receipts without shrinking the extended table',()=>{
+  const files=unzipSync(fixture()),extra=['상담스탭','완료체크','상담기록','내부 분류'],columns=['AC','AD','AE','AF'];
+  let sheet=strFromU8(files['xl/worksheets/sheet1.xml']).replace('A1:AB3008','A1:AF3008');
+  sheet=sheet.replace('</row>',extra.map((v,i)=>`<c r="${columns[i]}8" t="inlineStr"><is><t>${escape(v)}</t></is></c>`).join('')+'</row>');
+  sheet=sheet.replace('</sheetData>','<row r="10"><c r="AD10" s="3" cm="1" t="b"><v>0</v></c></row><row r="3008"><c r="AD3008" s="3" cm="1" t="b"><v>0</v></c></row></sheetData>');
+  sheet=sheet.replace('<row r="9" ht="14">','<row r="9" ht="14"><c r="AD9" s="3" cm="1" t="b"><v>0</v></c><c r="AF9" s="1"/>');
+  files['xl/worksheets/sheet1.xml']=strToU8(sheet);
+  // Excel may place a new header beside a table before expanding its metadata.
+  files['xl/tables/table1.xml']=strToU8(`<table xmlns="${ns}" ref="B8:AB9"><autoFilter ref="B8:AB9"/><tableColumns count="27">${csvHeaders.map((v,i)=>`<tableColumn id="${i+1}" name="${escape(v)}"/>`).join('')}</tableColumns></table>`);
+  const source=zipSync(files),r={...record(),assignee:'첫 담당자',notes:'첫 상담 기록',completed:false},first=mergeInquiryWorkbook(source,[r]);
+  assert.equal(first.added,1);assert.equal(cell(first.bytes,'B9'),r.id);assert.equal(cell(first.bytes,'AC9'),'첫 담당자');assert.equal(cell(first.bytes,'AE9'),'첫 상담 기록');
+  const parseSheet=bytes=>new DOMParser().parseFromString(strFromU8(unzipSync(bytes)['xl/worksheets/sheet1.xml']),'application/xml');
+  const checkbox=(bytes,address)=>Array.from(parseSheet(bytes).getElementsByTagNameNS(ns,'c')).find(c=>c.getAttribute('r')===address);
+  assert.equal(checkbox(first.bytes,'AD9').getAttribute('t'),'b');assert.equal(checkbox(first.bytes,'AD9').textContent,'0');
+  let manual=edit(edit(edit(first.bytes,'AC9','엑셀 담당자'),'AE9','엑셀에서 남긴 상담 기록'),'AF9','내부 분류 유지');
+  const remote=unzipSync(manual);remote['xl/worksheets/sheet1.xml']=strToU8(strFromU8(remote['xl/worksheets/sheet1.xml']).replace(/(<c\b[^>]*r="AD9"[^>]*>)[\s\S]*?<\/c>/,'$1<v>1</v></c>'));manual=zipSync(remote);
+  const r2={...r,id:'lead_20261226_b1111111-1111-4111-8111-111111111111'},second=mergeInquiryWorkbook(manual,[r,r2],first.rows);
+  assert.equal(second.added,1);assert.equal(cell(second.bytes,'B10'),r2.id);assert.equal(cell(second.bytes,'AC9'),'엑셀 담당자');assert.equal(cell(second.bytes,'AE9'),'엑셀에서 남긴 상담 기록');assert.equal(cell(second.bytes,'AF9'),'내부 분류 유지');assert.equal(checkbox(second.bytes,'AD9').textContent,'1');
+  assert.equal(checkbox(second.bytes,'AD10').getAttribute('s'),'3');assert.equal(checkbox(second.bytes,'AD10').getAttribute('cm'),'1');assert.equal(checkbox(second.bytes,'AD10').getAttribute('t'),'b');
+  const current=unzipSync(second.bytes),table=new DOMParser().parseFromString(strFromU8(current['xl/tables/table1.xml']),'application/xml');assert.equal(table.documentElement.getAttribute('ref'),'B8:AF10');assert.equal(table.getElementsByTagNameNS(ns,'tableColumn').length,31);assert.equal(table.getElementsByTagNameNS(ns,'tableColumns')[0].getAttribute('count'),'31');assert.equal(parseSheet(second.bytes).getElementsByTagNameNS(ns,'dimension')[0].getAttribute('ref'),'A1:AF3008');
+  assert.deepEqual(current['xl/styles.xml'],files['xl/styles.xml']);assert.deepEqual(current['xl/worksheets/sheet2.xml'],files['xl/worksheets/sheet2.xml']);
+  const conflict=mergeInquiryWorkbook(second.bytes,[{...r,assignee:'다른 담당자',notes:'다른 기록'},r2],second.rows);assert.equal(conflict.conflicts,2);assert.equal(cell(conflict.bytes,'AC9'),'엑셀 담당자');
+  const done=mergeInquiryWorkbook(second.bytes,[r,{...r2,completed:true}],second.rows);assert.equal(checkbox(done.bytes,'AD10').textContent,'1');
+  const third=mergeInquiryWorkbook(second.bytes,[r,r2,{...r,id:'lead_20261226_c1111111-1111-4111-8111-111111111111'}],second.rows);assert.equal(checkbox(third.bytes,'AD11').getAttribute('s'),'3');assert.equal(checkbox(third.bytes,'AD11').getAttribute('cm'),'1');assert.equal(checkbox(third.bytes,'AD11').getAttribute('t'),'b');
+  const deleted=mergeInquiryWorkbook(second.bytes,[r2],second.rows);assert.equal(cell(deleted.bytes,'B9'),'');assert.equal(cell(deleted.bytes,'AC9'),'');assert.equal(cell(deleted.bytes,'AE9'),'');assert.equal(checkbox(deleted.bytes,'AD9').textContent,'0');assert.equal(cell(deleted.bytes,'AF9'),'내부 분류 유지');
+});
+
 test('Graph requests stay on Microsoft, follow stable item IDs and fail closed on conditional-write conflicts',async()=>{
   const calls=[],transport=async(url,options)=>{calls.push({url,options});if(url.endsWith('/content')&&options.method==='PUT')return new Response('',{status:412});if(url.endsWith('/content'))return new Response(null,{status:302,headers:{location:'https://files.example.com/private'}});return Response.json({id:'file-id',name:'이동한 파일.xlsx'});},graph=graphClient('synthetic-token',{transport});
   assert.equal((await graph.metadata({driveId:'drive-id',itemId:'file-id'})).name,'이동한 파일.xlsx');assert.ok(calls[0].url.includes('/drives/drive-id/items/file-id?'));

@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {CmsError,consumeLimit} from '../lib/cms-store.mjs';
 import {sameOrigin,requireOwner,checkToken} from '../lib/cms-auth.mjs';
 import {json,bodyJson,query,fail} from '../lib/cms-http.mjs';
-import {createChallenge,verifyChallenge,normalizeInquiry,createInquiry,getInquiry,allInquiries,filterInquiries,updateInquiry,deleteInquiry,setSmsResult,purgeExpired,inquiriesCsv} from '../lib/inquiry-model.mjs';
+import {createChallenge,verifyChallenge,normalizeInquiry,createInquiry,getInquiry,allInquiries,filterInquiries,updateInquiry,deleteInquiry,setSmsResult,purgeExpired,inquiriesCsv,inquiryCompleted} from '../lib/inquiry-model.mjs';
 import {smsConfigured,notifyInquiry} from '../lib/inquiry-notify.mjs';
 import {services,statuses} from '../public/assets/inquiry-schema.js';
 import {oneDriveStatus,queueOneDriveSync} from '../lib/onedrive-sync.mjs';
@@ -37,7 +37,7 @@ export default async function handler(req,res){
         res.statusCode=200;res.setHeader('Content-Type','text/csv; charset=utf-8');res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('Content-Disposition',`attachment; filename="maenswer-inquiries.csv"; filename*=UTF-8''${encodeURIComponent('맨써컴퍼니_상담접수.csv')}`);return res.end(inquiriesCsv(filtered));
       }
       const page=Math.max(1,Number(q.get('page'))||1),size=30;
-      const items=filtered.slice((page-1)*size,page*size).map(r=>({id:r.id,createdAt:r.createdAt,revision:r.revision,status:r.status,assignee:r.assignee,name:r.fields.name,phone:r.fields.phone,company:r.fields.company,service:r.fields.service,message:r.fields.message.slice(0,100)}));
+      const items=filtered.slice((page-1)*size,page*size).map(r=>({id:r.id,createdAt:r.createdAt,revision:r.revision,status:r.status,assignee:r.assignee,completed:inquiryCompleted(r),name:r.fields.name,phone:r.fields.phone,company:r.fields.company,service:r.fields.service,message:r.fields.message.slice(0,100)}));
       return json(res,{items,total:filtered.length,page,pages:Math.max(1,Math.ceil(filtered.length/size)),counts:Object.fromEntries(statuses.map(s=>[s,all.filter(r=>r.status===s).length])),services,statuses});
     }
     if(req.method==='POST'&&(action==='save'||action==='delete')){

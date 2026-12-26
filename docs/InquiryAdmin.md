@@ -1,6 +1,6 @@
 # 상담 신청과 접수 관리
 
-- 신청: https://maenswer.kr/#contact
+- 신청: https://maenswer.kr/contact/ (홈의 기존 #contact 신청서도 유지)
 - 관리: https://maenswer.kr/admin/inquiries/
 - 기존 관리자 비밀번호와 세션을 재사용한다. 상단 고객 메뉴에는 관리자 로그인을 다시 넣지 않는다.
 - 홈에서 분야 선택, 기본 정보, 분야별 질문, 개인정보 동의를 제출하면 서버에서 검증한 뒤 비공개로 저장한다. 실제 저장에 성공한 경우에만 접수 완료를 표시한다.
@@ -14,7 +14,7 @@
 
 - 파일: `cms/inquiries/months/YYYY-MM-<식별자 첫 글자>.json`
 - 스키마: `{schemaVersion:1,records:{[id]:record}}`
-- 접수 건: `id`, `createdAt`, `updatedAt`, `expiresAt`, `revision`, `consentVersion`, `consentedAt`, `submissionHash`, `fields`, `status`, `assignee`, `lastContactDate`, `notes`, `notification`
+- 접수 건: `id`, `createdAt`, `updatedAt`, `expiresAt`, `revision`, `consentVersion`, `consentedAt`, `submissionHash`, `fields`, `status`, `assignee`, `lastContactDate`, `notes`, `completed`, `completedAt`, `notification`
 - fields: 기본 신청 정보와 서비스별 `details`, 개인정보 동의와 고객 안내 확인, 접수 경로
 - details: 업종명·인허가 여부·관할기관 확인 기록 등 서비스별 허용한 키만 저장
 - 월별 16개 분할과 ETag 조건부 저장을 사용한다. 다른 접수의 동시 저장은 재시도하고 같은 접수의 오래된 관리자 수정은 409로 거절한다.
@@ -56,7 +56,7 @@ Microsoft 365 Family 개인 계정에 맞는 파일 전송 기능을 구현했�
 - 비공개 연결 상태에 전송 요청 번호와 완료 번호를 보관하고 단일 작업 잠금으로 병렬 덮어쓰기를 막는다. Vercel `waitUntil`로 응답 후 전송하며 실패는 대기 상태를 유지한다. 관리자 ‘지금 다시 전송’과 기존 일일 만료 정리 작업이 재시도한다. 파일이 수정 중이거나 권한·요청 한도 오류가 나도 홈페이지 접수는 남는다.
 - 전송 파일 8MB, 관리 행 10,000개, 변경 비교 메타데이터 2.5MB를 넘으면 원본 접수를 보존하고 파일 분리를 안내한다.
 
-2026-12-26 현재: 지정한 공유 폴더에 빈 상담 관리 XLSX 저장과 웹 Excel 열기를 확인했다. 연결 대상 계정과 폴더는 운영 환경변수에 저장했다. 자동 저장 코드는 준비했으나 Microsoft 로그인 화면의 ‘잘못된 계정 또는 비밀번호로 로그인 시도가 너무 많음’ 메시지로 앱 등록·동의와 실제 자동 전송을 완료하지 못했다. `ONEDRIVE_CLIENT_ID`와 `ONEDRIVE_CLIENT_SECRET`은 아직 등록 전이며, 가짜 값으로 연결을 활성화하지 않는다.
+2026-12-26 현재: 대표 PC의 웹 Excel 로그인과 원본 편집을 확인했다. Microsoft Entra 관리 센터도 지정 계정으로 로그인되었으나, 앱 등록 화면은 해당 계정의 애플리케이션이 디렉터리에 속하지 않으며 디렉터리 외부 앱 생성이 중단되었다고 표시한다. ‘새 등록’은 비활성화 상태다. Microsoft 측 앱 등록용 디렉터리 준비가 필요하므로 앱 등록·권한 동의·실제 자동 전송은 아직 미완료다. `ONEDRIVE_CLIENT_ID`와 `ONEDRIVE_CLIENT_SECRET`은 등록 전이며, 가짜 값으로 활성화하지 않는다.
 
 참고: https://learn.microsoft.com/en-us/graph/api/resources/excel?view=graph-rest-1.0 / https://learn.microsoft.com/en-us/graph/onedrive-addressing-driveitems / https://learn.microsoft.com/en-us/entra/msal/javascript/node/caching
 
@@ -65,3 +65,14 @@ Microsoft 365 Family 개인 계정에 맞는 파일 전송 기능을 구현했�
 `npm test`로 필수값·동의·출처·서명·권한·CSRF·중복 제출·동시 저장·CSV 수식 방지·저장 실패·1년 만료 삭제를 확인한다. `npm run build` 후 운영 사이트에서 문의 분야별 표시, 모바일, 접수 성공, 관리자 확인과 테스트 데이터 삭제를 확인한다.
 
 2026-12-26: 검사 7개와 빌드 통과. PC와 모바일 너비 390px에서 신청 화면을 확인했다. 실제 브라우저 신청 후 비공개 운영 저장소에서 인허가·관할기관·연락 희망 시간을 읽고, 상태와 관할기관 확인 기록을 수정하고, 27열 CSV를 생성한 뒤 테스트 접수를 삭제했다. 비로그인 관리 API와 내보내기 접근은 차단된다. 로그인한 관리자 UI의 최종 확인은 대표의 로그인이 필요하다. 문자와 OneDrive 자동 저장은 미연결이다.
+
+## 2026-12-26 상담 담당자·완료 확인과 전용 문의 페이지
+
+- 전용 문의 페이지는 고민 안내 10개 → 상담 분야 6개 → 빠른 연락처와 기존 신청서 → 상담 절차로 구성한다. 화면 구조를 참고하되 문구와 서비스는 맨써의 실제 사업에 맞춘다.
+- 대표전화 064-723-7000, 공개 업무폰 010-7163-1333, 이메일 maenswer@daum.net. 상담시간은 기존 공식 공간 홈페이지의 평일 09:00–18:00 / 주말 09:00–17:00을 따른다. 문자 알림 수신번호는 공개 업무폰과 별도로 기존 서버 설정을 유지한다.
+- 관리자에서 상담 담당자, 상담메모, 상담 완료 체크 및 완료 기록 시간을 저장한다. 완료 체크는 처리상태와 별도로 명시적으로 관리한다.
+- 대표의 PC에서 열려 있는 원드라이브 원본에 AC8 상담스탭·AD8 완료체크를 확인했고, AE8 상담기록, AD9 실제 체크박스, AE9:AE3008 줄바꿈을 추가했다. 최신 원드라이브 파일을 오래된 로컬 양식으로 바꾸지 않는다.
+- XLSX 전송 시 AC 이후의 상담스탭·완료체크·상담기록 열을 찾아 기록한다. 다른 추가 열·표 범위·체크박스 서식도 보존한다. 기본 FALSE 체크박스만 있는 빈 행은 접수 행으로 세지 않는다. 엑셀에서 직접 쓴 담당자·완료·메모는 신규 접수로 덮어쓰지 않는다. 같은 값을 양쪽에서 다르게 바꾼 경우 엑셀 값을 보존하고 충돌 수를 표시한다.
+- 현재 개인 원드라이브의 웹 Excel 로그인과 편집은 확인했지만, 서버의 Microsoft 앱 등록·실제 권한 동의·자동 전송은 아직 미완료다. 로그인 화면과 웹 Excel 편집 성공을 자동 저장 연결 완료로 안내하지 않는다.
+
+이번 변경: `npm test` 14개 통과, `npm run build` 통과. 추가 열·체크박스·수동 상담 기록·다른 시트·표 범위의 보존과 관리자 완료 체크 저장을 회귀 검사했다.

@@ -4,6 +4,7 @@ import {baseData,homeTemplate} from '../lib/cms-model.mjs';
 import {renderBlog} from '../lib/blog-renderer.mjs';
 import {renderNewsPages} from '../lib/news-renderer.mjs';
 import {enhanceSeo,homeDescription,robotsText,llmsText} from '../lib/seo.mjs';
+import {renderContactPage} from '../lib/contact-renderer.mjs';
 
 function types(value,result=[]){if(Array.isArray(value))for(const v of value)types(v,result);else if(value&&typeof value==='object'){if(value['@type'])result.push(...[value['@type']].flat());for(const v of Object.values(value))types(v,result);}return result;}
 test('home, published articles and news use the company domain consistently',()=>{
@@ -26,11 +27,22 @@ test('home, published articles and news use the company domain consistently',()=
   }
   assert.equal(htmlPages.length,35);
   assert.match(pages.get('sitemap.xml'),/<loc>https:\/\/maenswer\.kr\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  assert.ok(pages.get('sitemap.xml').includes('<loc>https://maenswer.kr/contact/</loc>'));
   const twice=enhanceSeo(enhanceSeo(homeTemplate,{pathname:'/'}),{pathname:'/'});
   assert.equal((twice.match(/data-common-schema/g)||[]).length,1);
   assert.equal((twice.match(/rel="describedby"/g)||[]).length,1);
   const migrated=enhanceSeo('<html><head><title>회사 소개</title><link rel="canonical" href="https://maenswercom.vercel.app/company/"></head><body></body></html>');
   assert.ok(migrated.includes('<link rel="canonical" href="https://maenswer.kr/company/">'));
+});
+test('the dedicated consultation route reuses the working form once and keeps its privacy and conditional-service contract',()=>{
+  const page=renderContactPage(homeTemplate),shared=homeTemplate.match(/<form id="contact-form"[\s\S]*?<\/form>/)[0];
+  assert.ok(page.includes(shared));assert.equal((page.match(/<form id="contact-form"/g)||[]).length,1);
+  const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length);
+  assert.match(page,/<link rel="canonical" href="https:\/\/maenswer.kr\/contact\/"/);
+  assert.equal((page.match(/<h1\b/g)||[]).length,1);assert.ok(!page.includes('src="/assets/home-blog.js"'));
+  const options=new Set([...shared.matchAll(/<option(?:\s[^>]*)?>([^<]+)<\/option>/g)].map(x=>x[1]));
+  const cards=[...page.matchAll(/class="consult-area-card"[^>]+data-inquiry="([^"]+)"/g)];assert.equal(cards.length,6);for(const card of cards)assert.ok(options.has(card[1]));
+  assert.throws(()=>renderContactPage('<head></head>'),/shared consultation form/);
 });
 test('crawler guidance allows the public site and keeps private administration excluded',()=>{
   const robots=robotsText();for(const bot of ['GPTBot','ClaudeBot','PerplexityBot','Google-Extended'])assert.ok(robots.includes('User-agent: '+bot+'\nAllow: /\nDisallow: /admin/\nDisallow: /api/'));

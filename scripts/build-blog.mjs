@@ -6,6 +6,7 @@ import {enhanceSeo,homeDescription} from '../lib/seo.mjs';
 import {siteOrigin} from '../lib/site-config.mjs';
 import {validateSpacePhotos} from './validate-space-photos.mjs';
 import {enhanceCustomerContacts,enhanceHomeContacts} from '../lib/contact-channels.mjs';
+import {renderContactPage} from '../lib/contact-renderer.mjs';
 
 const root=path.resolve(import.meta.dirname,'..'), dist=path.join(root,'public');
 const data=JSON.parse(fs.readFileSync(path.join(root,'content/blog-posts.json'),'utf8'));
@@ -62,6 +63,8 @@ home=enhanceSeo(home,{pathname:'/',description:homeDescription});
 home=enhanceCustomerContacts(enhanceHomeContacts(home));
 home=home.replace('맨써컴퍼니 홈페이지 미리보기','맨써컴퍼니 홈페이지').replace(/발행 글 \d+편과 작성 초안 \d+편입니다\./,`발행 글 ${live.length}편입니다.`);
 fs.writeFileSync(homePath,home);
+fs.mkdirSync(path.join(dist,'contact'),{recursive:true});
+fs.writeFileSync(path.join(dist,'contact/index.html'),renderContactPage(home));
 const navigationPath=path.join(dist,'assets/navigation.js');
 let navigation=fs.readFileSync(navigationPath,'utf8');
 const menusMatch=navigation.match(/^const menus=(.*);$/m);

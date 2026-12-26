@@ -22,7 +22,7 @@ function renderDetail(){
   for(const field of detailFields[serviceGroup(f.service)]||[])if(!field.key.startsWith('authority')&&d[field.key]!==''&&d[field.key]!==undefined)rows.push([field.label,d[field.key]]);
   $('lead-details').innerHTML=rows.filter(([,v])=>v!==''&&v!==undefined).map(([label,value])=>`<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join('');
   $('lead-empty').hidden=true;$('lead-editor').hidden=false;$('lead-heading').textContent=f.name+'님 상담';$('lead-created').textContent=stamp(r.createdAt)+' 접수';$('lead-id').textContent=r.id;
-  $('lead-status').value=r.status;$('lead-assignee').value=r.assignee;$('lead-last-contact').value=r.lastContactDate;$('lead-notes').value=r.notes;
+  $('lead-status').value=r.status;$('lead-assignee').value=r.assignee;$('lead-last-contact').value=r.lastContactDate;$('lead-notes').value=r.notes;$('lead-completed').checked=typeof r.completed==='boolean'?r.completed:['안내 완료','계약 완료'].includes(r.status);$('lead-completed-time').textContent=r.completedAt?'완료 기록: '+stamp(r.completedAt):'상담을 마친 뒤 완료 여부를 체크해 주세요.';
   $('lead-authority').hidden=serviceGroup(f.service)!=='virtual';$('lead-authority-state').value=d.authorityChecked||'';$('lead-authority-name').value=d.authorityName||'';$('lead-authority-date').value=d.authorityDate||'';$('lead-authority-result').value=d.authorityResult||'';
   $('lead-consent-meta').textContent='개인정보 동의: '+stamp(r.consentedAt)+' / '+r.consentVersion+(f.noticeAccepted?' / 비상주 고객 안내 확인함':'');
   const sms={sent:'발송 요청 완료',failed:'발송 실패',not_configured:'문자 발송 계정 연결 필요'};
@@ -44,7 +44,7 @@ $('lead-reload').addEventListener('click',()=>{if(leave())load().catch(error=>no
 $('lead-editor').addEventListener('input',()=>{dirty=true;});$('lead-editor').addEventListener('change',()=>{dirty=true;});
 $('lead-editor').addEventListener('submit',async event=>{
   event.preventDefault();if(busy||!current||!$('lead-editor').reportValidity())return;busy=true;$('lead-fields').disabled=true;$('lead-save').disabled=true;notice('상담 기록을 저장하고 있습니다.');
-  const changes={status:$('lead-status').value,assignee:$('lead-assignee').value,lastContactDate:$('lead-last-contact').value,notes:$('lead-notes').value,authorityChecked:$('lead-authority-state').value,authorityName:$('lead-authority-name').value,authorityDate:$('lead-authority-date').value,authorityResult:$('lead-authority-result').value};
+  const changes={status:$('lead-status').value,assignee:$('lead-assignee').value,lastContactDate:$('lead-last-contact').value,notes:$('lead-notes').value,completed:$('lead-completed').checked,authorityChecked:$('lead-authority-state').value,authorityName:$('lead-authority-name').value,authorityDate:$('lead-authority-date').value,authorityResult:$('lead-authority-result').value};
   try{current=(await api('save',{id:current.id,revision:current.revision,changes})).record;renderDetail();await load();notice('상담 기록을 저장했습니다.','success');}catch(error){notice(error.message,'error');}finally{busy=false;$('lead-fields').disabled=false;$('lead-save').disabled=false;}
 });
 $('lead-delete').addEventListener('click',async()=>{if(busy||!current||!confirm('이 상담 접수 정보를 영구 삭제하시겠어요? 삭제 후 복원할 수 없습니다.'))return;busy=true;try{await api('delete',{id:current.id,revision:current.revision});current=null;dirty=false;$('lead-editor').hidden=true;$('lead-empty').hidden=false;history.replaceState(null,'','/admin/inquiries/');await load();notice('접수 정보를 삭제했습니다.','success');}catch(error){notice(error.message,'error');}finally{busy=false;}});
