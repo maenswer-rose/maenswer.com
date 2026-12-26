@@ -67,7 +67,7 @@
     $('new-image-placement').innerHTML='<option value="hero">글 첫 화면</option>'+draft.sections.map(s=>`<option value="${e(s.id)}">${e(s.title)}</option>`).join('');
     $('images-editor').innerHTML=(draft.images||[]).map((image,i)=>{
       const video=image.kind==='video',label=video?'동영상':'사진';
-      const media=video?`<video controls playsinline preload="metadata" src="${e(image.src)}#t=0.1" aria-label="${e(image.alt)}"></video>`:`<img src="${e(image.src)}" alt="${e(image.alt)}">`;
+      const media=video?`<video controls playsinline preload="metadata" src="${e(image.src)}#t=0.1" aria-label="${e(image.alt)}"></video><a href="${e(image.src)}" target="_blank" rel="noopener">원본 열기</a>`:`<img src="${e(image.src)}" alt="${e(image.alt)}">`;
       return `<div class="image-card" data-image="${i}"><div>${media}<label class="file-button">교체<input type="file" data-replace-image="${i}" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"></label><button type="button" data-remove-image="${i}" class="secondary small">제거</button></div><div><label>${label} 위치<select data-image-part="placement">${[{id:'hero',title:'글 첫 화면'},...draft.sections].map((section,j)=>`<option value="${e(section.id)}" ${image.placement===section.id?'selected':''}>${e(section.title||'본문 '+j)}</option>`).join('')}</select></label><label>${label} 설명<input data-image-part="alt" value="${e(image.alt)}" maxlength="400"></label><label>아래 설명<textarea data-image-part="caption" rows="2">${e(image.caption||'')}</textarea></label><label>표시 문구<input data-image-part="disclosure" value="${e(image.disclosure||'')}"></label></div></div>`;
     }).join('');
     $('sources-editor').innerHTML='<h3>근거 자료</h3>'+(draft.sources||[]).map((s,i)=>`<div class="source-row" data-source="${i}"><label>자료 이름<input data-source-part="title" value="${e(s.title)}"></label><label>자료 주소<input data-source-part="url" type="url" value="${e(s.url)}"></label><label>근거·발췌<textarea data-source-part="note" rows="2">${e(s.note||'')}</textarea></label><button type="button" data-remove-source="${i}" class="secondary small">출처 제거</button></div>`).join('');
@@ -88,7 +88,12 @@
       const refs=part('refs');if(refs)s.refs=refs.split(',').map(s=>Number(s.trim()));else delete s.refs;
       return s;
     });
-    p.images=[...$('images-editor').querySelectorAll('[data-image]')].map(el=>{const image={...p.images[Number(el.dataset.image)]};for(const k of ['alt','caption','disclosure','placement'])image[k]=el.querySelector(`[data-image-part="${k}"]`).value.trim();return image;});
+    p.images=[...$('images-editor').querySelectorAll('[data-image]')].map(el=>{const image={...p.images[Number(el.dataset.image)]};
+      const player=el.querySelector('video');
+      if(player?.videoWidth&&player.videoHeight){
+        image.width=player.videoWidth;image.height=player.videoHeight;
+      }
+      for(const k of ['alt','caption','disclosure','placement'])image[k]=el.querySelector(`[data-image-part="${k}"]`).value.trim();return image;});
     const thumb=p.thumbnail||p.images.find(i=>i.kind!=='video'&&i.placement==='hero');
     if(thumb)p.thumbnail={...thumb,placement:'hero',kind:'cover',alt:$('thumbnail-alt').value.trim(),caption:$('thumbnail-caption').value.trim(),sourceLabel:$('thumbnail-caption').value.trim()};
     p.sources=[...$('sources-editor').querySelectorAll('[data-source]')].map(el=>Object.fromEntries(['title','url','note'].map(k=>[k,el.querySelector(`[data-source-part="${k}"]`).value.trim()]))).filter(s=>s.title||s.url);
@@ -103,30 +108,25 @@
     catch(err){notice(err.message,'error');}finally{busy=false;$('save-button').disabled=false;}
   }
   async function preview(){if(busy)return;try{notice('미리보기를 만들고 있습니다.');const html=await api('preview',{post:collect()});$('preview-frame').srcdoc=html;showTab(true);notice('미리보기입니다. 저장 전 수정 내용은 아직 게시글에 반영되지 않았습니다.');}catch(err){notice(err.message,'error');}}
-  function videoInfo(file){
-    return new Promise((resolve,reject)=>{
-      const v=document.createElement('video'),url=URL.createObjectURL(file);
-      const finish=()=>{clearTimeout(timer);URL.revokeObjectURL(url);};
-      const fail=()=>{finish();reject(Error('이 브라우저에서 영상을 재생할 수 없습니다. H.264 MP4로 변환한 뒤 올려 주세요.'));};
-      const timer=setTimeout(fail,20000);
-      v.onerror=fail;
-      v.onloadedmetadata=()=>{if(!v.videoWidth||!v.videoHeight)return fail();finish();resolve({width:v.videoWidth,height:v.videoHeight});};
-      v.preload='metadata';v.src=url;
-    });
+  function videoMime(file){
+    if(/\.mp4$/i.test(file.name))return 'video/mp4';
+    if(/\.webm$/i.test(file.name))return 'video/webm';
+    return ['video/mp4','video/webm'].includes(file.type)?file.type:'';
   }
   async function sendVideo(file,alt,status){
+    if(!file.size)throw Error('빈 파일입니다. 영상 파일을 확인해 주세요.');
     if(file.size>100*1024*1024)throw Error('동영상은 한 개당 100MB 이하로 올려 주세요.');
-    const info=await videoInfo(file),step=2*1024*1024;
+    const step=2*1024*1024;
     let result;
     for(let offset=0;offset<file.size;offset+=step){
       const data=await new Promise((resolve,reject)=>{
         const reader=new FileReader();reader.onerror=()=>reject(Error('파일 읽기 실패'));
         reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(file.slice(offset,offset+step));
       });
-      result=await api('video-part',{id:result?.id,data,index:offset/step,size:file.size,mime:file.type});
+      result=await api('video-part',{id:result?.id,data,index:offset/step,size:file.size,mime:videoMime(file)});
       status(Math.min(100,Math.round((offset+step)*100/file.size))+'%');
     }
-    return {...info,kind:'video',src:result.src,alt,caption:'',disclosure:''};
+    return {width:640,height:360,kind:'video',src:result.src,alt,caption:'',disclosure:''};
   }
   async function sendPhoto(file,alt){
     const image=await createImageBitmap(file),scale=Math.min(1,1800/Math.max(image.width,image.height));
@@ -147,7 +147,7 @@
     try{
       draft=collect();draft.images||=[];
       for(const file of files){
-        const video=['video/mp4','video/webm'].includes(file.type);
+        const video=videoMime(file);
         if(video&&target==='thumbnail')throw Error('썸네일에는 사진을 넣어 주세요.');
         if(!video&&!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPG·PNG·WebP 사진이나 MP4·WebM 동영상을 선택해 주세요.');
         const alt=file.name.replace(/\.[^.]+$/,'').slice(0,400)||'첨부 파일';
