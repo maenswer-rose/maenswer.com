@@ -6,6 +6,13 @@ import path from 'node:path';
 import http from 'node:http';
 import {randomBytes,createHash} from 'node:crypto';
 import sharp from 'sharp';
+import {blogDate} from '../lib/blog-renderer.mjs';
+
+test('publication dates use the Korean calendar day at the scheduled early-morning time',()=>{
+  assert.equal(blogDate('2026-12-26T19:00:00Z'),'2026.12.27');
+  assert.equal(blogDate('2026-12-26T14:59:59Z'),'2026.12.26');
+  assert.equal(blogDate('2027-03-29'),'2027.03.29');
+});
 
 test('owner edits persist, public changes appear, and the daily series publishes without approval',async()=>{
   const temp=await fs.mkdtemp(path.join(os.tmpdir(),'maenswer-cms-test-'));
@@ -54,6 +61,15 @@ test('owner edits persist, public changes appear, and the daily series publishes
     const duplicate=await request('import',{posts:pair},{auth:false,headers:{Authorization:'Bearer '+automation}});assert.equal(duplicate.body.skipped.length,2);
     const protectedEdit=(await request('posts')).body;const manual=protectedEdit.posts.find(p=>p.slug==='test-daily-0');manual.title='대표가 수정한 연재';await request('save',{post:manual,version:protectedEdit.version});
     await request('import',{posts:pair},{auth:false,headers:{Authorization:'Bearer '+automation}});assert.equal((await request('posts')).body.posts.find(p=>p.slug===manual.slug).title,'대표가 수정한 연재');
+    const single={...pair[0],slug:'test-single-story',title:'하루 한 편 대표스토리'};
+    assert.equal((await request('import',{posts:[single]},{auth:false,headers:{Authorization:'Bearer '+automation}})).body.added[0],single.slug);
+    assert.equal((await request('import-media',{data:imageBytes.toString('base64'),mime:'image/png'},{auth:false})).status,401);
+    const seriesImage=await request('import-media',{data:imageBytes.toString('base64'),mime:'image/png',alt:'공간 연재 실제 사진'},{auth:false,headers:{Authorization:'Bearer '+automation}});
+    assert.equal(seriesImage.status,200);assert.equal((await fetch(origin+seriesImage.body.src)).status,401);
+    const space={...sample,slug:'test-single-space',category:'space',topic:'coworking',title:'공간 연재',images:[seriesImage.body],thumbnail:seriesImage.body};
+    assert.equal((await request('import',{posts:[space]},{auth:false,headers:{Authorization:'Bearer '+automation}})).body.added[0],space.slug);
+    assert.equal((await fetch(origin+seriesImage.body.src)).status,200);
+    assert.equal((await request('import',{posts:[{...single,slug:'test-unrelated-topic',category:'ai',topic:'ai-start'}]},{auth:false,headers:{Authorization:'Bearer '+automation}})).status,400);
     current=(await request('posts')).body;assert.equal((await request('save',{post:current.posts.find(p=>p.slug===post.slug),version:current.version,intent:'unpublish'})).status,200);
     assert.equal((await fetch(origin+`/?view=article&slug=${post.slug}`)).status,404);
     assert.equal((await fetch(origin+uploaded.body.src)).status,401);

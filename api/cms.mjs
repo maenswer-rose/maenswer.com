@@ -31,9 +31,13 @@ export default async function handler(req,res){
     if(req.method!=='POST')throw new CmsError('지원하지 않는 요청입니다.',405);
     const body=await bodyJson(req);
     if(action==='setup'||action==='login')return json(res,await signIn(req,res,body,action==='setup'));
-    if(action==='import'){
+    if(action==='import'||action==='import-media'){
       const bearer=String(req.headers.authorization||'').replace(/^Bearer /,'');
       if(!checkToken(bearer,process.env.CMS_AUTOMATION_TOKEN_HASH))throw new CmsError('연재 연결을 확인해 주세요.',401);
+      if(action==='import-media'){
+        await consumeLimit('series-media',20,3600000);
+        return json(res,await uploadImage(body,'연재용 이미지 · 본문의 제작·출처 설명을 확인하세요.'));
+      }
       await consumeLimit('series-import',6,3600000);
       return json(res,await importPosts(body.posts));
     }
@@ -47,15 +51,16 @@ export default async function handler(req,res){
       return json(res,await updatePost(body.post,body.version,body.intent||'save'));
     }
     if(action==='preview')return preview(res,normalizePost(body.post));
-    if(action==='upload'){
-      if(typeof body.data!=='string'||body.data.length>2_850_000||!/^image\/(jpeg|png|webp)$/.test(body.mime||''))throw new CmsError('JPG·PNG·WebP 사진을 2MB 이하로 등록해 주세요.',413);
-      const raw=Buffer.from(body.data,'base64');if(raw.length>2_100_000)throw new CmsError('사진은 2MB 이하로 등록해 주세요.',413);
-      let result;try{result=await sharp(raw,{limitInputPixels:40_000_000,animated:false}).rotate().resize({width:2000,height:2000,fit:'inside',withoutEnlargement:true}).webp({quality:86}).toBuffer({resolveWithObject:true});}catch{throw new CmsError('읽을 수 없는 사진입니다. JPG·PNG·WebP 사진을 선택해 주세요.');}
-      const id=randomUUID();await putMedia(id,result.data);
-      return json(res,{src:`/api/media?id=${id}`,width:result.info.width,height:result.info.height,alt:String(body.alt||'대표가 등록한 사진').slice(0,400),caption:String(body.caption||'').slice(0,1000),disclosure:'대표가 등록한 사진',kind:'photo',placement:'hero'});
-    }
+    if(action==='upload')return json(res,await uploadImage(body));
     throw new CmsError('요청한 기능을 찾지 못했습니다.',404);
   }catch(e){return fail(res,e);}
+}
+async function uploadImage(body,disclosure='대표가 등록한 사진'){
+  if(typeof body.data!=='string'||body.data.length>2_850_000||!/^image\/(jpeg|png|webp)$/.test(body.mime||''))throw new CmsError('JPG·PNG·WebP 사진을 2MB 이하로 등록해 주세요.',413);
+  const raw=Buffer.from(body.data,'base64');if(raw.length>2_100_000)throw new CmsError('사진은 2MB 이하로 등록해 주세요.',413);
+  let result;try{result=await sharp(raw,{limitInputPixels:40_000_000,animated:false}).rotate().resize({width:2000,height:2000,fit:'inside',withoutEnlargement:true}).webp({quality:86}).toBuffer({resolveWithObject:true});}catch{throw new CmsError('읽을 수 없는 사진입니다. JPG·PNG·WebP 사진을 선택해 주세요.');}
+  const id=randomUUID();await putMedia(id,result.data);
+  return {src:`/api/media?id=${id}`,width:result.info.width,height:result.info.height,alt:String(body.alt||'대표가 등록한 사진').slice(0,400),caption:String(body.caption||'').slice(0,1000),disclosure,kind:'photo',placement:'hero'};
 }
 function preview(res,post){
   const candidate={...post,status:'draft',dateModified:post.dateModified||new Date().toISOString()};
