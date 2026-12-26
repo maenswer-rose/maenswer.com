@@ -1,8 +1,10 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+:root { --font-sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; }
 
     :root { --paper:#fffaf4; --white:#fff; --ink:#172b25; --muted:#626961; --orange:#d9520b; --green:#183d33; --line:#e7e3da; --gutter:clamp(20px,3.34vw,48px); --header:88px; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; scroll-padding-top:112px; }
-    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:16px; line-height:1.7; word-break:keep-all; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-sans); font-size:16px; line-height:1.7; word-break:keep-all; overflow-wrap:break-word; }
     body.mobile-menu-open { overflow:hidden; }
     a { color:inherit; text-decoration:none; }
     button,select { font:inherit; }
@@ -16,8 +18,11 @@
     .skip:focus { top:12px; }
     .site-header { position:sticky; z-index:100; top:0; background:rgba(255,253,249,.98); border-bottom:1px solid var(--line); }
     .header-inner { display:flex; min-height:var(--header); align-items:center; justify-content:space-between; gap:28px; }
-    .brand { flex:0 0 204px; display:block; }
-    .brand svg { width:204px; height:52px; }
+    .brand { flex:0 0 204px; display:flex; align-items:center; gap:10px; min-height:52px; color:#20251f; }
+    .brand-mark { display:block; flex:none; width:56px; height:auto; }
+    .brand-wordmark { display:flex; flex-direction:column; gap:4px; white-space:nowrap; }
+    .brand-wordmark strong { font-size:24px; font-weight:800; line-height:1.15; letter-spacing:-.035em; }
+    .brand-wordmark span { font-size:10px; font-weight:600; line-height:1.2; letter-spacing:.045em; }
     .brand-name { display:block; color:var(--green); font-size:12px; font-weight:700; line-height:1.2; letter-spacing:.1em; }
     .nav { display:flex; gap:clamp(12px,1.7vw,24px); align-items:stretch; align-self:stretch; }
     .nav-item { position:relative; display:flex; align-items:stretch; }
@@ -69,7 +74,7 @@
     .button.secondary:hover { background:#f0f1e8; }
     .experience { padding:24px 0; border-block:1px solid var(--line); background:#f2eee5; }
     .experience p { text-align:center; margin:0 0 15px; font-size:16px; }
-    .experience-list { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-family:"Batang","AppleMyungjo",serif; font-size:22px; font-weight:700; }
+    .experience-list { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-family:var(--font-sans); font-size:22px; font-weight:600; letter-spacing:-.02em; line-height:1.6; }
     .experience-list span + span { border-left:1px solid #cbc4b6; }
     section.section { padding-block:64px; }
     .section-heading { margin-bottom:28px; }
@@ -138,10 +143,10 @@
     dialog .close { position:absolute; right:16px; top:14px; background:#fff; border:1px solid var(--line); width:36px; height:36px; border-radius:50%; font-size:22px; line-height:1; }
     dialog .button { margin-top:24px; }
     @media(min-width:1600px) { .hero { padding-block:52px; } }
-    @media(max-width:1100px) and (min-width:981px) { .header-inner { gap:18px; } .brand { flex-basis:180px; } .brand svg { width:180px; } .nav { gap:15px; } .nav-trigger { font-size:14px; gap:4px; } .nav-contact { padding-inline:13px; font-size:14px; } .services-grid { gap:12px; } .service-copy { padding:16px 13px; } .service-copy h3 { font-size:18px; } .story { gap:30px; } .story-portrait { gap:16px; } .portrait { width:120px; min-width:120px; } .quote { font-size:25px; } }
+    @media(max-width:1100px) and (min-width:981px) { .header-inner { gap:18px; } .brand { flex-basis:180px; } .brand-mark { width:50px; } .brand-wordmark strong { font-size:22px; } .brand-wordmark span { font-size:9px; } .nav { gap:15px; } .nav-trigger { font-size:14px; gap:4px; } .nav-contact { padding-inline:13px; font-size:14px; } .services-grid { gap:12px; } .service-copy { padding:16px 13px; } .service-copy h3 { font-size:18px; } .story { gap:30px; } .story-portrait { gap:16px; } .portrait { width:120px; min-width:120px; } .quote { font-size:25px; } }
     @media(max-width:980px) {
       :root { --header:76px; }
-      .brand { flex-basis:190px; } .brand svg { width:190px; height:48px; }
+      .brand { flex-basis:190px; } .brand-mark { width:52px; } .brand-wordmark strong { font-size:22px; } .brand-wordmark span { font-size:9px; }
       .mobile-toggle { display:block; }
       .nav { display:none; position:absolute; top:100%; left:var(--gutter); right:var(--gutter); max-height:calc(100svh - 96px); overflow-y:auto; background:var(--white); padding:12px 18px 18px; border:1px solid var(--line); border-radius:0 0 10px 10px; box-shadow:0 20px 35px #162b2526; }
       .site-header[data-mobile-open="true"] .nav { display:flex; flex-direction:column; gap:0; }
