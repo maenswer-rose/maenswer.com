@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
 import {renderBlog} from '../lib/blog-renderer.mjs';
@@ -20,6 +21,12 @@ const absolute=url=>new URL(url,base+'/').href;
 const url=post=>`/blog/${post.slug}/`;
 const categoryUrl=(category,topic)=>'/blog/?'+new URLSearchParams({category,...(topic?{topic}:{})});
 const categoryById=new Map(data.categories.map(c=>[c.id,c]));
+// Keep the consultation scene's faces in frame for wide social previews.
+await sharp(path.join(dist,'assets/blog/ai-marketing-first-step/v2-photo-1.webp'))
+  .resize(1200,630,{fit:'cover',position:'north'})
+  .jpeg({quality:90})
+  .toFile(path.join(dist,'assets/brand/maenswer-consultation-og.jpg'));
+
 const homePath=path.join(dist,'index.html');
 let home=fs.readFileSync(homePath,'utf8');
 validateSpacePhotos({root,data,home});
