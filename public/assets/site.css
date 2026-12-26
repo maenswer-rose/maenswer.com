@@ -1,4 +1,5 @@
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+/* Pretendard Variable 1.3.9 · SIL Open Font License: /assets/fonts/OFL.txt */
+@font-face { font-family:"Pretendard Variable"; font-style:normal; font-weight:45 920; font-display:swap; src:url("/assets/fonts/PretendardVariable.woff2") format("woff2"); }
 :root { --font-sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; }
 
     :root { --paper:#fffaf4; --white:#fff; --ink:#172b25; --muted:#626961; --orange:#d9520b; --green:#183d33; --line:#e7e3da; --gutter:clamp(20px,3.34vw,48px); --header:88px; }

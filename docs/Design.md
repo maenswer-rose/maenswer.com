@@ -91,7 +91,7 @@
 
 - 헤더·푸터는 저해상도 목업 크롭 대신 사용자 제공 원본 `맨써로고.png`(643×460)를 그대로 사용한다. 회사명은 실제 HTML 글자로 표시하며 기존 이름·색을 유지한다. 원본 SHA-256: 9aa598571fe7ec60bb708a531a3c339bcee1353145d4f7c63497fd818b7359b7.
 - 원본 출처: Library `/20.AI홈페이지스쿨/맨써로고.png`, libfile_fde3_f-1d35b6de539c8191af39d622659d0aa2_7d975235aa408191a01cc4d7c6aa43e3.
-- 공통 본문·메뉴·가운데 경력 소개는 Pretendard Variable 1.3.9를 우선한다. 공식 가변 다이나믹 서브셋을 사용하며 외부 폰트가 불러와지지 않을 때 시스템 고딕으로 대체된다.
+- 공통 본문·메뉴·가운데 경력 소개는 Pretendard Variable 1.3.9를 우선한다. 공식 원본 가변 웹폰트(전체 한글 지원)를 사이트에서 직접 제공한다. font-display:swap으로 로딩 중에는 시스템 고딕을 사용한다. 원본 라이선스를 /assets/fonts/OFL.txt에 함께 제공한다.
 - 블로그 제목도 같은 고딕으로 통일한다. 본문은 PC 18px/줄간격 1.9, 모바일 17px/1.85, 최대 너비 760px, 문단 간격 22px로 표시한다. 문단을 양끝 정렬하지 않는다.
 - 홈페이지 대형 제목의 기존 명조 분위기는 유지하되 가운데 3개 경력 문구는 600 굵기의 고딕을 사용한다.
 - 글꼴 공식 안내·라이선스: https://github.com/orioncactus/pretendard/blob/main/packages/pretendard/README.md (SIL Open Font License).
