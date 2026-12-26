@@ -14,12 +14,14 @@ const cms=(await import('../api/cms.mjs')).default;
 const publicPage=(await import('../api/public.mjs')).default;
 const media=(await import('../api/media.mjs')).default;
 const inquiries=(await import('../api/inquiries.mjs')).default;
+const onedrive=(await import('../api/onedrive.mjs')).default;
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{
   try{
     const u=new URL(req.url,process.env.CMS_ORIGIN);
     if(u.pathname==='/api/cms')return cms(req,res);
     if(u.pathname==='/api/inquiries')return inquiries(req,res);
+    if(u.pathname==='/api/onedrive')return onedrive(req,res);
     if(u.pathname==='/api/media')return media(req,res);
     let view,slug;
     if(u.pathname==='/')view='home';

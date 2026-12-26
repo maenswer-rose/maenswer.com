@@ -43,7 +43,22 @@
 
 ## OneDrive
 
-현재 자동 연결은 하지 않았다. 관리자 CSV를 내려받아 Excel에서 열고 OneDrive에 보관할 수 있다. Microsoft 365 Family는 개인용 계정이다. 자동 파일 저장을 추가할 때는 개인 계정에 맞는 Microsoft 앱 등록·동의와 파일 업로드 연동이 별도로 필요하다. 연결하지 않은 상태를 연결 완료로 표시하지 않는다.
+Microsoft 365 Family 개인 계정에 맞는 파일 전송 기능을 구현했다. 개인 계정은 Excel REST의 행 추가 API를 지원하지 않으므로, 기존 XLSX의 상담접수 시트만 갱신해 파일 API로 전송한다. 다른 시트·서식·드롭다운은 보존한다. 홈페이지 비공개 저장이 접수 원본이며, 원드라이브 연결 여부가 홈페이지 접수 성공을 결정하지 않는다.
+
+- `ONEDRIVE_CLIENT_ID`, `ONEDRIVE_CLIENT_SECRET`: 소유자가 관리하는 Microsoft 앱 등록의 웹 클라이언트. 개인 Microsoft 계정을 지원해야 한다. 리디렉션 주소는 `https://maenswer.kr/api/onedrive?action=callback`이다.
+- `ONEDRIVE_ACCOUNT_EMAIL`, `ONEDRIVE_TARGET_LINK`, 선택 항목 `ONEDRIVE_FILE_NAME`: 운영자 지정 계정과 초기 공유 폴더/파일. 실제 값은 서버 환경변수에만 둔다.
+- 관리자만 연결을 시작한다. CSRF·일회용 state·PKCE·nonce·10분 쿠키·관리자 자격 버전을 확인한다. 개인 계정용 `consumers` 인증과 `Files.ReadWrite`, `offline_access` 권한을 사용한다. 지정한 계정과 다른 로그인은 거절한다.
+- Microsoft 공식 MSAL을 사용하며 토큰 캐시는 iron-session으로 암호화해 기존 비공개 Blob에만 저장한다. 토큰과 비밀값을 브라우저 응답이나 로그에 넣지 않는다. 콜백은 성공/실패 모두 인증 코드가 없는 관리자 주소로 이동한다.
+- 첫 연결에서 양식 제목 27개를 확인하고 원래 파일 바이트로 쓰기 권한과 변경 충돌 거절을 점검한다. 조건부 저장 동작을 확인하지 못하면 접수 정보 전송을 활성화하지 않는다. Microsoft 권한 승인이 완료되지 않은 상태는 미연결로 표시한다.
+- 연결 후에는 폴더 경로 대신 검증된 `driveId`와 `itemId`를 저장해 같은 드라이브 안의 파일 이동·이름 변경을 따른다. 다른 계정/드라이브로 복사하거나 파일이 사라지면 자동으로 다른 파일을 덮어쓰지 않고 재연결을 요청한다.
+- 새 접수는 접수번호로 중복 없이 누적한다. 홈페이지에서 수정 가능한 상태·담당자·연락일·메모·관할기관 기록은 이전 전송값과 비교한다. 엑셀에서 별도로 수정한 값과 충돌하면 엑셀 값을 보존하고 관리 화면에 알린다. 엑셀 수정값을 홈페이지 DB로 가져오는 양방향 동기화는 아니다.
+- 홈페이지에서 삭제되거나 1년이 지난, 이 연결이 관리한 접수 행만 비운다. 관련 없는 수동 행과 다른 시트는 삭제하지 않는다. 별도 복사본의 보관은 운영자가 관리한다.
+- 비공개 연결 상태에 전송 요청 번호와 완료 번호를 보관하고 단일 작업 잠금으로 병렬 덮어쓰기를 막는다. Vercel `waitUntil`로 응답 후 전송하며 실패는 대기 상태를 유지한다. 관리자 ‘지금 다시 전송’과 기존 일일 만료 정리 작업이 재시도한다. 파일이 수정 중이거나 권한·요청 한도 오류가 나도 홈페이지 접수는 남는다.
+- 전송 파일 8MB, 관리 행 10,000개, 변경 비교 메타데이터 2.5MB를 넘으면 원본 접수를 보존하고 파일 분리를 안내한다.
+
+2026-12-26 현재: 지정한 공유 폴더에 빈 상담 관리 XLSX 저장과 웹 Excel 열기를 확인했다. 연결 대상 계정과 폴더는 운영 환경변수에 저장했다. 자동 저장 코드는 준비했으나 Microsoft 로그인 화면의 ‘잘못된 계정 또는 비밀번호로 로그인 시도가 너무 많음’ 메시지로 앱 등록·동의와 실제 자동 전송을 완료하지 못했다. `ONEDRIVE_CLIENT_ID`와 `ONEDRIVE_CLIENT_SECRET`은 아직 등록 전이며, 가짜 값으로 연결을 활성화하지 않는다.
+
+참고: https://learn.microsoft.com/en-us/graph/api/resources/excel?view=graph-rest-1.0 / https://learn.microsoft.com/en-us/graph/onedrive-addressing-driveitems / https://learn.microsoft.com/en-us/entra/msal/javascript/node/caching
 
 ## 검증
 

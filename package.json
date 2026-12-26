@@ -11,7 +11,11 @@
     "dev": "node scripts/dev-cms.mjs"
   },
   "dependencies": {
+    "@azure/msal-node": "7.2.5",
     "@vercel/blob": "3.0.1",
+    "@vercel/functions": "4.0.8",
+    "@xmldom/xmldom": "0.9.12",
+    "fflate": "0.8.4",
     "iron-session": "9.1.1",
     "sharp": "0.35.6"
   }

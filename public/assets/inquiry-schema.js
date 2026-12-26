@@ -4,7 +4,7 @@ export const contactWays = ['전화','카카오톡','이메일','방문 상담',
 export const statuses = ['신규','연락 예정','상담 진행','안내 완료','계약 완료','보류','취소'];
 export const authorityStates = ['확인 완료','확인 중','미확인'];
 export const permitNotice = '인허가가 필요한 업종은 비상주 주소로 사업자등록이 제한되거나 비상주오피스 이용계약이 거절될 수 있으므로, 계약 전에 관할기관에 확인해 주세요.';
-export const consentVersion = '2026-12-26-v1';
+export const consentVersion = '2026-12-26-v2';
 export const serviceGroup = service => ({'비상주오피스':'virtual','공유오피스':'cowork','미팅룸·공간대관':'rental','AI마케팅 교육':'education','창업·브랜딩 코칭':'education','교육·협업 제안':'partnership','플라워몰':'flower'}[service]||'other');
 export const detailFields = {
   virtual:[

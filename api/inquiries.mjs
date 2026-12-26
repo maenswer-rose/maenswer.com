@@ -5,6 +5,7 @@ import {json,bodyJson,query,fail} from '../lib/cms-http.mjs';
 import {createChallenge,verifyChallenge,normalizeInquiry,createInquiry,getInquiry,allInquiries,filterInquiries,updateInquiry,deleteInquiry,setSmsResult,purgeExpired,inquiriesCsv} from '../lib/inquiry-model.mjs';
 import {smsConfigured,notifyInquiry} from '../lib/inquiry-notify.mjs';
 import {services,statuses} from '../public/assets/inquiry-schema.js';
+import {oneDriveStatus,queueOneDriveSync} from '../lib/onedrive-sync.mjs';
 
 export default async function handler(req,res){
   try{
@@ -13,7 +14,7 @@ export default async function handler(req,res){
     if(req.method==='GET'&&action==='cleanup'){
       const token=String(req.headers.authorization||'').replace(/^Bearer /,''),secret=process.env.CRON_SECRET;
       if(!secret||!checkToken(token,createHash('sha256').update(secret).digest('hex')))throw new CmsError('인증이 필요합니다.',401);
-      return json(res,{removed:await purgeExpired()});
+      const removed=await purgeExpired();await queueOneDriveSync();return json(res,{removed});
     }
     if(req.method==='POST'&&action==='submit'){
       try{sameOrigin(req);}catch{throw new CmsError('상담 신청 화면을 다시 열어 제출해 주세요.',403);}
@@ -24,10 +25,11 @@ export default async function handler(req,res){
       await consumeLimit('inquiry-ip:'+ip,12,3600000);await consumeLimit('inquiry-total',150,86400000);
       const saved=await createInquiry(id,fields);
       if(saved.created){const status=await notifyInquiry();try{await setSmsResult(id,status);}catch{console.error('Inquiry notification status could not be recorded');}}
+      await queueOneDriveSync();
       return json(res,{accepted:true,id:saved.record.id,createdAt:saved.record.createdAt},saved.created?201:200);
     }
     await requireOwner(req,res,req.method==='POST');
-    if(req.method==='GET'&&action==='status')return json(res,{smsConfigured:smsConfigured(),oneDriveConnected:false,retention:'접수일로부터 1년'});
+    if(req.method==='GET'&&action==='status'){const oneDrive=await oneDriveStatus();return json(res,{smsConfigured:smsConfigured(),oneDriveConnected:oneDrive.connected,oneDrive,retention:'접수일로부터 1년'});}
     if(req.method==='GET'&&action==='detail')return json(res,{record:await getInquiry(q.get('id'))});
     if(req.method==='GET'&&(action==='list'||action==='export')){
       await purgeExpired();const all=await allInquiries(),filtered=filterInquiries(all,{service:q.get('service'),status:q.get('status'),search:q.get('search')});
@@ -40,8 +42,8 @@ export default async function handler(req,res){
     }
     if(req.method==='POST'&&(action==='save'||action==='delete')){
       const body=await bodyJson(req,32000);
-      if(action==='save')return json(res,{record:await updateInquiry(body.id,body.revision,body.changes)});
-      return json(res,await deleteInquiry(body.id,body.revision));
+      if(action==='save'){const record=await updateInquiry(body.id,body.revision,body.changes);await queueOneDriveSync();return json(res,{record});}
+      const deleted=await deleteInquiry(body.id,body.revision);await queueOneDriveSync();return json(res,deleted);
     }
     throw new CmsError('지원하지 않는 요청입니다.',405);
   }catch(error){return fail(res,error);}

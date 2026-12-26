@@ -1,4 +1,5 @@
 import {services,statuses,detailFields,serviceGroup} from './inquiry-schema.js';
+import {startOneDrive} from './onedrive-admin.js';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stamp=v=>v?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium',timeStyle:'short'}).format(new Date(v)):'';
 let csrf='',current=null,page=1,listState=null,dirty=false,busy=false,timer;
@@ -30,7 +31,7 @@ function renderDetail(){
 async function open(id){if(!leave())return;try{const result=await api('detail&id='+encodeURIComponent(id));current=result.record;renderDetail();await load();history.replaceState(null,'','/admin/inquiries/?id='+encodeURIComponent(id));}catch(error){notice(error.message,'error');}}
 async function start(){
   $('lead-login').hidden=true;$('lead-workspace').hidden=false;$('lead-connection').hidden=false;$('lead-logout').hidden=false;
-  const settings=await api('status');$('lead-integration-status').textContent='문자 알림: '+(settings.smsConfigured?'연결됨':'계정 연결 필요')+' / OneDrive 자동 저장: 계정 연결 필요';
+  const settings=await api('status');$('lead-integration-status').textContent='문자 알림: '+(settings.smsConfigured?'연결됨':'계정 연결 필요');await startOneDrive({csrf,canLeave:leave,initial:settings.oneDrive});
   await load();const id=new URLSearchParams(location.search).get('id');if(id)await open(id);
 }
 $('lead-service-filter').innerHTML='<option value="">모든 분야</option>'+services.map(v=>`<option>${esc(v)}</option>`).join('');
