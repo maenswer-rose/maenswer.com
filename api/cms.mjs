@@ -1,3 +1,4 @@
+import {addPart} from '../lib/video.mjs';
 import {randomUUID} from 'node:crypto';
 import sharp from 'sharp';
 import {CmsError,putMedia,consumeLimit} from '../lib/cms-store.mjs';
@@ -51,6 +52,7 @@ export default async function handler(req,res){
       return json(res,await updatePost(body.post,body.version,body.intent||'save'));
     }
     if(action==='preview')return preview(res,normalizePost(body.post));
+    if(action==='video-part')return json(res,await addPart(body));
     if(action==='upload')return json(res,await uploadImage(body));
     throw new CmsError('요청한 기능을 찾지 못했습니다.',404);
   }catch(e){return fail(res,e);}
